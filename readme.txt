@@ -1,10 +1,10 @@
-=== NetCare Spamfilter ===
+=== AI Spamfilter ===
 Contributors: gkanters
 Tags: spam, contact form, comments, anti-spam, artificial intelligence
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.3.1
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Judges contact form entries, comments and newsletter sign-ups with fixed rules a
 
 == Description ==
 
-NetCare Spamfilter catches the spam that gets past reCAPTCHA and keyword lists, such as sales pitches written by people. Fixed rules run first. What is left goes to an AI model, which answers with a verdict, a confidence and a reason.
+AI Spamfilter catches the spam that gets past reCAPTCHA and keyword lists, such as sales pitches written by people. Fixed rules run first. What is left goes to an AI model, which answers with a verdict, a confidence and a reason.
 
 Spam from forms is not refused but set aside. The visitor sees the normal confirmation, and you can release an entry with one click. The emails are then sent after all.
 
@@ -84,6 +84,9 @@ A log with a reference to each entry, the verdict and the reason. It also contai
 The settings and the log are removed, including emails that are still held back.
 
 == Changelog ==
+
+= 1.4.0 =
+* Renames the plugin from NetCare Spamfilter to AI Spamfilter. Settings of the old plugin are not carried over.
 
 = 1.3.1 =
 * Passes the checks of the Plugin Check plugin.

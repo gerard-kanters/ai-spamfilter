@@ -1,9 +1,9 @@
 (function () {
     'use strict';
-    const cfg = window.netcareSpamfilter;
+    const cfg = window.aiSpamfilter;
     const $ = (id) => document.getElementById(id);
-    const provider = $('ncs-provider'), url = $('ncs-url'), key = $('ncs-key'), model = $('ncs-model');
-    const own = $('ncs-model-own'), status = $('ncs-status'), fetchButton = $('ncs-fetch'), testButton = $('ncs-test');
+    const provider = $('ais-provider'), url = $('ais-url'), key = $('ais-key'), model = $('ais-model');
+    const own = $('ais-model-own'), status = $('ais-status'), fetchButton = $('ais-fetch'), testButton = $('ais-test');
     const text = cfg.i18n;
     let request = 0;
 
@@ -37,10 +37,10 @@
     }
 
     function toggle() {
-        $('ncs-url-row').hidden = provider.value !== 'custom';
+        $('ais-url-row').hidden = provider.value !== 'custom';
         own.hidden = model.value !== '__own';
-        $('ncs-zdr').hidden = provider.value !== 'openrouter';
-        $('ncs-no-zdr').hidden = provider.value === 'openrouter';
+        $('ais-zdr').hidden = provider.value !== 'openrouter';
+        $('ais-no-zdr').hidden = provider.value === 'openrouter';
     }
 
     async function load(selected) {
@@ -48,7 +48,7 @@
         fetchButton.disabled = true;
         show(text.fetching);
         try {
-            const data = await call('netcare_spamfilter_models', {});
+            const data = await call('ai_spamfilter_models', {});
             if (current !== request) { return; }
             fill(data.models, selected === undefined ? data.selected : selected, data.automatic);
             show(data.error || text.fetched.replace('%s', data.models.length), !data.error);
@@ -61,7 +61,7 @@
 
     provider.addEventListener('change', function () {
         key.value = '';
-        const clear = $('ncs-clear');
+        const clear = $('ais-clear');
         if (clear) { clear.checked = false; clear.parentElement.hidden = true; }
         fill([], '', '');
         if (provider.value !== 'custom' || url.value) { load(); } else { ++request; fetchButton.disabled = false; show(''); }
@@ -73,7 +73,7 @@
         testButton.disabled = true;
         show(text.testing);
         try {
-            show((await call('netcare_spamfilter_test', { model: model.value === '__own' ? own.value : model.value })).message, true);
+            show((await call('ai_spamfilter_test', { model: model.value === '__own' ? own.value : model.value })).message, true);
         } catch (e) {
             show(e.message, false);
         } finally {

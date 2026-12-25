@@ -1,6 +1,6 @@
 <?php
 
-namespace NetCare\Spamfilter;
+namespace AiSpamfilter;
 
 if (!defined('ABSPATH')) {
     exit;

@@ -1,6 +1,6 @@
 <?php
 
-namespace NetCare\Spamfilter;
+namespace AiSpamfilter;
 
 if (!defined('ABSPATH')) {
     exit;
@@ -12,7 +12,7 @@ if (!defined('ABSPATH')) {
  */
 class Ai
 {
-    private const COUNTER = 'netcare_spamfilter_ai_count';
+    private const COUNTER = 'ai_spamfilter_ai_count';
     private const TIMEOUT = 10;
 
     /** Omschrijving van de site: eigen tekst, anders de websitecontext van AI Translate. */

@@ -1,6 +1,6 @@
 <?php
 
-namespace NetCare\Spamfilter;
+namespace AiSpamfilter;
 
 if (!defined('ABSPATH')) {
     exit;
@@ -12,7 +12,7 @@ class Formidable extends Integration
     public const ID = 'formidable';
     public const NAME = 'Formidable Forms';
 
-    private const SOURCE = 'netcare_spamfilter';
+    private const SOURCE = 'ai_spamfilter';
 
     private static int $spamLog = 0;
 
@@ -40,7 +40,7 @@ class Formidable extends Integration
 
     public static function add_source($sources)
     {
-        $sources[self::SOURCE] = ['label' => __('Spam filter', 'netcare-spamfilter'), 'default' => 'save'];
+        $sources[self::SOURCE] = ['label' => __('Spam filter', 'ai-spamfilter'), 'default' => 'save'];
         return $sources;
     }
 

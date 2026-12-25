@@ -1,6 +1,6 @@
 <?php
 
-namespace NetCare\Spamfilter;
+namespace AiSpamfilter;
 
 if (!defined('ABSPATH')) {
     exit;
@@ -64,7 +64,7 @@ class ContactForm7 extends Integration
     {
         if (self::$spamLog) {
             $args['spam'] = true;
-            $args['spam_log'] = [['agent' => 'netcare-spamfilter', 'reason' => Log::reason_label(Log::get(self::$spamLog)->reason ?? '')]];
+            $args['spam_log'] = [['agent' => 'ai-spamfilter', 'reason' => Log::reason_label(Log::get(self::$spamLog)->reason ?? '')]];
         }
         return $args;
     }

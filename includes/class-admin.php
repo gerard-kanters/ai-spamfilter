@@ -1,6 +1,6 @@
 <?php
 
-namespace NetCare\Spamfilter;
+namespace AiSpamfilter;
 
 if (!defined('ABSPATH')) {
     exit;
@@ -9,20 +9,20 @@ if (!defined('ABSPATH')) {
 /** Beheerpagina: Instellingen > Spamfilter. */
 class Admin
 {
-    private const PAGE = 'netcare-spamfilter';
+    private const PAGE = 'ai-spamfilter';
 
     public static function register(): void
     {
         add_action('admin_menu', function () {
-            add_options_page(__('Spam filter', 'netcare-spamfilter'), __('Spam filter', 'netcare-spamfilter'), 'manage_options', self::PAGE, [self::class, 'render']);
+            add_options_page(__('Spam filter', 'ai-spamfilter'), __('Spam filter', 'ai-spamfilter'), 'manage_options', self::PAGE, [self::class, 'render']);
         });
-        add_action('admin_post_netcare_spamfilter_save', [self::class, 'save']);
-        add_action('admin_post_netcare_spamfilter_release', [self::class, 'release']);
-        add_action('wp_ajax_netcare_spamfilter_models', [self::class, 'ajax_models']);
-        add_action('wp_ajax_netcare_spamfilter_test', [self::class, 'ajax_test']);
+        add_action('admin_post_ai_spamfilter_save', [self::class, 'save']);
+        add_action('admin_post_ai_spamfilter_release', [self::class, 'release']);
+        add_action('wp_ajax_ai_spamfilter_models', [self::class, 'ajax_models']);
+        add_action('wp_ajax_ai_spamfilter_test', [self::class, 'ajax_test']);
         add_action('admin_enqueue_scripts', [self::class, 'enqueue']);
-        add_filter('plugin_action_links_' . plugin_basename(dirname(__DIR__) . '/netcare-spamfilter.php'), function ($links) {
-            array_unshift($links, '<a href="' . esc_url(self::url()) . '">' . esc_html__('Settings', 'netcare-spamfilter') . '</a>');
+        add_filter('plugin_action_links_' . plugin_basename(dirname(__DIR__) . '/ai-spamfilter.php'), function ($links) {
+            array_unshift($links, '<a href="' . esc_url(self::url()) . '">' . esc_html__('Settings', 'ai-spamfilter') . '</a>');
             return $links;
         });
     }
@@ -31,10 +31,10 @@ class Admin
     private static function verdicts(): array
     {
         return [
-            'spam'     => __('Spam', 'netcare-spamfilter'),
-            'ham'      => __('Good', 'netcare-spamfilter'),
-            'error'    => __('Not checked', 'netcare-spamfilter'),
-            'released' => __('Released', 'netcare-spamfilter'),
+            'spam'     => __('Spam', 'ai-spamfilter'),
+            'ham'      => __('Good', 'ai-spamfilter'),
+            'error'    => __('Not checked', 'ai-spamfilter'),
+            'released' => __('Released', 'ai-spamfilter'),
         ];
     }
 
@@ -42,20 +42,20 @@ class Admin
     {
         if ($row->source === 'newsletter') {
             /* translators: %s: email address */
-            return sprintf(__('Newsletter: %s', 'netcare-spamfilter'), $row->email);
+            return sprintf(__('Newsletter: %s', 'ai-spamfilter'), $row->email);
         }
         if ($row->source === 'comment') {
             /* translators: %d: comment number */
-            return $row->object_id ? sprintf(__('Comment %d', 'netcare-spamfilter'), $row->object_id) : __('Comment', 'netcare-spamfilter');
+            return $row->object_id ? sprintf(__('Comment %d', 'ai-spamfilter'), $row->object_id) : __('Comment', 'ai-spamfilter');
         }
         $class = Integrations::FORMS[$row->source] ?? null;
         $name = $class ? $class::NAME : $row->source;
         if ($row->object_id) {
             /* translators: %d: entry number */
-            return $name . ': ' . sprintf(__('Entry %d', 'netcare-spamfilter'), $row->object_id);
+            return $name . ': ' . sprintf(__('Entry %d', 'ai-spamfilter'), $row->object_id);
         }
         /* translators: %d: form number */
-        return $row->form_id ? $name . ': ' . sprintf(__('Form %d', 'netcare-spamfilter'), $row->form_id) : $name;
+        return $row->form_id ? $name . ': ' . sprintf(__('Form %d', 'ai-spamfilter'), $row->form_id) : $name;
     }
 
     private static function url(array $args = []): string
@@ -66,7 +66,7 @@ class Admin
     private static function guard(string $action): void
     {
         if (!current_user_can('manage_options')) {
-            wp_die(esc_html__('Access denied.', 'netcare-spamfilter'), 403);
+            wp_die(esc_html__('Access denied.', 'ai-spamfilter'), 403);
         }
         check_admin_referer($action);
     }
@@ -77,20 +77,20 @@ class Admin
             return;
         }
         wp_enqueue_script(self::PAGE, plugins_url('assets/admin.js', __DIR__), [], VERSION, true);
-        wp_add_inline_script(self::PAGE, 'window.netcareSpamfilter = ' . wp_json_encode([
+        wp_add_inline_script(self::PAGE, 'window.aiSpamfilter = ' . wp_json_encode([
             'ajaxUrl' => admin_url('admin-ajax.php'),
-            'nonce'   => wp_create_nonce('netcare_spamfilter_api'),
+            'nonce'   => wp_create_nonce('ai_spamfilter_api'),
             'i18n'    => [
                 /* translators: %s: HTTP status code */
-                'failed'    => __('Request failed (HTTP %s).', 'netcare-spamfilter'),
+                'failed'    => __('Request failed (HTTP %s).', 'ai-spamfilter'),
                 /* translators: %s: model name */
-                'automatic' => __('Automatic: %s', 'netcare-spamfilter'),
-                'choose'    => __('— Select a model —', 'netcare-spamfilter'),
-                'own'       => __('Enter manually…', 'netcare-spamfilter'),
-                'fetching'  => __('Fetching models…', 'netcare-spamfilter'),
+                'automatic' => __('Automatic: %s', 'ai-spamfilter'),
+                'choose'    => __('— Select a model —', 'ai-spamfilter'),
+                'own'       => __('Enter manually…', 'ai-spamfilter'),
+                'fetching'  => __('Fetching models…', 'ai-spamfilter'),
                 /* translators: %s: number of models */
-                'fetched'   => __('%s models fetched.', 'netcare-spamfilter'),
-                'testing'   => __('Testing model…', 'netcare-spamfilter'),
+                'fetched'   => __('%s models fetched.', 'ai-spamfilter'),
+                'testing'   => __('Testing model…', 'ai-spamfilter'),
             ],
         ]) . ';', 'before');
     }
@@ -98,8 +98,8 @@ class Admin
     /** Provider, adres, sleutel en model uit het formulier; een lege sleutel of model wordt aangevuld uit de instellingen. */
     private static function posted_config(): array
     {
-        if (!current_user_can('manage_options') || !check_ajax_referer('netcare_spamfilter_api', false, false)) {
-            wp_send_json_error(['message' => __('Access denied. Reload the page.', 'netcare-spamfilter')], 403);
+        if (!current_user_can('manage_options') || !check_ajax_referer('ai_spamfilter_api', false, false)) {
+            wp_send_json_error(['message' => __('Access denied. Reload the page.', 'ai-spamfilter')], 403);
         }
         $in = array_map(fn($v) => is_string($v) ? trim($v) : '', wp_unslash($_POST)); // phpcs:ignore WordPress.Security.NonceVerification.Missing
         return Providers::resolve(
@@ -127,19 +127,19 @@ class Admin
     {
         $config = self::posted_config();
         if ($config['url'] === '' || $config['key'] === '' || $config['model'] === '') {
-            wp_send_json_error(['message' => __('Provider, key or model is missing.', 'netcare-spamfilter')]);
+            wp_send_json_error(['message' => __('Provider, key or model is missing.', 'ai-spamfilter')]);
         }
         $start = microtime(true);
         $verdict = Ai::test($config);
         if ($verdict['verdict'] === 'error') {
-            wp_send_json_error(['message' => __('Test failed.', 'netcare-spamfilter') . ' ' . Log::reason_label($verdict['reason'])]);
+            wp_send_json_error(['message' => __('Test failed.', 'ai-spamfilter') . ' ' . Log::reason_label($verdict['reason'])]);
         }
         if ($verdict['verdict'] !== 'spam') {
-            wp_send_json_error(['message' => __('The model responds, but does not recognize an obvious spam message. Choose another model.', 'netcare-spamfilter')]);
+            wp_send_json_error(['message' => __('The model responds, but does not recognize an obvious spam message. Choose another model.', 'ai-spamfilter')]);
         }
         wp_send_json_success(['message' => sprintf(
             /* translators: 1: model name, 2: number of seconds */
-            __('%1$s works: spam message recognized in %2$s seconds.', 'netcare-spamfilter'),
+            __('%1$s works: spam message recognized in %2$s seconds.', 'ai-spamfilter'),
             $config['model'],
             number_format_i18n(microtime(true) - $start, 1)
         )]);
@@ -147,7 +147,7 @@ class Admin
 
     public static function save(): void
     {
-        self::guard('netcare_spamfilter_save');
+        self::guard('ai_spamfilter_save');
         $in = wp_unslash($_POST); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- guard() controleert de nonce.
         $old = settings();
         $key = trim(sanitize_text_field($in['api_key'] ?? ''));
@@ -194,7 +194,7 @@ class Admin
     public static function release(): void
     {
         $id = absint(wp_unslash($_POST['id'] ?? 0)); // phpcs:ignore WordPress.Security.NonceVerification.Missing
-        self::guard('netcare_spamfilter_release_' . $id);
+        self::guard('ai_spamfilter_release_' . $id);
         $row = Log::get($id);
         $ok = false;
         if ($row && $row->verdict === 'spam') {
@@ -217,10 +217,10 @@ class Admin
         $verdicts = self::verdicts();
         $filter = isset($verdicts[$filter]) ? $filter : '';
         $messages = [
-            'opgeslagen'  => ['success', __('Settings saved.', 'netcare-spamfilter')],
-            'adres'       => ['error', __('Not saved: enter a valid https address for the API.', 'netcare-spamfilter')],
-            'vrijgegeven' => ['success', __('Released. Emails that were held back have been sent; a comment is waiting for your approval.', 'netcare-spamfilter')],
-            'mislukt'     => ['error', __('Release failed. The entry may have been deleted or changed.', 'netcare-spamfilter')],
+            'opgeslagen'  => ['success', __('Settings saved.', 'ai-spamfilter')],
+            'adres'       => ['error', __('Not saved: enter a valid https address for the API.', 'ai-spamfilter')],
+            'vrijgegeven' => ['success', __('Released. Emails that were held back have been sent; a comment is waiting for your approval.', 'ai-spamfilter')],
+            'mislukt'     => ['error', __('Release failed. The entry may have been deleted or changed.', 'ai-spamfilter')],
         ];
         $config = Providers::config();
         $slot = Providers::slot($config['provider'], $config['url']);
@@ -239,28 +239,28 @@ class Admin
         };
         ?>
         <div class="wrap">
-            <h1><?php esc_html_e('Spam filter', 'netcare-spamfilter'); ?></h1>
+            <h1><?php esc_html_e('Spam filter', 'ai-spamfilter'); ?></h1>
             <?php if (isset($messages[$notice])) : ?>
                 <div class="notice notice-<?php echo esc_attr($messages[$notice][0]); ?>"><p><?php echo esc_html($messages[$notice][1]); ?></p></div>
             <?php endif; ?>
             <?php if ($config['key'] === '' || $config['model'] === '') : ?>
                 <div class="notice notice-warning"><p><?php
                     /* translators: %s: API provider */
-                    echo esc_html(sprintf(__('There is no key or model for %s. Only the fixed rules work now.', 'netcare-spamfilter'), Providers::name($config['provider'])));
+                    echo esc_html(sprintf(__('There is no key or model for %s. Only the fixed rules work now.', 'ai-spamfilter'), Providers::name($config['provider'])));
                 ?></p></div>
             <?php endif; ?>
 
-            <h2><?php esc_html_e('Verdicts', 'netcare-spamfilter'); ?></h2>
+            <h2><?php esc_html_e('Verdicts', 'ai-spamfilter'); ?></h2>
             <p>
-                <?php foreach ($verdicts + ['alles' => __('All', 'netcare-spamfilter')] as $key => $label) : ?>
+                <?php foreach ($verdicts + ['alles' => __('All', 'ai-spamfilter')] as $key => $label) : ?>
                     <a class="button<?php echo ($filter ?: 'alles') === $key ? ' button-primary' : ''; ?>" href="<?php echo esc_url(self::url(['oordeel' => $key])); ?>"><?php echo esc_html($label); ?></a>
                 <?php endforeach; ?>
             </p>
             <table class="widefat striped">
-                <thead><tr><th><?php esc_html_e('Date', 'netcare-spamfilter'); ?></th><th><?php esc_html_e('Source', 'netcare-spamfilter'); ?></th><th><?php esc_html_e('Verdict', 'netcare-spamfilter'); ?></th><th><?php esc_html_e('By', 'netcare-spamfilter'); ?></th><th><?php esc_html_e('Confidence', 'netcare-spamfilter'); ?></th><th><?php esc_html_e('Reason', 'netcare-spamfilter'); ?></th><th></th></tr></thead>
+                <thead><tr><th><?php esc_html_e('Date', 'ai-spamfilter'); ?></th><th><?php esc_html_e('Source', 'ai-spamfilter'); ?></th><th><?php esc_html_e('Verdict', 'ai-spamfilter'); ?></th><th><?php esc_html_e('By', 'ai-spamfilter'); ?></th><th><?php esc_html_e('Confidence', 'ai-spamfilter'); ?></th><th><?php esc_html_e('Reason', 'ai-spamfilter'); ?></th><th></th></tr></thead>
                 <tbody>
                 <?php $rows = Log::latest($filter); ?>
-                <?php if (!$rows) : ?><tr><td colspan="7"><?php esc_html_e('Nothing yet.', 'netcare-spamfilter'); ?></td></tr><?php endif; ?>
+                <?php if (!$rows) : ?><tr><td colspan="7"><?php esc_html_e('Nothing yet.', 'ai-spamfilter'); ?></td></tr><?php endif; ?>
                 <?php foreach ($rows as $row) : ?>
                     <tr>
                         <td><?php echo esc_html($row->created_at); ?></td>
@@ -273,16 +273,16 @@ class Admin
                             <?php endif; ?>
                         </td>
                         <td><?php echo esc_html($verdicts[$row->verdict] ?? $row->verdict); ?></td>
-                        <td><?php echo esc_html($row->method === 'ai' ? 'AI' : __('Fixed rule', 'netcare-spamfilter')); ?></td>
+                        <td><?php echo esc_html($row->method === 'ai' ? 'AI' : __('Fixed rule', 'ai-spamfilter')); ?></td>
                         <td><?php echo $row->confidence ? (int) $row->confidence . '%' : '–'; ?></td>
                         <td><?php echo esc_html(Log::reason_label($row->reason)); ?></td>
                         <td>
                             <?php if ($row->verdict === 'spam') : ?>
                                 <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
-                                    <input type="hidden" name="action" value="netcare_spamfilter_release">
+                                    <input type="hidden" name="action" value="ai_spamfilter_release">
                                     <input type="hidden" name="id" value="<?php echo (int) $row->id; ?>">
-                                    <?php wp_nonce_field('netcare_spamfilter_release_' . (int) $row->id); ?>
-                                    <button class="button button-small"><?php esc_html_e('Not spam', 'netcare-spamfilter'); ?></button>
+                                    <?php wp_nonce_field('ai_spamfilter_release_' . (int) $row->id); ?>
+                                    <button class="button button-small"><?php esc_html_e('Not spam', 'ai-spamfilter'); ?></button>
                                 </form>
                             <?php endif; ?>
                         </td>
@@ -291,14 +291,14 @@ class Admin
                 </tbody>
             </table>
 
-            <h2><?php esc_html_e('Settings', 'netcare-spamfilter'); ?></h2>
+            <h2><?php esc_html_e('Settings', 'ai-spamfilter'); ?></h2>
             <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
-                <input type="hidden" name="action" value="netcare_spamfilter_save">
-                <?php wp_nonce_field('netcare_spamfilter_save'); ?>
+                <input type="hidden" name="action" value="ai_spamfilter_save">
+                <?php wp_nonce_field('ai_spamfilter_save'); ?>
                 <table class="form-table" role="presentation">
-                    <tr><th><?php esc_html_e('Contact forms', 'netcare-spamfilter'); ?></th><td>
-                        <?php $check('forms', __('Check', 'netcare-spamfilter')); ?>
-                        <?php $check('ai_forms', __('Also with AI (subject and message, without name and email address)', 'netcare-spamfilter')); ?>
+                    <tr><th><?php esc_html_e('Contact forms', 'ai-spamfilter'); ?></th><td>
+                        <?php $check('forms', __('Check', 'ai-spamfilter')); ?>
+                        <?php $check('ai_forms', __('Also with AI (subject and message, without name and email address)', 'ai-spamfilter')); ?>
                         <?php foreach ($plugins as $source => $class) : ?>
                             <p style="margin-left:24px"><strong><?php echo esc_html($class::NAME); ?></strong></p>
                             <?php foreach ($class::forms() as $formId => $title) : ?>
@@ -309,67 +309,67 @@ class Admin
                         <?php endforeach; ?>
                         <p class="description"><?php
                             echo esc_html($plugins
-                                ? __('Only forms with a message field are checked.', 'netcare-spamfilter')
+                                ? __('Only forms with a message field are checked.', 'ai-spamfilter')
                                 /* translators: %s: list of plugins */
-                                : sprintf(__('No supported form plugin is active. Supported: %s.', 'netcare-spamfilter'), $supported));
+                                : sprintf(__('No supported form plugin is active. Supported: %s.', 'ai-spamfilter'), $supported));
                         ?></p>
                     </td></tr>
-                    <tr><th><?php esc_html_e('Comments', 'netcare-spamfilter'); ?></th><td>
-                        <?php $check('comments', __('Check', 'netcare-spamfilter')); ?>
-                        <?php $check('ai_comments', __('Also with AI (comment and website, without name and email address)', 'netcare-spamfilter')); ?>
-                        <p class="description"><?php esc_html_e('WordPress comments and product reviews. Comments by users who can write posts are not checked.', 'netcare-spamfilter'); ?></p>
+                    <tr><th><?php esc_html_e('Comments', 'ai-spamfilter'); ?></th><td>
+                        <?php $check('comments', __('Check', 'ai-spamfilter')); ?>
+                        <?php $check('ai_comments', __('Also with AI (comment and website, without name and email address)', 'ai-spamfilter')); ?>
+                        <p class="description"><?php esc_html_e('WordPress comments and product reviews. Comments by users who can write posts are not checked.', 'ai-spamfilter'); ?></p>
                     </td></tr>
-                    <tr><th><?php esc_html_e('Newsletter', 'netcare-spamfilter'); ?></th><td>
-                        <?php $check('newsletter', __('Check', 'netcare-spamfilter')); ?>
-                        <?php $check('ai_newsletter', __('Also with AI (this sends the email address to the model)', 'netcare-spamfilter')); ?>
-                        <?php if (!defined('S2VERSION')) : ?><p class="description"><?php esc_html_e('Subscribe2 is not active on this site.', 'netcare-spamfilter'); ?></p><?php endif; ?>
+                    <tr><th><?php esc_html_e('Newsletter', 'ai-spamfilter'); ?></th><td>
+                        <?php $check('newsletter', __('Check', 'ai-spamfilter')); ?>
+                        <?php $check('ai_newsletter', __('Also with AI (this sends the email address to the model)', 'ai-spamfilter')); ?>
+                        <?php if (!defined('S2VERSION')) : ?><p class="description"><?php esc_html_e('Subscribe2 is not active on this site.', 'ai-spamfilter'); ?></p><?php endif; ?>
                     </td></tr>
-                    <tr><th><label for="ncs-context"><?php esc_html_e('About this site', 'netcare-spamfilter'); ?></label></th><td>
-                        <textarea id="ncs-context" name="context" rows="5" class="large-text" placeholder="<?php echo esc_attr(Ai::context()); ?>"><?php echo esc_textarea($s['context']); ?></textarea>
-                        <p class="description"><?php esc_html_e('Helps the AI tell customer questions from advertising. Empty: the website context of AI Translate.', 'netcare-spamfilter'); ?></p>
+                    <tr><th><label for="ais-context"><?php esc_html_e('About this site', 'ai-spamfilter'); ?></label></th><td>
+                        <textarea id="ais-context" name="context" rows="5" class="large-text" placeholder="<?php echo esc_attr(Ai::context()); ?>"><?php echo esc_textarea($s['context']); ?></textarea>
+                        <p class="description"><?php esc_html_e('Helps the AI tell customer questions from advertising. Empty: the website context of AI Translate.', 'ai-spamfilter'); ?></p>
                     </td></tr>
-                    <tr><th><label for="ncs-threshold"><?php esc_html_e('Threshold', 'netcare-spamfilter'); ?></label></th><td>
-                        <input id="ncs-threshold" type="number" name="threshold" min="50" max="100" value="<?php echo (int) $s['threshold']; ?>"> %
-                        <p class="description"><?php esc_html_e('How certain the AI must be at minimum. For the newsletter this is always at least 90%.', 'netcare-spamfilter'); ?></p>
+                    <tr><th><label for="ais-threshold"><?php esc_html_e('Threshold', 'ai-spamfilter'); ?></label></th><td>
+                        <input id="ais-threshold" type="number" name="threshold" min="50" max="100" value="<?php echo (int) $s['threshold']; ?>"> %
+                        <p class="description"><?php esc_html_e('How certain the AI must be at minimum. For the newsletter this is always at least 90%.', 'ai-spamfilter'); ?></p>
                     </td></tr>
-                    <tr><th><label for="ncs-provider"><?php esc_html_e('API provider', 'netcare-spamfilter'); ?></label></th><td>
-                        <select id="ncs-provider" name="provider">
+                    <tr><th><label for="ais-provider"><?php esc_html_e('API provider', 'ai-spamfilter'); ?></label></th><td>
+                        <select id="ais-provider" name="provider">
                             <?php foreach (array_keys(Providers::LIST) as $id) : ?>
                                 <option value="<?php echo esc_attr($id); ?>" <?php selected($config['provider'], $id); ?>><?php echo esc_html(Providers::name($id)); ?></option>
                             <?php endforeach; ?>
                         </select>
-                        <p id="ncs-url-row" <?php echo $config['provider'] === 'custom' ? '' : 'hidden'; ?>>
-                            <input id="ncs-url" type="url" name="custom_url" class="regular-text" value="<?php echo esc_attr($s['custom_url']); ?>" placeholder="https://api.mistral.ai/v1" aria-label="<?php esc_attr_e('API address', 'netcare-spamfilter'); ?>">
+                        <p id="ais-url-row" <?php echo $config['provider'] === 'custom' ? '' : 'hidden'; ?>>
+                            <input id="ais-url" type="url" name="custom_url" class="regular-text" value="<?php echo esc_attr($s['custom_url']); ?>" placeholder="https://api.mistral.ai/v1" aria-label="<?php esc_attr_e('API address', 'ai-spamfilter'); ?>">
                         </p>
-                        <p class="description" id="ncs-zdr" <?php echo $config['provider'] === 'openrouter' ? '' : 'hidden'; ?>><?php esc_html_e('Requests only go to providers that do not retain any data (ZDR).', 'netcare-spamfilter'); ?></p>
-                        <p class="description" id="ncs-no-zdr" <?php echo $config['provider'] === 'openrouter' ? 'hidden' : ''; ?>><?php esc_html_e('Note: zero data retention is not enforced here. Check the terms; messages and newsletter addresses are sent to this provider.', 'netcare-spamfilter'); ?></p>
+                        <p class="description" id="ais-zdr" <?php echo $config['provider'] === 'openrouter' ? '' : 'hidden'; ?>><?php esc_html_e('Requests only go to providers that do not retain any data (ZDR).', 'ai-spamfilter'); ?></p>
+                        <p class="description" id="ais-no-zdr" <?php echo $config['provider'] === 'openrouter' ? 'hidden' : ''; ?>><?php esc_html_e('Note: zero data retention is not enforced here. Check the terms; messages and newsletter addresses are sent to this provider.', 'ai-spamfilter'); ?></p>
                     </td></tr>
-                    <tr><th><label for="ncs-key"><?php esc_html_e('API key', 'netcare-spamfilter'); ?></label></th><td>
-                        <input id="ncs-key" type="password" name="api_key" class="regular-text" autocomplete="new-password">
-                        <?php if ($ownKey) : ?><label><input id="ncs-clear" type="checkbox" name="clear_key" value="1"> <?php esc_html_e('Delete saved key', 'netcare-spamfilter'); ?></label><?php endif; ?>
-                        <p class="description"><?php esc_html_e('Empty: the key saved earlier for this provider, or else the one from AI Translate.', 'netcare-spamfilter'); ?></p>
+                    <tr><th><label for="ais-key"><?php esc_html_e('API key', 'ai-spamfilter'); ?></label></th><td>
+                        <input id="ais-key" type="password" name="api_key" class="regular-text" autocomplete="new-password">
+                        <?php if ($ownKey) : ?><label><input id="ais-clear" type="checkbox" name="clear_key" value="1"> <?php esc_html_e('Delete saved key', 'ai-spamfilter'); ?></label><?php endif; ?>
+                        <p class="description"><?php esc_html_e('Empty: the key saved earlier for this provider, or else the one from AI Translate.', 'ai-spamfilter'); ?></p>
                     </td></tr>
-                    <tr><th><label for="ncs-model"><?php esc_html_e('Model', 'netcare-spamfilter'); ?></label></th><td>
-                        <select id="ncs-model" name="model" style="max-width:100%">
-                            <option value=""><?php echo esc_html($sharedModel !== '' ? sprintf(/* translators: %s: model name */ __('Automatic: %s', 'netcare-spamfilter'), $sharedModel) : __('— Select a model —', 'netcare-spamfilter')); ?></option>
+                    <tr><th><label for="ais-model"><?php esc_html_e('Model', 'ai-spamfilter'); ?></label></th><td>
+                        <select id="ais-model" name="model" style="max-width:100%">
+                            <option value=""><?php echo esc_html($sharedModel !== '' ? sprintf(/* translators: %s: model name */ __('Automatic: %s', 'ai-spamfilter'), $sharedModel) : __('— Select a model —', 'ai-spamfilter')); ?></option>
                             <?php if ($ownModel !== '') : ?><option value="<?php echo esc_attr($ownModel); ?>" selected><?php echo esc_html($ownModel); ?></option><?php endif; ?>
-                            <option value="__own"><?php esc_html_e('Enter manually…', 'netcare-spamfilter'); ?></option>
+                            <option value="__own"><?php esc_html_e('Enter manually…', 'ai-spamfilter'); ?></option>
                         </select>
-                        <button type="button" class="button" id="ncs-fetch"><?php esc_html_e('Fetch models', 'netcare-spamfilter'); ?></button>
-                        <button type="button" class="button" id="ncs-test"><?php esc_html_e('Test model', 'netcare-spamfilter'); ?></button>
-                        <p><input id="ncs-model-own" type="text" name="model_own" class="regular-text" placeholder="<?php esc_attr_e('Model name', 'netcare-spamfilter'); ?>" aria-label="<?php esc_attr_e('Model name', 'netcare-spamfilter'); ?>" hidden></p>
-                        <p id="ncs-status" role="status"></p>
-                        <p class="description"><?php esc_html_e('Automatic follows the model AI Translate uses for this provider. Prices are per million tokens.', 'netcare-spamfilter'); ?></p>
+                        <button type="button" class="button" id="ais-fetch"><?php esc_html_e('Fetch models', 'ai-spamfilter'); ?></button>
+                        <button type="button" class="button" id="ais-test"><?php esc_html_e('Test model', 'ai-spamfilter'); ?></button>
+                        <p><input id="ais-model-own" type="text" name="model_own" class="regular-text" placeholder="<?php esc_attr_e('Model name', 'ai-spamfilter'); ?>" aria-label="<?php esc_attr_e('Model name', 'ai-spamfilter'); ?>" hidden></p>
+                        <p id="ais-status" role="status"></p>
+                        <p class="description"><?php esc_html_e('Automatic follows the model AI Translate uses for this provider. Prices are per million tokens.', 'ai-spamfilter'); ?></p>
                     </td></tr>
-                    <tr><th><label for="ncs-limit"><?php esc_html_e('AI checks per day', 'netcare-spamfilter'); ?></label></th><td>
-                        <input id="ncs-limit" type="number" name="daily_limit" min="0" value="<?php echo (int) $s['daily_limit']; ?>">
-                        <p class="description"><?php esc_html_e('Beyond this number, entries are simply let through.', 'netcare-spamfilter'); ?></p>
+                    <tr><th><label for="ais-limit"><?php esc_html_e('AI checks per day', 'ai-spamfilter'); ?></label></th><td>
+                        <input id="ais-limit" type="number" name="daily_limit" min="0" value="<?php echo (int) $s['daily_limit']; ?>">
+                        <p class="description"><?php esc_html_e('Beyond this number, entries are simply let through.', 'ai-spamfilter'); ?></p>
                     </td></tr>
-                    <tr><th><label for="ncs-days"><?php esc_html_e('Keep log', 'netcare-spamfilter'); ?></label></th><td>
-                        <input id="ncs-days" type="number" name="retention_days" min="1" value="<?php echo (int) $s['retention_days']; ?>"> <?php esc_html_e('days', 'netcare-spamfilter'); ?>
+                    <tr><th><label for="ais-days"><?php esc_html_e('Keep log', 'ai-spamfilter'); ?></label></th><td>
+                        <input id="ais-days" type="number" name="retention_days" min="1" value="<?php echo (int) $s['retention_days']; ?>"> <?php esc_html_e('days', 'ai-spamfilter'); ?>
                     </td></tr>
                 </table>
-                <?php submit_button(__('Save', 'netcare-spamfilter')); ?>
+                <?php submit_button(__('Save', 'ai-spamfilter')); ?>
             </form>
         </div>
         <?php

@@ -1,4 +1,4 @@
-# NetCare Spamfilter
+# AI Spamfilter
 
 A WordPress plugin that judges contact form entries, comments and newsletter sign-ups with fixed rules and an AI model.
 
@@ -41,7 +41,7 @@ If the AI model cannot be reached, gives an unreadable answer, or the daily limi
 
 ## Installation
 
-1. Copy the plugin to `wp-content/plugins/netcare-spamfilter` and activate it.
+1. Copy the plugin to `wp-content/plugins/ai-spamfilter` and activate it.
 2. Go to **Settings > Spam filter**.
 3. Choose an API provider, enter an API key, fetch the models and pick one.
 4. Test the model and save.
@@ -60,7 +60,7 @@ The log on the same page shows every verdict with its reason. **Not spam** relea
 
 ## Languages
 
-English is the source language; the Dutch translation is in `languages/`. The reasons given by the AI model are written in the language of the site (Dutch, otherwise English) and are stored as they are. To add a language, translate `languages/netcare-spamfilter.pot` and add the `.po` and `.mo` files to that folder.
+English is the source language; the Dutch translation is in `languages/`. The reasons given by the AI model are written in the language of the site (Dutch, otherwise English) and are stored as they are. To add a language, translate `languages/ai-spamfilter.pot` and add the `.po` and `.mo` files to that folder.
 
 ## Privacy
 

@@ -1,6 +1,6 @@
 <?php
 
-namespace NetCare\Spamfilter;
+namespace AiSpamfilter;
 
 if (!defined('ABSPATH')) {
     exit;
@@ -17,7 +17,7 @@ class Log
     public static function table(): string
     {
         global $wpdb;
-        return $wpdb->prefix . 'netcare_spamfilter_log';
+        return $wpdb->prefix . 'ai_spamfilter_log';
     }
 
     public static function install(): void
@@ -66,12 +66,12 @@ class Log
     public static function reason_label(string $reason): string
     {
         $labels = [
-            'Gmail address full of dots' => __('Gmail address full of dots', 'netcare-spamfilter'),
-            'Random characters' => __('Random characters', 'netcare-spamfilter'),
-            'Provider, key or model is missing' => __('Provider, key or model is missing', 'netcare-spamfilter'),
-            'Daily limit for AI checks reached' => __('Daily limit for AI checks reached', 'netcare-spamfilter'),
-            'Unreadable answer from the model' => __('Unreadable answer from the model', 'netcare-spamfilter'),
-            'Several unconfirmed sign-ups from the same domain' => __('Several unconfirmed sign-ups from the same domain', 'netcare-spamfilter'),
+            'Gmail address full of dots' => __('Gmail address full of dots', 'ai-spamfilter'),
+            'Random characters' => __('Random characters', 'ai-spamfilter'),
+            'Provider, key or model is missing' => __('Provider, key or model is missing', 'ai-spamfilter'),
+            'Daily limit for AI checks reached' => __('Daily limit for AI checks reached', 'ai-spamfilter'),
+            'Unreadable answer from the model' => __('Unreadable answer from the model', 'ai-spamfilter'),
+            'Several unconfirmed sign-ups from the same domain' => __('Several unconfirmed sign-ups from the same domain', 'ai-spamfilter'),
         ];
         return $labels[$reason] ?? $reason;
     }

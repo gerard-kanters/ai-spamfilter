@@ -1,6 +1,6 @@
 <?php
 
-namespace NetCare\Spamfilter;
+namespace AiSpamfilter;
 
 if (!defined('ABSPATH')) {
     exit;
@@ -29,7 +29,7 @@ class Providers
 
     public static function name(string $provider): string
     {
-        return $provider === 'custom' ? __('Custom API', 'netcare-spamfilter') : self::LIST[$provider]['name'];
+        return $provider === 'custom' ? __('Custom API', 'ai-spamfilter') : self::LIST[$provider]['name'];
     }
 
     /**
@@ -131,10 +131,10 @@ class Providers
     public static function models(array $config)
     {
         if ($config['url'] === '') {
-            return new \WP_Error('ncs', __('Enter a valid https address for the API first.', 'netcare-spamfilter'));
+            return new \WP_Error('ais', __('Enter a valid https address for the API first.', 'ai-spamfilter'));
         }
         if ($config['key'] === '') {
-            return new \WP_Error('ncs', __('There is no key for this provider.', 'netcare-spamfilter'));
+            return new \WP_Error('ais', __('There is no key for this provider.', 'ai-spamfilter'));
         }
         $response = wp_remote_get($config['url'] . '/models', ['timeout' => 20, 'headers' => self::headers($config)]);
         if (is_wp_error($response)) {
@@ -143,12 +143,12 @@ class Providers
         $code = (int) wp_remote_retrieve_response_code($response);
         $data = json_decode(wp_remote_retrieve_body($response), true);
         if ($code === 401 || $code === 403) {
-            return new \WP_Error('ncs', sprintf(/* translators: %d: HTTP status code */ __('The provider rejects the key (HTTP %d).', 'netcare-spamfilter'), $code));
+            return new \WP_Error('ais', sprintf(/* translators: %d: HTTP status code */ __('The provider rejects the key (HTTP %d).', 'ai-spamfilter'), $code));
         }
         // De meeste providers zetten de lijst in 'data', een enkele geeft hem kaal terug.
         $rows = is_array($data) ? ($data['data'] ?? $data) : null;
         if ($code !== 200 || !is_array($rows) || array_values($rows) !== $rows) {
-            return new \WP_Error('ncs', sprintf(/* translators: %d: HTTP status code */ __('This provider does not return a list of models (HTTP %d). Enter the model manually.', 'netcare-spamfilter'), $code));
+            return new \WP_Error('ais', sprintf(/* translators: %d: HTTP status code */ __('This provider does not return a list of models (HTTP %d). Enter the model manually.', 'ai-spamfilter'), $code));
         }
         $models = [];
         foreach ($rows as $row) {
@@ -188,6 +188,6 @@ class Providers
         }
         $format = fn($n) => preg_replace('/[.,]?0+$/', '', number_format_i18n((float) $n, 3));
         /* translators: 1: input price, 2: output price, in dollars per million tokens */
-        return ' ' . sprintf(__('($%1$s in / $%2$s out)', 'netcare-spamfilter'), $format($in), $format($out));
+        return ' ' . sprintf(__('($%1$s in / $%2$s out)', 'ai-spamfilter'), $format($in), $format($out));
     }
 }

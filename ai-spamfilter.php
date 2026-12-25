@@ -1,28 +1,28 @@
 <?php
 /**
- * Plugin Name: NetCare Spamfilter
+ * Plugin Name: AI Spamfilter
  * Description: Checks contact forms (Contact Form 7, WPForms, Fluent Forms and others), comments and newsletter sign-ups with fixed rules and AI. Spam from forms is set aside instead of refused.
- * Version: 1.3.1
- * Plugin URI: https://github.com/gerard-kanters/netcare-spamfilter
+ * Version: 1.4.0
+ * Plugin URI: https://github.com/gerard-kanters/ai-spamfilter
  * Author: NetCare
  * Author URI: https://netcare.nl/
  * Requires at least: 6.2
  * Requires PHP: 8.1
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain: netcare-spamfilter
+ * Text Domain: ai-spamfilter
  * Domain Path: /languages
  */
 
-namespace NetCare\Spamfilter;
+namespace AiSpamfilter;
 
 if (!defined('ABSPATH')) {
     exit;
 }
 
-const VERSION = '1.3.1';
-const OPTION = 'netcare_spamfilter';
-const CRON_HOOK = 'netcare_spamfilter_cleanup';
+const VERSION = '1.4.0';
+const OPTION = 'ai_spamfilter';
+const CRON_HOOK = 'ai_spamfilter_cleanup';
 
 require_once __DIR__ . '/includes/class-log.php';
 require_once __DIR__ . '/includes/class-rules.php';
@@ -30,10 +30,10 @@ require_once __DIR__ . '/includes/class-providers.php';
 require_once __DIR__ . '/includes/class-ai.php';
 require_once __DIR__ . '/includes/class-mail.php';
 require_once __DIR__ . '/includes/class-integration.php';
-foreach (['fluentforms', 'contactform7', 'wpforms', 'gravityforms', 'ninjaforms', 'formidable', 'forminator', 'elementorforms', 'jetpackforms', 'comments', 'subscribe2'] as $netcare_spamfilter_file) {
-    require_once __DIR__ . '/includes/integrations/class-' . $netcare_spamfilter_file . '.php';
+foreach (['fluentforms', 'contactform7', 'wpforms', 'gravityforms', 'ninjaforms', 'formidable', 'forminator', 'elementorforms', 'jetpackforms', 'comments', 'subscribe2'] as $ai_spamfilter_file) {
+    require_once __DIR__ . '/includes/integrations/class-' . $ai_spamfilter_file . '.php';
 }
-unset($netcare_spamfilter_file);
+unset($ai_spamfilter_file);
 require_once __DIR__ . '/includes/class-integrations.php';
 
 /** Instellingen, aangevuld met de standaardwaarden. */
@@ -64,10 +64,10 @@ function settings(): array
 
 add_action('init', function () {
     // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- De plugin staat niet op WordPress.org en levert zijn eigen vertaling mee.
-    load_plugin_textdomain('netcare-spamfilter', false, dirname(plugin_basename(__FILE__)) . '/languages');
-    if (get_option('netcare_spamfilter_version') !== VERSION) {
+    load_plugin_textdomain('ai-spamfilter', false, dirname(plugin_basename(__FILE__)) . '/languages');
+    if (get_option('ai_spamfilter_version') !== VERSION) {
         Log::install(); // Bijwerken draait de activering niet opnieuw.
-        update_option('netcare_spamfilter_version', VERSION);
+        update_option('ai_spamfilter_version', VERSION);
     }
 });
 
