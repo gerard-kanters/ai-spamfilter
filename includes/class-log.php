@@ -69,6 +69,7 @@ class Log
             'Gmail address full of dots' => __('Gmail address full of dots', 'ai-spamfilter'),
             'Random characters' => __('Random characters', 'ai-spamfilter'),
             'Provider, key or model is missing' => __('Provider, key or model is missing', 'ai-spamfilter'),
+            'AI is off until the settings have been saved' => __('AI is off until the settings have been saved', 'ai-spamfilter'),
             'Daily limit for AI checks reached' => __('Daily limit for AI checks reached', 'ai-spamfilter'),
             'Unreadable answer from the model' => __('Unreadable answer from the model', 'ai-spamfilter'),
             'Several unconfirmed sign-ups from the same domain' => __('Several unconfirmed sign-ups from the same domain', 'ai-spamfilter'),

@@ -43,14 +43,15 @@ If the AI model cannot be reached, gives an unreadable answer, or the daily limi
 
 1. Copy the plugin to `wp-content/plugins/ai-spamfilter` and activate it.
 2. Go to **Settings > Spam filter**.
-3. Choose an API provider, enter an API key, fetch the models and pick one.
-4. Test the model and save.
+3. Choose an API provider. With WordPress 7.0 or later you can use the keys under **Settings > Connectors**; for other providers, enter an API key.
+4. Fetch the models, pick one and test it.
+5. Save. The AI check starts only after you have saved.
 
 If [AI Translate](https://github.com/gerard-kanters/ai-translate) is installed, its API keys, models and website context are used for everything you leave empty.
 
 ## Settings
 
-- **API provider:** OpenRouter, OpenAI, DeepSeek, Groq, DeepInfra, or any other API that is compatible with OpenAI's `/chat/completions`.
+- **API provider:** the AI connectors of WordPress 7, OpenRouter, OpenAI, DeepSeek, Groq, DeepInfra, or any other API that is compatible with OpenAI's `/chat/completions`.
 - **About this site:** a short description that helps the model tell customer questions from advertising.
 - **Threshold:** how certain the model must be (default 80%; at least 90% for the newsletter).
 - **AI checks per day:** limits the cost when a bot floods the form (default 200).
@@ -60,7 +61,7 @@ The log on the same page shows every verdict with its reason. **Not spam** relea
 
 ## Languages
 
-English is the source language; the Dutch translation is in `languages/`. The reasons given by the AI model are written in the language of the site (Dutch, otherwise English) and are stored as they are. To add a language, translate `languages/ai-spamfilter.pot` and add the `.po` and `.mo` files to that folder.
+English is the source language; the Dutch translation is in `languages/`. The reasons given by the AI model are written in the language of the site and are stored as they are. To add a language, translate `languages/ai-spamfilter.pot` and add the `.po` and `.mo` files to that folder.
 
 ## Privacy
 

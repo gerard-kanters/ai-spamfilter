@@ -7,13 +7,15 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * API-providers en hun modellen. Alle providers spreken het OpenAI-formaat (/chat/completions en /models).
+ * API-providers en hun modellen. 'wordpress' gebruikt de AI Client van WordPress 7 met de sleutels uit Instellingen >
+ * Connectors; alle andere spreken het OpenAI-formaat (/chat/completions en /models).
  * Een eigen sleutel en model gaan voor; anders gelden die van AI Translate voor dezelfde provider.
  */
 class Providers
 {
-    // phpcs:disable PluginCheck.CodeAnalysis.AIProvider.DirectIntegration -- De beheerder kiest zelf provider en model; WordPress 6.2 heeft nog geen AI Client.
+    // phpcs:disable PluginCheck.CodeAnalysis.AIProvider.DirectIntegration -- De AI Client van WordPress is de eerste keus; deze providers zijn er voor oudere versies en voor providers zonder connector.
     public const LIST = [
+        'wordpress'  => ['name' => 'WordPress', 'url' => ''],
         'openrouter' => ['name' => 'OpenRouter', 'url' => 'https://openrouter.ai/api/v1'],
         'openai'     => ['name' => 'OpenAI/ChatGPT', 'url' => 'https://api.openai.com/v1'],
         'deepseek'   => ['name' => 'DeepSeek', 'url' => 'https://api.deepseek.com/v1'],
@@ -29,7 +31,35 @@ class Providers
 
     public static function name(string $provider): string
     {
-        return $provider === 'custom' ? __('Custom API', 'ai-spamfilter') : self::LIST[$provider]['name'];
+        return match ($provider) {
+            'wordpress' => __('WordPress (Settings > Connectors)', 'ai-spamfilter'),
+            'custom'    => __('Custom API', 'ai-spamfilter'),
+            default     => self::LIST[$provider]['name'],
+        };
+    }
+
+    /** @return string[] De providers die op deze site te kiezen zijn. */
+    public static function available(): array
+    {
+        $ids = array_keys(self::LIST);
+        return self::has_ai_client() ? $ids : array_values(array_diff($ids, ['wordpress']));
+    }
+
+    /** Zonder keuze: de sleutel van AI Translate als die er is, anders de connectors van WordPress. */
+    public static function default_provider(): string
+    {
+        return self::has_ai_client() && self::shared_key('openrouter') === '' ? 'wordpress' : 'openrouter';
+    }
+
+    private static function has_ai_client(): bool
+    {
+        return function_exists('wp_ai_client_prompt') && function_exists('wp_supports_ai') && wp_supports_ai();
+    }
+
+    /** Is alles ingevuld wat voor een verzoek nodig is? */
+    public static function ready(array $config): bool
+    {
+        return $config['model'] !== '' && ($config['provider'] === 'wordpress' || ($config['url'] !== '' && $config['key'] !== ''));
     }
 
     /**
@@ -46,7 +76,7 @@ class Providers
     /** Vul de opgeslagen sleutel en het model aan waar geen eigen waarde is meegegeven. */
     public static function resolve(string $provider, string $customUrl = '', string $key = '', string $model = ''): array
     {
-        $provider = isset(self::LIST[$provider]) ? $provider : 'openrouter';
+        $provider = in_array($provider, self::available(), true) ? $provider : 'openrouter';
         $url = $provider === 'custom' ? self::clean_url($customUrl) : self::LIST[$provider]['url'];
         $slot = self::slot($provider, $url);
         $s = settings();
@@ -130,6 +160,9 @@ class Providers
      */
     public static function models(array $config)
     {
+        if ($config['provider'] === 'wordpress') {
+            return self::connector_models();
+        }
         if ($config['url'] === '') {
             return new \WP_Error('ais', __('Enter a valid https address for the API first.', 'ai-spamfilter'));
         }
@@ -157,6 +190,39 @@ class Providers
                 continue;
             }
             $models[$id] = ['id' => $id, 'label' => $id . self::price($row)];
+        }
+        ksort($models, SORT_NATURAL | SORT_FLAG_CASE);
+        return array_values($models);
+    }
+
+    /**
+     * De tekstmodellen van alle providers die onder Instellingen > Connectors een sleutel hebben.
+     *
+     * @return array<int,array{id:string,label:string}>|\WP_Error
+     */
+    private static function connector_models()
+    {
+        $models = [];
+        $error = '';
+        $registry = \WordPress\AiClient\AiClient::defaultRegistry();
+        $needs = new \WordPress\AiClient\Providers\Models\DTO\ModelRequirements(
+            [\WordPress\AiClient\Providers\Models\Enums\CapabilityEnum::textGeneration()],
+            []
+        );
+        foreach ($registry->getRegisteredProviderIds() as $provider) {
+            try {
+                foreach ($registry->findProviderModelsMetadataForSupport($provider, $needs) as $model) {
+                    if (!preg_match(self::NO_CHAT, $model->getId())) {
+                        $id = $provider . '/' . $model->getId();
+                        $models[$id] = ['id' => $id, 'label' => $id];
+                    }
+                }
+            } catch (\Throwable $e) {
+                $error = $provider . ': ' . $e->getMessage(); // Een andere connector kan het nog wel doen.
+            }
+        }
+        if (!$models) {
+            return new \WP_Error('ais', $error ?: __('No AI provider is connected yet. Add a key under Settings > Connectors.', 'ai-spamfilter'));
         }
         ksort($models, SORT_NATURAL | SORT_FLAG_CASE);
         return array_values($models);

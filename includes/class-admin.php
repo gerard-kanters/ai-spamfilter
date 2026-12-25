@@ -126,7 +126,7 @@ class Admin
     public static function ajax_test(): void
     {
         $config = self::posted_config();
-        if ($config['url'] === '' || $config['key'] === '' || $config['model'] === '') {
+        if (!Providers::ready($config)) {
             wp_send_json_error(['message' => __('Provider, key or model is missing.', 'ai-spamfilter')]);
         }
         $start = microtime(true);
@@ -152,7 +152,7 @@ class Admin
         $old = settings();
         $key = trim(sanitize_text_field($in['api_key'] ?? ''));
         $provider = sanitize_key($in['provider'] ?? '');
-        $provider = isset(Providers::LIST[$provider]) ? $provider : $old['provider'];
+        $provider = in_array($provider, Providers::available(), true) ? $provider : $old['provider'];
         $url = $provider === 'custom' ? Providers::clean_url($in['custom_url'] ?? '') : $old['custom_url'];
         if ($provider === 'custom' && $url === '') {
             wp_safe_redirect(self::url(['melding' => 'adres']));
@@ -243,7 +243,9 @@ class Admin
             <?php if (isset($messages[$notice])) : ?>
                 <div class="notice notice-<?php echo esc_attr($messages[$notice][0]); ?>"><p><?php echo esc_html($messages[$notice][1]); ?></p></div>
             <?php endif; ?>
-            <?php if ($config['key'] === '' || $config['model'] === '') : ?>
+            <?php if (get_option(OPTION) === false) : ?>
+                <div class="notice notice-info"><p><?php esc_html_e('Only the fixed rules work now. The AI check starts once you save the settings below; from then on, submitted text is sent to the provider you choose.', 'ai-spamfilter'); ?></p></div>
+            <?php elseif (!Providers::ready($config)) : ?>
                 <div class="notice notice-warning"><p><?php
                     /* translators: %s: API provider */
                     echo esc_html(sprintf(__('There is no key or model for %s. Only the fixed rules work now.', 'ai-spamfilter'), Providers::name($config['provider'])));
@@ -334,7 +336,7 @@ class Admin
                     </td></tr>
                     <tr><th><label for="ais-provider"><?php esc_html_e('API provider', 'ai-spamfilter'); ?></label></th><td>
                         <select id="ais-provider" name="provider">
-                            <?php foreach (array_keys(Providers::LIST) as $id) : ?>
+                            <?php foreach (Providers::available() as $id) : ?>
                                 <option value="<?php echo esc_attr($id); ?>" <?php selected($config['provider'], $id); ?>><?php echo esc_html(Providers::name($id)); ?></option>
                             <?php endforeach; ?>
                         </select>
@@ -344,7 +346,7 @@ class Admin
                         <p class="description" id="ais-zdr" <?php echo $config['provider'] === 'openrouter' ? '' : 'hidden'; ?>><?php esc_html_e('Requests only go to providers that do not retain any data (ZDR).', 'ai-spamfilter'); ?></p>
                         <p class="description" id="ais-no-zdr" <?php echo $config['provider'] === 'openrouter' ? 'hidden' : ''; ?>><?php esc_html_e('Note: zero data retention is not enforced here. Check the terms; messages and newsletter addresses are sent to this provider.', 'ai-spamfilter'); ?></p>
                     </td></tr>
-                    <tr><th><label for="ais-key"><?php esc_html_e('API key', 'ai-spamfilter'); ?></label></th><td>
+                    <tr id="ais-key-row" <?php echo $config['provider'] === 'wordpress' ? 'hidden' : ''; ?>><th><label for="ais-key"><?php esc_html_e('API key', 'ai-spamfilter'); ?></label></th><td>
                         <input id="ais-key" type="password" name="api_key" class="regular-text" autocomplete="new-password">
                         <?php if ($ownKey) : ?><label><input id="ais-clear" type="checkbox" name="clear_key" value="1"> <?php esc_html_e('Delete saved key', 'ai-spamfilter'); ?></label><?php endif; ?>
                         <p class="description"><?php esc_html_e('Empty: the key saved earlier for this provider, or else the one from AI Translate.', 'ai-spamfilter'); ?></p>

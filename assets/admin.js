@@ -38,6 +38,7 @@
 
     function toggle() {
         $('ais-url-row').hidden = provider.value !== 'custom';
+        $('ais-key-row').hidden = provider.value === 'wordpress';
         own.hidden = model.value !== '__own';
         $('ais-zdr').hidden = provider.value !== 'openrouter';
         $('ais-no-zdr').hidden = provider.value === 'openrouter';

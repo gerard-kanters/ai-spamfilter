@@ -4,7 +4,7 @@ Tags: spam, contact form, comments, anti-spam, artificial intelligence
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.4.0
+Stable tag: 1.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -42,7 +42,7 @@ The integrations with Gravity Forms and Elementor Pro follow their documented ho
 
 == External services ==
 
-This plugin sends text to the AI provider that you choose on the settings page, to judge whether it is spam. Nothing is sent until an API key is available: one you enter, or one from the AI Translate plugin. You can switch off the AI check separately for forms, comments and the newsletter.
+This plugin sends text to the AI provider that you choose on the settings page, to judge whether it is spam. Nothing is sent until you have saved the settings of this plugin and an API key is available: one you enter, one from Settings > Connectors, or one from the AI Translate plugin. You can switch off the AI check separately for forms, comments and the newsletter.
 
 What is sent, each time a visitor submits something:
 
@@ -55,6 +55,7 @@ When you fetch the list of models on the settings page, only your API key is sen
 
 The providers and their terms:
 
+* WordPress (Settings > Connectors), from WordPress 7.0: the request goes to the provider of the model you pick, such as OpenAI ([terms and privacy](https://openai.com/policies/)), Anthropic ([terms](https://www.anthropic.com/legal/commercial-terms), [privacy](https://www.anthropic.com/legal/privacy)) or Google ([terms](https://ai.google.dev/gemini-api/terms), [privacy](https://policies.google.com/privacy)).
 * OpenRouter: [terms](https://openrouter.ai/terms), [privacy](https://openrouter.ai/privacy). Requests only go to endpoints with zero data retention.
 * OpenAI: [terms and privacy](https://openai.com/policies/)
 * DeepSeek: [terms](https://cdn.deepseek.com/policies/en-US/deepseek-terms-of-use.html), [privacy](https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html)
@@ -66,8 +67,9 @@ The providers and their terms:
 
 1. Upload the zip file under Plugins > Add New > Upload Plugin and activate the plugin.
 2. Go to Settings > Spam filter.
-3. Choose an API provider, enter an API key, fetch the models and pick one.
-4. Test the model and save.
+3. Choose an API provider. With WordPress 7.0 or later you can use the keys under Settings > Connectors; for other providers, enter an API key.
+4. Fetch the models, pick one and test it.
+5. Save. The AI check starts only after you have saved.
 
 == Frequently Asked Questions ==
 
@@ -84,6 +86,11 @@ A log with a reference to each entry, the verdict and the reason. It also contai
 The settings and the log are removed, including emails that are still held back.
 
 == Changelog ==
+
+= 1.5.0 =
+* Adds the AI connectors of WordPress 7 as a provider, so no separate key is needed.
+* Starts the AI check only after the settings have been saved.
+* Gives the AI model its instructions in English and asks for reasons in the language of the site.
 
 = 1.4.0 =
 * Renames the plugin from NetCare Spamfilter to AI Spamfilter. Settings of the old plugin are not carried over.

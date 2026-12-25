@@ -2,7 +2,7 @@
 /**
  * Plugin Name: AI Spamfilter
  * Description: Checks contact forms (Contact Form 7, WPForms, Fluent Forms and others), comments and newsletter sign-ups with fixed rules and AI. Spam from forms is set aside instead of refused.
- * Version: 1.4.0
+ * Version: 1.5.0
  * Plugin URI: https://github.com/gerard-kanters/ai-spamfilter
  * Author: NetCare
  * Author URI: https://netcare.nl/
@@ -20,7 +20,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-const VERSION = '1.4.0';
+const VERSION = '1.5.0';
 const OPTION = 'ai_spamfilter';
 const CRON_HOOK = 'ai_spamfilter_cleanup';
 
@@ -48,7 +48,7 @@ function settings(): array
         'ai_forms'        => true,
         'ai_comments'     => true,
         'ai_newsletter'   => true,
-        'provider'        => 'openrouter',
+        'provider'        => Providers::default_provider(),
         'custom_url'      => '',
         'api_keys'        => [],
         'models'          => [],
@@ -63,7 +63,7 @@ function settings(): array
 }
 
 add_action('init', function () {
-    // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- De plugin staat niet op WordPress.org en levert zijn eigen vertaling mee.
+    // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- De plugin levert zijn eigen Nederlandse vertaling mee.
     load_plugin_textdomain('ai-spamfilter', false, dirname(plugin_basename(__FILE__)) . '/languages');
     if (get_option('ai_spamfilter_version') !== VERSION) {
         Log::install(); // Bijwerken draait de activering niet opnieuw.
