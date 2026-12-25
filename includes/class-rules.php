@@ -1,0 +1,82 @@
+<?php
+
+namespace NetCare\Spamfilter;
+
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+/** Vaste regels: gratis, direct, en er gaat niets naar buiten. */
+class Rules
+{
+    private const FREEMAIL = [
+        'gmail.com', 'googlemail.com', 'outlook.com', 'hotmail.com', 'hotmail.nl', 'live.com', 'live.nl', 'msn.com',
+        'yahoo.com', 'icloud.com', 'me.com', 'proton.me', 'protonmail.com', 'gmx.com', 'gmx.net', 'gmx.de', 'web.de',
+        'ziggo.nl', 'kpnmail.nl', 'planet.nl', 'xs4all.nl', 'home.nl', 'hetnet.nl', 'telenet.be', 'skynet.be',
+    ];
+
+    public static function verdict(string $verdict, string $method, int $confidence, string $reason): array
+    {
+        return compact('verdict', 'method', 'confidence', 'reason');
+    }
+
+    /** Eén lange reeks willekeurige letters, zoals DGLdiQGkQBPXpEdqCVtx of ABCDEFG1234567HIJKLMN. */
+    public static function is_random_token(string $text): bool
+    {
+        $text = trim($text);
+        if (preg_match('/^[A-Z]{5,}[0-9]{5,}[A-Z]{5,}$/', $text)) {
+            return true;
+        }
+        return preg_match('/^[A-Za-z]{10,}$/', $text) && preg_match_all('/[A-Z]/', substr($text, 1)) >= 3;
+    }
+
+    /** Gmail negeert puntjes; bots strooien ze rond. Vier of meer is geen echt adres. */
+    public static function is_dotted_gmail(string $email): bool
+    {
+        return preg_match('/^([^@]+)@(gmail|googlemail)\.com$/', strtolower(trim($email)), $m)
+            && substr_count($m[1], '.') >= 4;
+    }
+
+    /** @param string[] $texts Ingevulde teksten. */
+    public static function check_form(array $texts, string $email): ?array
+    {
+        if (self::is_dotted_gmail($email)) {
+            return self::verdict('spam', 'regel', 100, 'Gmail-adres vol puntjes');
+        }
+        foreach ($texts as $text) {
+            if (self::is_random_token($text)) {
+                return self::verdict('spam', 'regel', 100, 'Willekeurige tekens');
+            }
+        }
+        return null;
+    }
+
+    public static function check_newsletter(string $email): ?array
+    {
+        if (self::is_dotted_gmail($email)) {
+            return self::verdict('spam', 'regel', 100, 'Gmail-adres vol puntjes');
+        }
+        $domain = substr((string) strrchr($email, '@'), 1);
+        if ($domain !== '' && !in_array($domain, self::FREEMAIL, true) && self::is_burst($domain, $email)) {
+            return self::verdict('spam', 'regel', 95, 'Meerdere onbevestigde aanmeldingen van ' . $domain);
+        }
+        return null;
+    }
+
+    /** Twee of meer andere adressen van een domein die nooit bevestigd zijn, en geen enkele bevestigde. */
+    private static function is_burst(string $domain, string $email): bool
+    {
+        global $wpdb;
+        $table = $wpdb->prefix . 'subscribe2';
+        $like = '%@' . $wpdb->esc_like($domain);
+        $row = $wpdb->get_row($wpdb->prepare(
+            "SELECT SUM(active = '1') AS confirmed, SUM(active = '0') AS pending FROM $table WHERE email LIKE %s AND email <> %s",
+            $like,
+            $email
+        ));
+        if ($row && (int) $row->confirmed > 0) {
+            return false;
+        }
+        return ($row ? (int) $row->pending : 0) + Log::blocked_from_domain($domain) >= 2;
+    }
+}

@@ -1,0 +1,115 @@
+<?php
+
+namespace NetCare\Spamfilter;
+
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+/**
+ * Logboek van beoordelingen. De tekst van een formulier staat hier niet in, alleen een verwijzing naar de
+ * inzending. Bij de nieuwsbrief wordt het adres bewaard, anders is een vergissing niet te herstellen.
+ */
+class Log
+{
+    public static function table(): string
+    {
+        global $wpdb;
+        return $wpdb->prefix . 'netcare_spamfilter_log';
+    }
+
+    public static function install(): void
+    {
+        global $wpdb;
+        require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+        dbDelta('CREATE TABLE ' . self::table() . " (
+            id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+            created_at datetime NOT NULL,
+            source varchar(20) NOT NULL,
+            form_id bigint(20) unsigned NOT NULL DEFAULT 0,
+            object_id bigint(20) unsigned NOT NULL DEFAULT 0,
+            email varchar(190) NOT NULL DEFAULT '',
+            verdict varchar(10) NOT NULL,
+            method varchar(10) NOT NULL,
+            confidence tinyint(3) unsigned NOT NULL DEFAULT 0,
+            reason varchar(255) NOT NULL DEFAULT '',
+            PRIMARY KEY  (id),
+            KEY verdict_created (verdict, created_at),
+            KEY email (email)
+        ) " . $wpdb->get_charset_collate() . ';');
+    }
+
+    /** @param array $verdict Resultaat met verdict, method, confidence en reason. */
+    public static function add(string $source, array $verdict, int $formId = 0, int $objectId = 0, string $email = ''): void
+    {
+        global $wpdb;
+        $wpdb->insert(self::table(), [
+            'created_at' => current_time('mysql'),
+            'source'     => $source,
+            'form_id'    => $formId,
+            'object_id'  => $objectId,
+            'email'      => mb_substr($email, 0, 190),
+            'verdict'    => $verdict['verdict'],
+            'method'     => $verdict['method'],
+            'confidence' => $verdict['confidence'],
+            'reason'     => mb_substr($verdict['reason'], 0, 255),
+        ]);
+    }
+
+    public static function set(int $id, array $values): void
+    {
+        global $wpdb;
+        $wpdb->update(self::table(), $values, ['id' => $id]);
+    }
+
+    public static function get(int $id): ?object
+    {
+        global $wpdb;
+        return $wpdb->get_row($wpdb->prepare('SELECT * FROM ' . self::table() . ' WHERE id = %d', $id)) ?: null;
+    }
+
+    /** @return object[] */
+    public static function latest(string $verdict, int $limit = 100): array
+    {
+        global $wpdb;
+        if ($verdict === '') {
+            return $wpdb->get_results($wpdb->prepare('SELECT * FROM ' . self::table() . ' ORDER BY id DESC LIMIT %d', $limit));
+        }
+        return $wpdb->get_results($wpdb->prepare(
+            'SELECT * FROM ' . self::table() . ' WHERE verdict = %s ORDER BY id DESC LIMIT %d',
+            $verdict,
+            $limit
+        ));
+    }
+
+    /** Of de beheerder dit adres eerder heeft vrijgegeven. */
+    public static function is_released(string $email): bool
+    {
+        global $wpdb;
+        return (bool) $wpdb->get_var($wpdb->prepare(
+            'SELECT id FROM ' . self::table() . " WHERE email = %s AND verdict = 'released' LIMIT 1",
+            $email
+        ));
+    }
+
+    /** Aantal verschillende geweigerde adressen van een domein. */
+    public static function blocked_from_domain(string $domain): int
+    {
+        global $wpdb;
+        return (int) $wpdb->get_var($wpdb->prepare(
+            'SELECT COUNT(DISTINCT email) FROM ' . self::table() . " WHERE source = 'newsletter' AND verdict = 'spam' AND email LIKE %s",
+            '%@' . $wpdb->esc_like($domain)
+        ));
+    }
+
+    public static function cleanup(): void
+    {
+        global $wpdb;
+        $days = max(1, (int) settings()['retention_days']);
+        $wpdb->query($wpdb->prepare(
+            'DELETE FROM ' . self::table() . ' WHERE created_at < DATE_SUB(%s, INTERVAL %d DAY)',
+            current_time('mysql'),
+            $days
+        ));
+    }
+}
