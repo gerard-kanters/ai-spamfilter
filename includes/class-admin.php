@@ -193,7 +193,7 @@ class Admin
 
     public static function release(): void
     {
-        $id = (int) ($_POST['id'] ?? 0); // phpcs:ignore WordPress.Security.NonceVerification.Missing
+        $id = absint(wp_unslash($_POST['id'] ?? 0)); // phpcs:ignore WordPress.Security.NonceVerification.Missing
         self::guard('netcare_spamfilter_release_' . $id);
         $row = Log::get($id);
         $ok = false;

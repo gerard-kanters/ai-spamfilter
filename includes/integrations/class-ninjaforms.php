@@ -39,7 +39,7 @@ class NinjaForms extends Integration
     public static function check($actions, $form, $data)
     {
         // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Ninja Forms heeft de nonce al gecontroleerd.
-        $submitting = wp_doing_ajax() && ($_POST['action'] ?? '') === 'nf_ajax_submit' && empty($_POST['nf_resume']);
+        $submitting = wp_doing_ajax() && sanitize_key(wp_unslash($_POST['action'] ?? '')) === 'nf_ajax_submit' && empty($_POST['nf_resume']);
         if (!$submitting || !is_array($actions) || !is_numeric($data['id'] ?? null)) {
             return $actions; // Een voorbeeldweergave, of een actie die in het beheer opnieuw wordt uitgevoerd.
         }

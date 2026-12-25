@@ -67,10 +67,11 @@ class Rules
     private static function is_burst(string $domain, string $email): bool
     {
         global $wpdb;
-        $table = $wpdb->prefix . 'subscribe2';
         $like = '%@' . $wpdb->esc_like($domain);
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Tabel van Subscribe2; het aantal moet actueel zijn.
         $row = $wpdb->get_row($wpdb->prepare(
-            "SELECT SUM(active = '1') AS confirmed, SUM(active = '0') AS pending FROM $table WHERE email LIKE %s AND email <> %s",
+            "SELECT SUM(active = '1') AS confirmed, SUM(active = '0') AS pending FROM %i WHERE email LIKE %s AND email <> %s",
+            $wpdb->prefix . 'subscribe2',
             $like,
             $email
         ));

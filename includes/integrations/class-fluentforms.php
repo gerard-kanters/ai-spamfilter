@@ -43,6 +43,7 @@ class FluentForms extends Integration
     public static function forms(): array
     {
         global $wpdb;
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Tabel van Fluent Forms.
         return wp_list_pluck($wpdb->get_results("SELECT id, title FROM {$wpdb->prefix}fluentform_forms ORDER BY id"), 'title', 'id');
     }
 
@@ -66,6 +67,7 @@ class FluentForms extends Integration
         }
         if (self::is_spam(self::judge((int) $form->id, $fields, (int) $insertId))) {
             self::$quarantined = true;
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Tabel van Fluent Forms.
             $wpdb->update($wpdb->prefix . 'fluentform_submissions', ['status' => 'spam'], ['id' => (int) $insertId]);
         }
     }
@@ -74,6 +76,7 @@ class FluentForms extends Integration
     public static function elements(int $formId): array
     {
         global $wpdb;
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Tabel van Fluent Forms.
         $json = $wpdb->get_var($wpdb->prepare("SELECT form_fields FROM {$wpdb->prefix}fluentform_forms WHERE id = %d", $formId));
         $fields = json_decode((string) $json, true);
         $found = [];
@@ -113,13 +116,16 @@ class FluentForms extends Integration
             return false;
         }
         $table = $wpdb->prefix . 'fluentform_submissions';
-        $entry = $wpdb->get_row($wpdb->prepare("SELECT id, form_id, response FROM $table WHERE id = %d AND status = 'spam'", $row->object_id));
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Tabel van Fluent Forms.
+        $entry = $wpdb->get_row($wpdb->prepare("SELECT id, form_id, response FROM %i WHERE id = %d AND status = 'spam'", $table, $row->object_id));
         $form = $entry ? \FluentForm\App\Models\Form::find((int) $entry->form_id) : null;
         if (!$form) {
             return false;
         }
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Tabel van Fluent Forms.
         $wpdb->update($table, ['status' => 'unread'], ['id' => $entry->id]);
         self::$quarantined = false;
+        // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Hook van Fluent Forms, die de meldingen verstuurt.
         do_action('fluentform/submission_inserted', (int) $entry->id, json_decode($entry->response, true), $form);
         return true;
     }

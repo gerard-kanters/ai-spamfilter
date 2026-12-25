@@ -12,6 +12,7 @@ if (!defined('ABSPATH')) {
  */
 class Providers
 {
+    // phpcs:disable PluginCheck.CodeAnalysis.AIProvider.DirectIntegration -- De beheerder kiest zelf provider en model; WordPress 6.2 heeft nog geen AI Client.
     public const LIST = [
         'openrouter' => ['name' => 'OpenRouter', 'url' => 'https://openrouter.ai/api/v1'],
         'openai'     => ['name' => 'OpenAI/ChatGPT', 'url' => 'https://api.openai.com/v1'],
@@ -20,6 +21,7 @@ class Providers
         'deepinfra'  => ['name' => 'DeepInfra', 'url' => 'https://api.deepinfra.com/v1/openai'],
         'custom'     => ['name' => 'Custom API', 'url' => ''],
     ];
+    // phpcs:enable PluginCheck.CodeAnalysis.AIProvider.DirectIntegration
     private const DEFAULT_MODELS = ['openrouter' => 'openai/gpt-6-luna'];
     /** Modellen die geen tekstgesprek voeren. */
     private const NO_CHAT = '/dall-e|whisper|audio|image|realtime|transcribe|tts|embed|moderation|codex|sora|computer-use|deep-research'
@@ -145,7 +147,7 @@ class Providers
         }
         // De meeste providers zetten de lijst in 'data', een enkele geeft hem kaal terug.
         $rows = is_array($data) ? ($data['data'] ?? $data) : null;
-        if ($code !== 200 || !is_array($rows) || !array_is_list($rows)) {
+        if ($code !== 200 || !is_array($rows) || array_values($rows) !== $rows) {
             return new \WP_Error('ncs', sprintf(/* translators: %d: HTTP status code */ __('This provider does not return a list of models (HTTP %d). Enter the model manually.', 'netcare-spamfilter'), $code));
         }
         $models = [];

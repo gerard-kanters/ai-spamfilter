@@ -11,6 +11,7 @@ if (!defined('ABSPATH')) {
  * inzending. Uitzonderingen, omdat een vergissing anders niet te herstellen is: het adres bij de nieuwsbrief, en de
  * vastgehouden mails (payload) bij formulierplugins zonder eigen spammap.
  */
+// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Eigen tabel van deze plugin; WordPress heeft hier geen functies voor.
 class Log
 {
     public static function table(): string
@@ -84,7 +85,7 @@ class Log
     public static function get(int $id): ?object
     {
         global $wpdb;
-        return $wpdb->get_row($wpdb->prepare('SELECT * FROM ' . self::table() . ' WHERE id = %d', $id)) ?: null;
+        return $wpdb->get_row($wpdb->prepare('SELECT * FROM %i WHERE id = %d', self::table(), $id)) ?: null;
     }
 
     /** @return object[] */
@@ -92,10 +93,11 @@ class Log
     {
         global $wpdb;
         if ($verdict === '') {
-            return $wpdb->get_results($wpdb->prepare('SELECT * FROM ' . self::table() . ' ORDER BY id DESC LIMIT %d', $limit));
+            return $wpdb->get_results($wpdb->prepare('SELECT * FROM %i ORDER BY id DESC LIMIT %d', self::table(), $limit));
         }
         return $wpdb->get_results($wpdb->prepare(
-            'SELECT * FROM ' . self::table() . ' WHERE verdict = %s ORDER BY id DESC LIMIT %d',
+            'SELECT * FROM %i WHERE verdict = %s ORDER BY id DESC LIMIT %d',
+            self::table(),
             $verdict,
             $limit
         ));
@@ -106,7 +108,8 @@ class Log
     {
         global $wpdb;
         return (bool) $wpdb->get_var($wpdb->prepare(
-            'SELECT id FROM ' . self::table() . " WHERE email = %s AND verdict = 'released' LIMIT 1",
+            "SELECT id FROM %i WHERE email = %s AND verdict = 'released' LIMIT 1",
+            self::table(),
             $email
         ));
     }
@@ -116,7 +119,8 @@ class Log
     {
         global $wpdb;
         return (int) $wpdb->get_var($wpdb->prepare(
-            'SELECT COUNT(DISTINCT email) FROM ' . self::table() . " WHERE source = 'newsletter' AND verdict = 'spam' AND email LIKE %s",
+            "SELECT COUNT(DISTINCT email) FROM %i WHERE source = 'newsletter' AND verdict = 'spam' AND email LIKE %s",
+            self::table(),
             '%@' . $wpdb->esc_like($domain)
         ));
     }
@@ -126,7 +130,8 @@ class Log
         global $wpdb;
         $days = max(1, (int) settings()['retention_days']);
         $wpdb->query($wpdb->prepare(
-            'DELETE FROM ' . self::table() . ' WHERE created_at < DATE_SUB(%s, INTERVAL %d DAY)',
+            'DELETE FROM %i WHERE created_at < DATE_SUB(%s, INTERVAL %d DAY)',
+            self::table(),
             current_time('mysql'),
             $days
         ));

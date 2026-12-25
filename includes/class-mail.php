@@ -29,6 +29,7 @@ class Mail
         $headers = is_array($headers) ? $headers : explode("\n", str_replace("\r\n", "\n", (string) $headers));
         // Dit filter staat bij het vrijgeven niet meer; leg het soort bericht daarom vast.
         if (!preg_grep('/^\s*content-type\s*:/i', array_filter($headers, 'is_string'))) {
+            // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Filter van WordPress zelf.
             $headers[] = 'Content-Type: ' . apply_filters('wp_mail_content_type', 'text/plain');
         }
         $row = Log::get(self::$logId);
