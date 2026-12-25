@@ -7,12 +7,23 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * Contactformulieren. De controle draait na die van Fluent Forms zelf (reCAPTCHA, trefwoorden, lokveld). Spam krijgt
+ * Fluent Forms. De controle draait na die van Fluent Forms zelf (reCAPTCHA, trefwoorden, lokveld). Spam krijgt
  * de status 'spam' en geen meldingsmail; de bezoeker ziet de gewone bevestiging.
  */
-class FluentForms
+class FluentForms extends Integration
 {
-    private const TEXT_ELEMENTS = ['input_text', 'textarea', 'select', 'input_radio', 'input_checkbox', 'input_url'];
+    public const ID = 'fluentform';
+    public const NAME = 'Fluent Forms';
+
+    private const TYPES = [
+        'textarea'       => 'message',
+        'input_email'    => 'email',
+        'input_text'     => 'text',
+        'input_url'      => 'text',
+        'select'         => 'text',
+        'input_radio'    => 'text',
+        'input_checkbox' => 'text',
+    ];
 
     private static bool $quarantined = false;
 
@@ -24,60 +35,39 @@ class FluentForms
         add_filter('fluentform/skip_submission_success_event', [self::class, 'skip_success_event']);
     }
 
+    public static function active(): bool
+    {
+        return defined('FLUENTFORM');
+    }
+
+    public static function forms(): array
+    {
+        global $wpdb;
+        return wp_list_pluck($wpdb->get_results("SELECT id, title FROM {$wpdb->prefix}fluentform_forms ORDER BY id"), 'title', 'id');
+    }
+
+    public static function entry_url(object $row): string
+    {
+        return admin_url('admin.php?page=fluent_forms&route=entries&form_id=' . (int) $row->form_id . '#/entries/' . (int) $row->object_id);
+    }
+
     public static function check_entry($insertId, $values, $form): void
     {
         global $wpdb;
         self::$quarantined = false;
-        $formId = (int) $form->id;
-        $settings = settings();
-        if (!$insertId || !$settings['forms'] || in_array($formId, array_map('intval', $settings['skip_forms']), true)) {
+        if (!$insertId || !is_array($values)) {
             return;
         }
-        $elements = self::elements($formId);
-        // Alleen formulieren met een berichtveld; een kaal aanmeldformulier valt niet op inhoud te beoordelen.
-        if (!is_array($values) || !in_array('textarea', array_column($elements, 'element'), true)) {
-            return;
+        $fields = [];
+        foreach (self::elements((int) $form->id) as $name => $field) {
+            if (isset(self::TYPES[$field['element']])) {
+                $fields[] = self::field(self::TYPES[$field['element']], $field['label'], $values[$name] ?? '');
+            }
         }
-        $verdict = self::classify($values, $elements);
-        Log::add('form', $verdict, $formId, (int) $insertId);
-        if ($verdict['verdict'] === 'spam') {
+        if (self::is_spam(self::judge((int) $form->id, $fields, (int) $insertId))) {
             self::$quarantined = true;
             $wpdb->update($wpdb->prefix . 'fluentform_submissions', ['status' => 'spam'], ['id' => (int) $insertId]);
         }
-    }
-
-    /**
-     * @param array $values   Ingevulde waarden.
-     * @param array $elements Velden uit elements().
-     */
-    public static function classify(array $values, array $elements): array
-    {
-        $texts = [];
-        $free = [];
-        $email = '';
-        foreach ($elements as $name => $field) {
-            $value = $values[$name] ?? '';
-            $value = trim(is_array($value) ? implode(', ', array_filter($value, 'is_scalar')) : (string) $value);
-            if ($value === '') {
-                continue;
-            }
-            if ($field['element'] === 'input_email') {
-                $email = $email ?: $value;
-            } elseif (in_array($field['element'], self::TEXT_ELEMENTS, true)) {
-                $texts[$field['label']] = $value;
-                if ($field['element'] === 'textarea') {
-                    $free[] = $value;
-                }
-            }
-        }
-        $verdict = Rules::check_form($free, $email);
-        if ($verdict) {
-            return $verdict;
-        }
-        if (!$free || !settings()['ai_forms']) {
-            return Rules::verdict('ham', 'regel', 0, '');
-        }
-        return Ai::check_form($texts);
     }
 
     /** @return array<string,array{element:string,label:string}> Velden van het formulier, ook die in kolommen. */

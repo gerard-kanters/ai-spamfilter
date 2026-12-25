@@ -38,6 +38,26 @@ class Admin
         ];
     }
 
+    private static function source_label(object $row): string
+    {
+        if ($row->source === 'newsletter') {
+            /* translators: %s: email address */
+            return sprintf(__('Newsletter: %s', 'netcare-spamfilter'), $row->email);
+        }
+        if ($row->source === 'comment') {
+            /* translators: %d: comment number */
+            return $row->object_id ? sprintf(__('Comment %d', 'netcare-spamfilter'), $row->object_id) : __('Comment', 'netcare-spamfilter');
+        }
+        $class = Integrations::FORMS[$row->source] ?? null;
+        $name = $class ? $class::NAME : $row->source;
+        if ($row->object_id) {
+            /* translators: %d: entry number */
+            return $name . ': ' . sprintf(__('Entry %d', 'netcare-spamfilter'), $row->object_id);
+        }
+        /* translators: %d: form number */
+        return $row->form_id ? $name . ': ' . sprintf(__('Form %d', 'netcare-spamfilter'), $row->form_id) : $name;
+    }
+
     private static function url(array $args = []): string
     {
         return add_query_arg(['page' => self::PAGE] + $args, admin_url('options-general.php'));
@@ -147,13 +167,16 @@ class Admin
         }
         $model = sanitize_text_field($in['model'] ?? '');
         $model = $model === '__own' ? sanitize_text_field($in['model_own'] ?? '') : $model;
-        $shown = array_map('intval', (array) ($in['form_ids'] ?? []));
-        $checked = array_map('intval', (array) ($in['check_forms'] ?? []));
+        // Alleen getoonde formulieren wijzigen; keuzes voor een plugin die nu uit staat blijven bewaard.
+        $shown = array_map('sanitize_text_field', array_filter((array) ($in['form_ids'] ?? []), 'is_string'));
+        $checked = array_map('sanitize_text_field', array_filter((array) ($in['check_forms'] ?? []), 'is_string'));
         update_option(OPTION, [
             'forms'          => !empty($in['forms']),
+            'comments'       => !empty($in['comments']),
             'newsletter'     => !empty($in['newsletter']),
-            'skip_forms'     => array_values(array_diff($shown, $checked)),
+            'skip_forms'     => array_values(array_unique(array_merge(array_diff($old['skip_forms'], $shown), array_diff($shown, $checked)))),
             'ai_forms'       => !empty($in['ai_forms']),
+            'ai_comments'    => !empty($in['ai_comments']),
             'ai_newsletter'  => !empty($in['ai_newsletter']),
             'provider'       => $provider,
             'custom_url'     => $url,
@@ -175,7 +198,7 @@ class Admin
         $row = Log::get($id);
         $ok = false;
         if ($row && $row->verdict === 'spam') {
-            $ok = $row->source === 'form' ? FluentForms::release($row) : Subscribe2::release($row);
+            $ok = Integrations::release($row);
             if ($ok) {
                 Log::set($id, ['verdict' => 'released']);
             }
@@ -186,7 +209,6 @@ class Admin
 
     public static function render(): void
     {
-        global $wpdb;
         $s = settings();
         // phpcs:disable WordPress.Security.NonceVerification.Recommended -- alleen weergave.
         $notice = sanitize_key($_GET['melding'] ?? '');
@@ -197,7 +219,7 @@ class Admin
         $messages = [
             'opgeslagen'  => ['success', __('Settings saved.', 'netcare-spamfilter')],
             'adres'       => ['error', __('Not saved: enter a valid https address for the API.', 'netcare-spamfilter')],
-            'vrijgegeven' => ['success', __('Released. The notification or confirmation email will still be sent.', 'netcare-spamfilter')],
+            'vrijgegeven' => ['success', __('Released. Emails that were held back have been sent; a comment is waiting for your approval.', 'netcare-spamfilter')],
             'mislukt'     => ['error', __('Release failed. The entry may have been deleted or changed.', 'netcare-spamfilter')],
         ];
         $config = Providers::config();
@@ -205,8 +227,8 @@ class Admin
         $ownModel = (string) ($s['models'][$slot] ?? '');
         $sharedModel = Providers::shared_model($config['provider'], $slot);
         $ownKey = !empty($s['api_keys'][$slot]);
-        $hasForms = defined('FLUENTFORM');
-        $forms = $hasForms ? $wpdb->get_results("SELECT id, title FROM {$wpdb->prefix}fluentform_forms ORDER BY id") : [];
+        $plugins = Integrations::active_forms();
+        $supported = implode(', ', array_map(fn($class) => $class::NAME, Integrations::FORMS));
         $check = function (string $name, string $label) use ($s) {
             printf(
                 '<label><input type="checkbox" name="%s" value="1" %s> %s</label><br>',
@@ -243,19 +265,11 @@ class Admin
                     <tr>
                         <td><?php echo esc_html($row->created_at); ?></td>
                         <td>
-                            <?php if ($row->source === 'form' && $row->object_id) : ?>
-                                <a href="<?php echo esc_url(admin_url('admin.php?page=fluent_forms&route=entries&form_id=' . (int) $row->form_id . '#/entries/' . (int) $row->object_id)); ?>"><?php
-                                    /* translators: %d: entry number */
-                                    echo esc_html(sprintf(__('Entry %d', 'netcare-spamfilter'), (int) $row->object_id));
-                                ?></a>
+                            <?php $url = Integrations::entry_url($row); ?>
+                            <?php if ($url !== '') : ?>
+                                <a href="<?php echo esc_url($url); ?>"><?php echo esc_html(self::source_label($row)); ?></a>
                             <?php else : ?>
-                                <?php
-                                echo esc_html($row->source === 'form'
-                                    /* translators: %d: form number */
-                                    ? sprintf(__('Form %d', 'netcare-spamfilter'), (int) $row->form_id)
-                                    /* translators: %s: email address */
-                                    : sprintf(__('Newsletter: %s', 'netcare-spamfilter'), $row->email));
-                                ?>
+                                <?php echo esc_html(self::source_label($row)); ?>
                             <?php endif; ?>
                         </td>
                         <td><?php echo esc_html($verdicts[$row->verdict] ?? $row->verdict); ?></td>
@@ -285,11 +299,25 @@ class Admin
                     <tr><th><?php esc_html_e('Contact forms', 'netcare-spamfilter'); ?></th><td>
                         <?php $check('forms', __('Check', 'netcare-spamfilter')); ?>
                         <?php $check('ai_forms', __('Also with AI (subject and message, without name and email address)', 'netcare-spamfilter')); ?>
-                        <?php foreach ($forms as $form) : ?>
-                            <input type="hidden" name="form_ids[]" value="<?php echo (int) $form->id; ?>">
-                            <label style="margin-left:24px"><input type="checkbox" name="check_forms[]" value="<?php echo (int) $form->id; ?>" <?php checked(!in_array((int) $form->id, array_map('intval', $s['skip_forms']), true)); ?>> <?php echo esc_html($form->title); ?></label><br>
+                        <?php foreach ($plugins as $source => $class) : ?>
+                            <p style="margin-left:24px"><strong><?php echo esc_html($class::NAME); ?></strong></p>
+                            <?php foreach ($class::forms() as $formId => $title) : ?>
+                                <?php $value = $source . ':' . $formId; ?>
+                                <input type="hidden" name="form_ids[]" value="<?php echo esc_attr($value); ?>">
+                                <label style="margin-left:24px"><input type="checkbox" name="check_forms[]" value="<?php echo esc_attr($value); ?>" <?php checked(!in_array($value, $s['skip_forms'], true)); ?>> <?php echo esc_html($title !== '' ? $title : $value); ?></label><br>
+                            <?php endforeach; ?>
                         <?php endforeach; ?>
-                        <p class="description"><?php echo $hasForms ? __('Only forms with a message field are checked.', 'netcare-spamfilter') : __('Fluent Forms is not active on this site.', 'netcare-spamfilter'); ?></p>
+                        <p class="description"><?php
+                            echo esc_html($plugins
+                                ? __('Only forms with a message field are checked.', 'netcare-spamfilter')
+                                /* translators: %s: list of plugins */
+                                : sprintf(__('No supported form plugin is active. Supported: %s.', 'netcare-spamfilter'), $supported));
+                        ?></p>
+                    </td></tr>
+                    <tr><th><?php esc_html_e('Comments', 'netcare-spamfilter'); ?></th><td>
+                        <?php $check('comments', __('Check', 'netcare-spamfilter')); ?>
+                        <?php $check('ai_comments', __('Also with AI (comment and website, without name and email address)', 'netcare-spamfilter')); ?>
+                        <p class="description"><?php esc_html_e('WordPress comments and product reviews. Comments by users who can write posts are not checked.', 'netcare-spamfilter'); ?></p>
                     </td></tr>
                     <tr><th><?php esc_html_e('Newsletter', 'netcare-spamfilter'); ?></th><td>
                         <?php $check('newsletter', __('Check', 'netcare-spamfilter')); ?>

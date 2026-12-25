@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: NetCare Spamfilter
- * Description: Checks contact form entries (Fluent Forms) and newsletter sign-ups (Subscribe2) with fixed rules and AI. Spam from forms is set aside instead of refused.
- * Version: 1.2.0
+ * Description: Checks contact forms (Contact Form 7, WPForms, Fluent Forms and others), comments and newsletter sign-ups with fixed rules and AI. Spam from forms is set aside instead of refused.
+ * Version: 1.3.0
  * Author: NetCare
  * Author URI: https://netcare.nl/
  * Requires at least: 6.2
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-const VERSION = '1.2.0';
+const VERSION = '1.3.0';
 const OPTION = 'netcare_spamfilter';
 const CRON_HOOK = 'netcare_spamfilter_cleanup';
 
@@ -26,18 +26,25 @@ require_once __DIR__ . '/includes/class-log.php';
 require_once __DIR__ . '/includes/class-rules.php';
 require_once __DIR__ . '/includes/class-providers.php';
 require_once __DIR__ . '/includes/class-ai.php';
-require_once __DIR__ . '/includes/class-fluentforms.php';
-require_once __DIR__ . '/includes/class-subscribe2.php';
+require_once __DIR__ . '/includes/class-mail.php';
+require_once __DIR__ . '/includes/class-integration.php';
+foreach (['fluentforms', 'contactform7', 'wpforms', 'gravityforms', 'ninjaforms', 'formidable', 'forminator', 'elementorforms', 'jetpackforms', 'comments', 'subscribe2'] as $name) {
+    require_once __DIR__ . '/includes/integrations/class-' . $name . '.php';
+}
+unset($name);
+require_once __DIR__ . '/includes/class-integrations.php';
 
 /** Instellingen, aangevuld met de standaardwaarden. */
 function settings(): array
 {
     $saved = get_option(OPTION, []);
-    return array_merge([
+    $settings = array_merge([
         'forms'           => true,
+        'comments'        => true,
         'newsletter'      => true,
         'skip_forms'      => [],
         'ai_forms'        => true,
+        'ai_comments'     => true,
         'ai_newsletter'   => true,
         'provider'        => 'openrouter',
         'custom_url'      => '',
@@ -48,14 +55,20 @@ function settings(): array
         'daily_limit'     => 200,
         'retention_days'  => 90,
     ], is_array($saved) ? $saved : []);
+    // Tot versie 1.3 stonden hier alleen nummers van Fluent Forms.
+    $settings['skip_forms'] = array_map(fn($id) => is_numeric($id) ? 'fluentform:' . $id : (string) $id, $settings['skip_forms']);
+    return $settings;
 }
 
 add_action('init', function () {
     load_plugin_textdomain('netcare-spamfilter', false, dirname(plugin_basename(__FILE__)) . '/languages');
+    if (get_option('netcare_spamfilter_version') !== VERSION) {
+        Log::install(); // Bijwerken draait de activering niet opnieuw.
+        update_option('netcare_spamfilter_version', VERSION);
+    }
 });
 
-FluentForms::register();
-Subscribe2::register();
+Integrations::register();
 
 if (is_admin()) {
     require_once __DIR__ . '/includes/class-admin.php';

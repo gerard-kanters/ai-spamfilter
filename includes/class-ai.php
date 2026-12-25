@@ -54,6 +54,19 @@ class Ai
         return self::ask($prompt, self::redact($body), (int) settings()['threshold']);
     }
 
+    /** @param string $title Titel van het bericht of product waarop wordt gereageerd. */
+    public static function check_comment(string $text, string $url, string $title): array
+    {
+        $prompt = "Je beoordeelt reacties en productbeoordelingen van bezoekers op deze website:\n" . self::context() . "\n\n"
+            . "SPAM is reclame, oplichting, betekenisloze tekst, en een algemeen compliment dat overal onder zou passen en alleen "
+            . "dient om een link of een commerciële website te plaatsen.\n"
+            . "GEEN SPAM is elke reactie, vraag, aanvulling of kritiek die over het onderwerp kan gaan, in welke taal dan ook, ook als "
+            . "die kort, slordig, negatief of grof is. Een link of een eigen website is op zichzelf geen reden.\n"
+            . "Bij twijfel is het geen spam.";
+        $input = 'Gereageerd op: ' . $title . "\nWebsite van de bezoeker: " . ($url !== '' ? $url : 'geen') . "\nReactie: " . $text;
+        return self::ask($prompt, self::redact($input), (int) settings()['threshold']);
+    }
+
     public static function check_newsletter(string $email): array
     {
         $prompt = "Je beoordeelt of een e-mailadres dat zich aanmeldt voor een nieuwsbrief door een bot is ingevuld.\n"

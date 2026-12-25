@@ -8,7 +8,8 @@ if (!defined('ABSPATH')) {
 
 /**
  * Logboek van beoordelingen. De tekst van een formulier staat hier niet in, alleen een verwijzing naar de
- * inzending. Bij de nieuwsbrief wordt het adres bewaard, anders is een vergissing niet te herstellen.
+ * inzending. Uitzonderingen, omdat een vergissing anders niet te herstellen is: het adres bij de nieuwsbrief, en de
+ * vastgehouden mails (payload) bij formulierplugins zonder eigen spammap.
  */
 class Log
 {
@@ -33,14 +34,17 @@ class Log
             method varchar(10) NOT NULL,
             confidence tinyint(3) unsigned NOT NULL DEFAULT 0,
             reason varchar(255) NOT NULL DEFAULT '',
+            payload longtext,
             PRIMARY KEY  (id),
             KEY verdict_created (verdict, created_at),
             KEY email (email)
         ) " . $wpdb->get_charset_collate() . ';');
+        // Tot versie 1.3 was Fluent Forms de enige formulierplugin.
+        $wpdb->update(self::table(), ['source' => 'fluentform'], ['source' => 'form']);
     }
 
     /** @param array $verdict Resultaat met verdict, method, confidence en reason. */
-    public static function add(string $source, array $verdict, int $formId = 0, int $objectId = 0, string $email = ''): void
+    public static function add(string $source, array $verdict, int $formId = 0, int $objectId = 0, string $email = ''): int
     {
         global $wpdb;
         $wpdb->insert(self::table(), [
@@ -54,6 +58,7 @@ class Log
             'confidence' => $verdict['confidence'],
             'reason'     => mb_substr($verdict['reason'], 0, 255),
         ]);
+        return (int) $wpdb->insert_id;
     }
 
     /** Vaste redenen staan in het Engels in het logboek en worden bij het tonen vertaald; die van de AI blijven zoals ze zijn. */
