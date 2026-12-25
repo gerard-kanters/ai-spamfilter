@@ -41,11 +41,11 @@ class Rules
     public static function check_form(array $texts, string $email): ?array
     {
         if (self::is_dotted_gmail($email)) {
-            return self::verdict('spam', 'regel', 100, 'Gmail-adres vol puntjes');
+            return self::verdict('spam', 'regel', 100, 'Gmail address full of dots');
         }
         foreach ($texts as $text) {
             if (self::is_random_token($text)) {
-                return self::verdict('spam', 'regel', 100, 'Willekeurige tekens');
+                return self::verdict('spam', 'regel', 100, 'Random characters');
             }
         }
         return null;
@@ -54,11 +54,11 @@ class Rules
     public static function check_newsletter(string $email): ?array
     {
         if (self::is_dotted_gmail($email)) {
-            return self::verdict('spam', 'regel', 100, 'Gmail-adres vol puntjes');
+            return self::verdict('spam', 'regel', 100, 'Gmail address full of dots');
         }
         $domain = substr((string) strrchr($email, '@'), 1);
         if ($domain !== '' && !in_array($domain, self::FREEMAIL, true) && self::is_burst($domain, $email)) {
-            return self::verdict('spam', 'regel', 95, 'Meerdere onbevestigde aanmeldingen van ' . $domain);
+            return self::verdict('spam', 'regel', 95, 'Several unconfirmed sign-ups from the same domain');
         }
         return null;
     }

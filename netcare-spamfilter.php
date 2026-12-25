@@ -1,14 +1,15 @@
 <?php
 /**
  * Plugin Name: NetCare Spamfilter
- * Description: Beoordeelt inzendingen van contactformulieren (Fluent Forms) en nieuwsbriefaanmeldingen (Subscribe2) met vaste regels en AI. Spam van formulieren wordt apart gezet in plaats van geweigerd.
- * Version: 1.1.0
+ * Description: Checks contact form entries (Fluent Forms) and newsletter sign-ups (Subscribe2) with fixed rules and AI. Spam from forms is set aside instead of refused.
+ * Version: 1.2.0
  * Author: NetCare
  * Author URI: https://netcare.nl/
  * Requires at least: 6.2
  * Requires PHP: 8.1
  * License: GPLv2 or later
  * Text Domain: netcare-spamfilter
+ * Domain Path: /languages
  */
 
 namespace NetCare\Spamfilter;
@@ -17,7 +18,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-const VERSION = '1.1.0';
+const VERSION = '1.2.0';
 const OPTION = 'netcare_spamfilter';
 const CRON_HOOK = 'netcare_spamfilter_cleanup';
 
@@ -48,6 +49,10 @@ function settings(): array
         'retention_days'  => 90,
     ], is_array($saved) ? $saved : []);
 }
+
+add_action('init', function () {
+    load_plugin_textdomain('netcare-spamfilter', false, dirname(plugin_basename(__FILE__)) . '/languages');
+});
 
 FluentForms::register();
 Subscribe2::register();

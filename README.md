@@ -3,7 +3,7 @@
 A WordPress plugin that judges contact form entries ([Fluent Forms](https://wordpress.org/plugins/fluentform/)) and newsletter sign-ups ([Subscribe2](https://wordpress.org/plugins/subscribe2/)) with fixed rules and an AI model.
 
 - Requires WordPress 6.2 and PHP 8.1 or later
-- The admin page, the prompts and the reasons in the log are in Dutch
+- The admin page is available in English and Dutch, and follows the language of the WordPress user
 
 ## How it works
 
@@ -20,7 +20,7 @@ If the AI model cannot be reached, gives an unreadable answer, or the daily limi
 ## Installation
 
 1. Copy the plugin to `wp-content/plugins/netcare-spamfilter` and activate it.
-2. Go to **Settings > Spamfilter**.
+2. Go to **Settings > Spam filter**.
 3. Choose an API provider, enter an API key, fetch the models and pick one.
 4. Test the model and save.
 
@@ -34,7 +34,11 @@ If [AI Translate](https://github.com/gerard-kanters/ai-translate) is installed, 
 - **AI checks per day:** limits the cost when a bot floods the form (default 200).
 - **Log retention:** default 90 days.
 
-The log on the same page shows every verdict with its reason. **Geen spam** ("not spam") releases an entry: the notification or confirmation email is then sent after all.
+The log on the same page shows every verdict with its reason. **Not spam** releases an entry: the notification or confirmation email is then sent after all.
+
+## Languages
+
+English is the source language; the Dutch translation is in `languages/`. The reasons given by the AI model are written in the language of the site (Dutch, otherwise English) and are stored as they are. To add a language, translate `languages/netcare-spamfilter.pot` and add the `.po` and `.mo` files to that folder.
 
 ## Privacy
 

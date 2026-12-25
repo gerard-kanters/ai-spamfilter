@@ -18,12 +18,17 @@ class Providers
         'deepseek'   => ['name' => 'DeepSeek', 'url' => 'https://api.deepseek.com/v1'],
         'groq'       => ['name' => 'Groq', 'url' => 'https://api.groq.com/openai/v1'],
         'deepinfra'  => ['name' => 'DeepInfra', 'url' => 'https://api.deepinfra.com/v1/openai'],
-        'custom'     => ['name' => 'Eigen API', 'url' => ''],
+        'custom'     => ['name' => 'Custom API', 'url' => ''],
     ];
     private const DEFAULT_MODELS = ['openrouter' => 'openai/gpt-6-luna'];
     /** Modellen die geen tekstgesprek voeren. */
     private const NO_CHAT = '/dall-e|whisper|audio|image|realtime|transcribe|tts|embed|moderation|codex|sora|computer-use|deep-research'
         . '|orpheus|rerank|prompt-guard|search-preview|search-api|^babbage|^davinci|:batch$|(?:^|\/)(?:bge|e5|gte)-/i';
+
+    public static function name(string $provider): string
+    {
+        return $provider === 'custom' ? __('Custom API', 'netcare-spamfilter') : self::LIST[$provider]['name'];
+    }
 
     /**
      * Alles wat nodig is voor een verzoek.
@@ -124,10 +129,10 @@ class Providers
     public static function models(array $config)
     {
         if ($config['url'] === '') {
-            return new \WP_Error('ncs', 'Vul eerst een geldig https-adres van de API in.');
+            return new \WP_Error('ncs', __('Enter a valid https address for the API first.', 'netcare-spamfilter'));
         }
         if ($config['key'] === '') {
-            return new \WP_Error('ncs', 'Er is geen sleutel voor deze provider.');
+            return new \WP_Error('ncs', __('There is no key for this provider.', 'netcare-spamfilter'));
         }
         $response = wp_remote_get($config['url'] . '/models', ['timeout' => 20, 'headers' => self::headers($config)]);
         if (is_wp_error($response)) {
@@ -136,12 +141,12 @@ class Providers
         $code = (int) wp_remote_retrieve_response_code($response);
         $data = json_decode(wp_remote_retrieve_body($response), true);
         if ($code === 401 || $code === 403) {
-            return new \WP_Error('ncs', 'De provider weigert de sleutel (HTTP ' . $code . ').');
+            return new \WP_Error('ncs', sprintf(/* translators: %d: HTTP status code */ __('The provider rejects the key (HTTP %d).', 'netcare-spamfilter'), $code));
         }
         // De meeste providers zetten de lijst in 'data', een enkele geeft hem kaal terug.
         $rows = is_array($data) ? ($data['data'] ?? $data) : null;
         if ($code !== 200 || !is_array($rows) || !array_is_list($rows)) {
-            return new \WP_Error('ncs', 'Deze provider geeft geen modellenlijst (HTTP ' . $code . '). Vul het model zelf in.');
+            return new \WP_Error('ncs', sprintf(/* translators: %d: HTTP status code */ __('This provider does not return a list of models (HTTP %d). Enter the model manually.', 'netcare-spamfilter'), $code));
         }
         $models = [];
         foreach ($rows as $row) {
@@ -179,7 +184,8 @@ class Providers
         if (!is_numeric($in) || !is_numeric($out) || $in < 0 || $out < 0) {
             return '';
         }
-        $format = fn($n) => rtrim(rtrim(number_format((float) $n, 3, ',', ''), '0'), ',');
-        return ' ($' . $format($in) . ' in / $' . $format($out) . ' uit)';
+        $format = fn($n) => preg_replace('/[.,]?0+$/', '', number_format_i18n((float) $n, 3));
+        /* translators: 1: input price, 2: output price, in dollars per million tokens */
+        return ' ' . sprintf(__('($%1$s in / $%2$s out)', 'netcare-spamfilter'), $format($in), $format($out));
     }
 }

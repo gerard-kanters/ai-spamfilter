@@ -1,0 +1,249 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: NetCare Spamfilter 1.2.0\n"
+"Language: nl_NL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: netcare-spamfilter\n"
+
+msgid "%1$s works: spam message recognized in %2$s seconds."
+msgstr "%1$s werkt: spambericht herkend in %2$s seconden."
+
+msgid "%s models fetched."
+msgstr "%s modellen opgehaald."
+
+msgid "($%1$s in / $%2$s out)"
+msgstr "($%1$s in / $%2$s uit)"
+
+msgid "AI checks per day"
+msgstr "AI-controles per dag"
+
+msgid "API address"
+msgstr "Adres van de API"
+
+msgid "API key"
+msgstr "API-sleutel"
+
+msgid "API provider"
+msgstr "API-provider"
+
+msgid "About this site"
+msgstr "Over deze site"
+
+msgid "Access denied."
+msgstr "Geen toegang."
+
+msgid "Access denied. Reload the page."
+msgstr "Geen toegang. Laad de pagina opnieuw."
+
+msgid "All"
+msgstr "Alles"
+
+msgid "Also with AI (subject and message, without name and email address)"
+msgstr "Ook met AI (onderwerp en bericht, zonder naam en e-mailadres)"
+
+msgid "Also with AI (this sends the email address to the model)"
+msgstr "Ook met AI (hierbij gaat het e-mailadres naar het model)"
+
+msgid "Automatic follows the model AI Translate uses for this provider. Prices are per million tokens."
+msgstr "Automatisch volgt het model dat AI Translate voor deze provider gebruikt. Prijzen zijn per miljoen tokens."
+
+msgid "Automatic: %s"
+msgstr "Automatisch: %s"
+
+msgid "Beyond this number, entries are simply let through."
+msgstr "Daarboven worden inzendingen gewoon doorgelaten."
+
+msgid "By"
+msgstr "Door"
+
+msgid "Check"
+msgstr "Controleren"
+
+msgid "Checks contact form entries (Fluent Forms) and newsletter sign-ups (Subscribe2) with fixed rules and AI. Spam from forms is set aside instead of refused."
+msgstr "Beoordeelt inzendingen van contactformulieren (Fluent Forms) en nieuwsbriefaanmeldingen (Subscribe2) met vaste regels en AI. Spam van formulieren wordt apart gezet in plaats van geweigerd."
+
+msgid "Confidence"
+msgstr "Zekerheid"
+
+msgid "Contact forms"
+msgstr "Contactformulieren"
+
+msgid "Custom API"
+msgstr "Eigen API"
+
+msgid "Daily limit for AI checks reached"
+msgstr "Daglimiet voor AI-controles bereikt"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Delete saved key"
+msgstr "Opgeslagen sleutel verwijderen"
+
+msgid "Empty: the key saved earlier for this provider, or else the one from AI Translate."
+msgstr "Leeg: de eerder opgeslagen sleutel van deze provider, en anders die van AI Translate."
+
+msgid "Enter a valid https address for the API first."
+msgstr "Vul eerst een geldig https-adres van de API in."
+
+msgid "Enter manually…"
+msgstr "Zelf invullen…"
+
+msgid "Entry %d"
+msgstr "Inzending %d"
+
+msgid "Fetch models"
+msgstr "Modellen ophalen"
+
+msgid "Fetching models…"
+msgstr "Modellen ophalen…"
+
+msgid "Fixed rule"
+msgstr "Vaste regel"
+
+msgid "Fluent Forms is not active on this site."
+msgstr "Fluent Forms is niet actief op deze site."
+
+msgid "Form %d"
+msgstr "Formulier %d"
+
+msgid "Gmail address full of dots"
+msgstr "Gmail-adres vol puntjes"
+
+msgid "Good"
+msgstr "Goed"
+
+msgid "Helps the AI tell customer questions from advertising. Empty: the website context of AI Translate."
+msgstr "Helpt de AI om klantvragen van reclame te onderscheiden. Leeg: de websitecontext van AI Translate."
+
+msgid "How certain the AI must be at minimum. For the newsletter this is always at least 90%."
+msgstr "Zo zeker moet de AI minimaal zijn. Voor de nieuwsbrief geldt altijd minstens 90%."
+
+msgid "Keep log"
+msgstr "Logboek bewaren"
+
+msgid "Model"
+msgstr "Model"
+
+msgid "Model name"
+msgstr "Naam van het model"
+
+msgid "Newsletter"
+msgstr "Nieuwsbrief"
+
+msgid "Newsletter: %s"
+msgstr "Nieuwsbrief: %s"
+
+msgid "Not checked"
+msgstr "Niet gecontroleerd"
+
+msgid "Not saved: enter a valid https address for the API."
+msgstr "Niet opgeslagen: vul een geldig https-adres van de API in."
+
+msgid "Not spam"
+msgstr "Geen spam"
+
+msgid "Note: zero data retention is not enforced here. Check the terms; messages and newsletter addresses are sent to this provider."
+msgstr "Let op: hier is niet afgedwongen dat de provider niets bewaart. Controleer de voorwaarden; berichten en nieuwsbriefadressen gaan naar deze provider."
+
+msgid "Nothing yet."
+msgstr "Nog niets."
+
+msgid "Only forms with a message field are checked."
+msgstr "Alleen formulieren met een berichtveld worden beoordeeld."
+
+msgid "Provider, key or model is missing"
+msgstr "Provider, sleutel of model ontbreekt"
+
+msgid "Provider, key or model is missing."
+msgstr "Provider, sleutel of model ontbreekt."
+
+msgid "Random characters"
+msgstr "Willekeurige tekens"
+
+msgid "Reason"
+msgstr "Reden"
+
+msgid "Release failed. The entry may have been deleted or changed."
+msgstr "Vrijgeven is niet gelukt. Mogelijk is de inzending al verwijderd of aangepast."
+
+msgid "Released"
+msgstr "Vrijgegeven"
+
+msgid "Released. The notification or confirmation email will still be sent."
+msgstr "Vrijgegeven. De melding of bevestigingsmail wordt alsnog verstuurd."
+
+msgid "Request failed (HTTP %s)."
+msgstr "Verzoek mislukt (HTTP %s)."
+
+msgid "Requests only go to providers that do not retain any data (ZDR)."
+msgstr "Verzoeken gaan alleen naar aanbieders die niets bewaren (ZDR)."
+
+msgid "Save"
+msgstr "Opslaan"
+
+msgid "Settings"
+msgstr "Instellingen"
+
+msgid "Settings saved."
+msgstr "Instellingen opgeslagen."
+
+msgid "Several unconfirmed sign-ups from the same domain"
+msgstr "Meerdere onbevestigde aanmeldingen van hetzelfde domein"
+
+msgid "Source"
+msgstr "Bron"
+
+msgid "Spam"
+msgstr "Spam"
+
+msgid "Spam filter"
+msgstr "Spamfilter"
+
+msgid "Subscribe2 is not active on this site."
+msgstr "Subscribe2 is niet actief op deze site."
+
+msgid "Test failed."
+msgstr "Test mislukt."
+
+msgid "Test model"
+msgstr "Model testen"
+
+msgid "Testing model…"
+msgstr "Model testen…"
+
+msgid "The model responds, but does not recognize an obvious spam message. Choose another model."
+msgstr "Het model antwoordt, maar herkent een duidelijk spambericht niet. Kies een ander model."
+
+msgid "The provider rejects the key (HTTP %d)."
+msgstr "De provider weigert de sleutel (HTTP %d)."
+
+msgid "There is no key for this provider."
+msgstr "Er is geen sleutel voor deze provider."
+
+msgid "There is no key or model for %s. Only the fixed rules work now."
+msgstr "Er is geen sleutel of model voor %s. Alleen de vaste regels werken nu."
+
+msgid "This provider does not return a list of models (HTTP %d). Enter the model manually."
+msgstr "Deze provider geeft geen modellenlijst (HTTP %d). Vul het model zelf in."
+
+msgid "Threshold"
+msgstr "Drempel"
+
+msgid "Unreadable answer from the model"
+msgstr "Onleesbaar antwoord van het model"
+
+msgid "Verdict"
+msgstr "Oordeel"
+
+msgid "Verdicts"
+msgstr "Beoordelingen"
+
+msgid "days"
+msgstr "dagen"
+
+msgid "— Select a model —"
+msgstr "— Kies een model —"

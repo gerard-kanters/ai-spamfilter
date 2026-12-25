@@ -56,6 +56,20 @@ class Log
         ]);
     }
 
+    /** Vaste redenen staan in het Engels in het logboek en worden bij het tonen vertaald; die van de AI blijven zoals ze zijn. */
+    public static function reason_label(string $reason): string
+    {
+        $labels = [
+            'Gmail address full of dots' => __('Gmail address full of dots', 'netcare-spamfilter'),
+            'Random characters' => __('Random characters', 'netcare-spamfilter'),
+            'Provider, key or model is missing' => __('Provider, key or model is missing', 'netcare-spamfilter'),
+            'Daily limit for AI checks reached' => __('Daily limit for AI checks reached', 'netcare-spamfilter'),
+            'Unreadable answer from the model' => __('Unreadable answer from the model', 'netcare-spamfilter'),
+            'Several unconfirmed sign-ups from the same domain' => __('Several unconfirmed sign-ups from the same domain', 'netcare-spamfilter'),
+        ];
+        return $labels[$reason] ?? $reason;
+    }
+
     public static function set(int $id, array $values): void
     {
         global $wpdb;
