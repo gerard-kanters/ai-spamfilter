@@ -1,5 +1,6 @@
 # AI Spamfilter
 
+- Author: [Gerard Kanters](https://github.com/gerard-kanters)
 - Contributors: gkanters
 - Tags: spam, contact form, comments, anti-spam, artificial intelligence
 - Requires at least: 6.2
