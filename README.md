@@ -6,7 +6,7 @@
 - Requires at least: 6.2
 - Tested up to: 7.2
 - Requires PHP: 8.1
-- Stable tag: 1.9.0
+- Stable tag: 1.8.2
 - License: GPLv2 or later
 - License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -151,7 +151,7 @@ The settings, the examples and the log are removed, including emails that are st
 
 ## Changelog
 
-### 1.9.0
+### 1.8.2
 
 * Learns from your corrections: messages you mark as "Not spam" or "This is spam" go to the AI as examples.
 * Adds a "This is spam" button for spam that came through.

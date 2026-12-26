@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: AI Spamfilter 1.9.0\n"
+"Project-Id-Version: AI Spamfilter 1.8.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ai-spamfilter\n"
 "POT-Creation-Date: 2026-12-26T14:01:21+00:00\n"
 "Language: ja\n"
