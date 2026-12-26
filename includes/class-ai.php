@@ -77,6 +77,17 @@ class Ai
         return self::ask($prompt, $email, max(90, (int) settings()['threshold']));
     }
 
+    public static function check_registration(string $login, string $email): array
+    {
+        $prompt = "You judge whether a new user account on a website was created by a bot or spammer.\n"
+            . "SPAM: the username or the part before the @ is clearly a random string of characters, or the username is an "
+            . "advertisement, a product, a link or a website that is being promoted.\n"
+            . "NOT SPAM: ordinary names, nicknames, abbreviations, digits after a name, company and role names, in any language. "
+            . "An unknown domain, or a username that differs from the email address, is not a reason in itself.\n"
+            . "When in doubt, it is not spam.";
+        return self::ask($prompt, "Username: $login\nEmail address: $email", (int) settings()['threshold']);
+    }
+
     /** Vervang e-mailadressen en telefoonnummers in de tekst; dát ze er staan blijft zichtbaar. */
     public static function redact(string $text): string
     {

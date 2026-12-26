@@ -12,6 +12,9 @@ abstract class Integration
     public const ID = '';
     public const NAME = '';
 
+    /** Of check() een bekende spammer kan weigeren; anders wordt de inzending apart gezet, net als andere spam. */
+    protected const REFUSES = false;
+
     private const NAME_FIELD = '/(^|[^\p{L}])(name|naam|voornaam|achternaam|firstname|lastname|vorname|nachname|nom|pr[eé]nom|nombre|apellidos?|nome|cognome)([^\p{L}]|$)/iu';
 
     /** @var array<string,array> Plugins roepen hun controle soms vaker aan; beoordeel dezelfde inzending één keer. */
@@ -54,24 +57,48 @@ abstract class Integration
      */
     protected static function judge(int $formId, array $fields, int $objectId = 0): ?array
     {
-        $settings = settings();
-        if (
-            !$settings['forms'] || in_array(static::ID . ':' . $formId, $settings['skip_forms'], true)
-            || !in_array('message', array_column($fields, 'type'), true)
-        ) {
+        if (!self::applies($formId, $fields)) {
             return null;
         }
         $key = md5(serialize([static::ID, $formId, $objectId, $fields]));
         if (!isset(self::$results[$key])) {
-            $verdict = self::classify($fields);
+            $verdict = self::classify($fields, Reputation::visitor_ip());
+            if ($verdict['verdict'] === 'refused' && !static::REFUSES) {
+                $verdict['verdict'] = 'spam';
+            }
             $verdict['log'] = Log::add(static::ID, $verdict, $formId, $objectId);
             self::$results[$key] = $verdict;
         }
         return self::$results[$key];
     }
 
-    /** @param array[] $fields Velden uit field(). */
-    public static function classify(array $fields): array
+    private static function applies(int $formId, array $fields): bool
+    {
+        $settings = settings();
+        return $settings['forms'] && !in_array(static::ID . ':' . $formId, $settings['skip_forms'], true)
+            && in_array('message', array_column($fields, 'type'), true);
+    }
+
+    /** Voor plugins die een inzending al opslaan voordat judge() aan de beurt is. */
+    protected static function refuse_early(int $formId, array $fields): bool
+    {
+        $verdict = self::applies($formId, $fields) ? Reputation::check(Reputation::visitor_ip()) : null;
+        if ($verdict) {
+            Log::add(static::ID, $verdict, $formId);
+        }
+        return $verdict !== null;
+    }
+
+    protected static function is_refused(?array $verdict): bool
+    {
+        return $verdict !== null && $verdict['verdict'] === 'refused';
+    }
+
+    /**
+     * @param array[] $fields Velden uit field().
+     * @param string  $ip     Adres van de bezoeker; leeg slaat de controle daarop over.
+     */
+    public static function classify(array $fields, string $ip = ''): array
     {
         $texts = [];
         $free = [];
@@ -95,7 +122,7 @@ abstract class Integration
             }
             $texts[$label] = $field['value'];
         }
-        $verdict = Rules::check_form($free, $email);
+        $verdict = Rules::check_form($free, $email) ?? Reputation::check($ip);
         if ($verdict) {
             return $verdict;
         }

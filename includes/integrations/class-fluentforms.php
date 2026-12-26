@@ -30,6 +30,7 @@ class FluentForms extends Integration
 
     public static function register(): void
     {
+        add_filter('fluentform/validation_errors', [self::class, 'refuse_known_spammer'], 99, 3);
         // Dit moment ligt na alle eigen controles van Fluent Forms, ook het lokveld, en vóór de meldingen.
         add_action('fluentform/before_form_actions_processing', [self::class, 'check_entry'], 1, 3);
         add_filter('fluentform/global_notification_active_types', [self::class, 'mute_notifications'], 9999);
@@ -100,6 +101,26 @@ class FluentForms extends Integration
         return admin_url('admin.php?page=fluent_forms&route=entries&form_id=' . (int) $row->form_id . '#/entries/' . (int) $row->object_id);
     }
 
+    /** Vóór het opslaan, zodat een bekende spammer geen inzending achterlaat. */
+    public static function refuse_known_spammer($errors, $values, $form)
+    {
+        if (!$errors && is_array($values) && self::refuse_early((int) $form->id, self::fields((int) $form->id, $values))) {
+            return ['restricted' => [Login::refusal()]];
+        }
+        return $errors;
+    }
+
+    private static function fields(int $formId, array $values): array
+    {
+        $fields = [];
+        foreach (self::elements($formId) as $name => $field) {
+            if (isset(self::TYPES[$field['element']])) {
+                $fields[] = self::field(self::TYPES[$field['element']], $field['label'], $values[$name] ?? '');
+            }
+        }
+        return $fields;
+    }
+
     public static function check_entry($insertId, $values, $form): void
     {
         global $wpdb;
@@ -107,13 +128,7 @@ class FluentForms extends Integration
         if (!$insertId || !is_array($values)) {
             return;
         }
-        $fields = [];
-        foreach (self::elements((int) $form->id) as $name => $field) {
-            if (isset(self::TYPES[$field['element']])) {
-                $fields[] = self::field(self::TYPES[$field['element']], $field['label'], $values[$name] ?? '');
-            }
-        }
-        if (self::is_spam(self::judge((int) $form->id, $fields, (int) $insertId))) {
+        if (self::is_spam(self::judge((int) $form->id, self::fields((int) $form->id, $values), (int) $insertId))) {
             self::$quarantined = true;
             // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Tabel van Fluent Forms.
             $wpdb->update($wpdb->prefix . 'fluentform_submissions', ['status' => 'spam'], ['id' => (int) $insertId]);

@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: AI Spamfilter
- * Description: Checks contact forms (Contact Form 7, WPForms, Fluent Forms and others), comments and newsletter sign-ups with fixed rules and AI. Spam from forms is set aside instead of refused.
- * Version: 1.5.1
+ * Description: Checks contact forms (Contact Form 7, WPForms, Fluent Forms and others), comments, registrations and newsletter sign-ups with fixed rules, known spam addresses and AI. Keeps bots off the login page. Spam from forms is set aside instead of refused.
+ * Version: 1.6.0
  * Plugin URI: https://github.com/gerard-kanters/ai-spamfilter
  * Author: NetCare
  * Author URI: https://netcare.nl/
@@ -20,7 +20,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-const VERSION = '1.5.1';
+const VERSION = '1.6.0';
 const OPTION = 'ai_spamfilter';
 const CRON_HOOK = 'ai_spamfilter_cleanup';
 const QUEUE_HOOK = 'ai_spamfilter_comment_queue';
@@ -30,8 +30,11 @@ require_once __DIR__ . '/includes/class-rules.php';
 require_once __DIR__ . '/includes/class-providers.php';
 require_once __DIR__ . '/includes/class-ai.php';
 require_once __DIR__ . '/includes/class-mail.php';
+require_once __DIR__ . '/includes/class-reputation.php';
+require_once __DIR__ . '/includes/class-guard.php';
+require_once __DIR__ . '/includes/class-login.php';
 require_once __DIR__ . '/includes/class-integration.php';
-foreach (['fluentforms', 'contactform7', 'wpforms', 'gravityforms', 'ninjaforms', 'formidable', 'forminator', 'elementorforms', 'jetpackforms', 'comments', 'subscribe2'] as $ai_spamfilter_file) {
+foreach (['fluentforms', 'contactform7', 'wpforms', 'gravityforms', 'ninjaforms', 'formidable', 'forminator', 'elementorforms', 'jetpackforms', 'comments', 'subscribe2', 'registrations'] as $ai_spamfilter_file) {
     require_once __DIR__ . '/includes/integrations/class-' . $ai_spamfilter_file . '.php';
 }
 unset($ai_spamfilter_file);
@@ -45,6 +48,14 @@ function settings(): array
         'forms'           => true,
         'comments'        => true,
         'newsletter'      => true,
+        'registrations'   => true,
+        'bot_check'       => true,
+        // Wat iets naar buiten stuurt of je kan buitensluiten, zet de beheerder zelf aan.
+        'reputation'      => false,
+        'trusted_ips'     => '',
+        'login'           => false,
+        'xmlrpc'          => false,
+        'ai_registrations' => false,
         'skip_forms'      => [],
         'ai_forms'        => true,
         'ai_comments'     => true,

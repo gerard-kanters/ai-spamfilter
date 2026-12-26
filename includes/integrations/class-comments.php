@@ -41,11 +41,15 @@ class Comments
         $postId = (int) ($comment['comment_post_ID'] ?? 0);
         $key = md5($postId . $text . ($comment['comment_author_email'] ?? ''));
         if (!isset(self::$results[$key])) {
-            $verdict = self::classify($text, (string) ($comment['comment_author_email'] ?? ''), (string) ($comment['comment_author_url'] ?? ''), $postId);
+            $verdict = (self::from_form() ? Guard::check() : null)
+                ?? self::classify($text, (string) ($comment['comment_author_email'] ?? ''), (string) ($comment['comment_author_url'] ?? ''), $postId, Reputation::visitor_ip());
             $verdict['log'] = Log::add('comment', $verdict, $postId);
             self::$results[$key] = $verdict;
         }
         self::$checked = self::$results[$key]['verdict'] !== 'error';
+        if (self::$results[$key]['verdict'] === 'refused') {
+            return new \WP_Error('ai_spamfilter', Login::refusal(), 403);
+        }
         if (self::$results[$key]['verdict'] === 'spam') {
             self::$spamLog = self::$results[$key]['log'];
             return 'spam';
@@ -53,9 +57,16 @@ class Comments
         return $approved;
     }
 
-    public static function classify(string $text, string $email, string $url, int $postId): array
+    /** Of de reactie via het gewone formulier komt. Dat van Jetpack staat in een frame, buiten bereik van het script. */
+    private static function from_form(): bool
     {
-        $verdict = Rules::check_form([$text], $email);
+        return settings()['bot_check'] && did_action('pre_comment_on_post')
+            && !(class_exists('\Jetpack') && \Jetpack::is_module_active('comments'));
+    }
+
+    public static function classify(string $text, string $email, string $url, int $postId, string $ip = ''): array
+    {
+        $verdict = Rules::check_form([$text], $email) ?? Reputation::check($ip);
         if ($verdict) {
             return $verdict;
         }
@@ -110,10 +121,13 @@ class Comments
             // Hapert de AI, dan krijgt de rest nu alleen de vaste regels en komt een volgende keer weer aan de beurt.
             $verdict = $aiFailed
                 ? Rules::check_form([$text], $comment->comment_author_email)
-                : self::classify($text, $comment->comment_author_email, $comment->comment_author_url, $postId);
+                : self::classify($text, $comment->comment_author_email, $comment->comment_author_url, $postId, $comment->comment_author_IP);
             if (!$verdict || $verdict['verdict'] === 'error') {
                 $aiFailed = true;
                 continue;
+            }
+            if ($verdict['verdict'] === 'refused') {
+                $verdict['verdict'] = 'spam';
             }
             self::mark_checked($id);
             // Het model doet er even over; de beheerder kan de reactie intussen zelf hebben afgehandeld.

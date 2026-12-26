@@ -40,14 +40,17 @@ class Subscribe2
         if (Log::is_released($email)) {
             return true;
         }
-        $verdict = self::classify($email);
+        $verdict = self::classify($email, Reputation::visitor_ip());
+        if ($verdict['verdict'] === 'refused') {
+            $verdict['verdict'] = 'spam'; // Vrij te geven: het adres staat in het logboek.
+        }
         Log::add('newsletter', $verdict, 0, 0, $email);
         return $verdict['verdict'] !== 'spam';
     }
 
-    public static function classify(string $email): array
+    public static function classify(string $email, string $ip = ''): array
     {
-        $verdict = Rules::check_newsletter($email);
+        $verdict = Rules::check_newsletter($email) ?? Reputation::check($ip);
         if ($verdict) {
             return $verdict;
         }

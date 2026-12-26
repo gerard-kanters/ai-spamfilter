@@ -67,6 +67,11 @@ class Log
     {
         $labels = [
             'Gmail address full of dots' => __('Gmail address full of dots', 'ai-spamfilter'),
+            'Disposable email address' => __('Disposable email address', 'ai-spamfilter'),
+            'IP address known for spam' => __('IP address known for spam', 'ai-spamfilter'),
+            'Email address known for spam' => __('Email address known for spam', 'ai-spamfilter'),
+            'Hidden field filled in' => __('Hidden field filled in', 'ai-spamfilter'),
+            'Sent without JavaScript' => __('Sent without JavaScript', 'ai-spamfilter'),
             'Random characters' => __('Random characters', 'ai-spamfilter'),
             'Provider, key or model is missing' => __('Provider, key or model is missing', 'ai-spamfilter'),
             'AI is off until the settings have been saved' => __('AI is off until the settings have been saved', 'ai-spamfilter'),

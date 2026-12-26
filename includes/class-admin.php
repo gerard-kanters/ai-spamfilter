@@ -35,6 +35,7 @@ class Admin
             'ham'      => __('Good', 'ai-spamfilter'),
             'error'    => __('Not checked', 'ai-spamfilter'),
             'released' => __('Released', 'ai-spamfilter'),
+            'refused'  => __('Refused', 'ai-spamfilter'),
         ];
     }
 
@@ -43,6 +44,13 @@ class Admin
         if ($row->source === 'newsletter') {
             /* translators: %s: email address */
             return sprintf(__('Newsletter: %s', 'ai-spamfilter'), $row->email);
+        }
+        if ($row->source === 'account') {
+            /* translators: %s: email address */
+            return sprintf(__('Registration: %s', 'ai-spamfilter'), $row->email);
+        }
+        if ($row->source === 'login') {
+            return __('Login page', 'ai-spamfilter');
         }
         if ($row->source === 'comment') {
             /* translators: %d: comment number */
@@ -56,6 +64,11 @@ class Admin
         }
         /* translators: %d: form number */
         return $row->form_id ? $name . ': ' . sprintf(__('Form %d', 'ai-spamfilter'), $row->form_id) : $name;
+    }
+
+    private static function method_label(string $method): string
+    {
+        return ['ai' => 'AI', 'sfs' => 'Stop Forum Spam', 'bot' => __('Bot check', 'ai-spamfilter')][$method] ?? __('Fixed rule', 'ai-spamfilter');
     }
 
     private static function url(array $args = []): string
@@ -174,6 +187,13 @@ class Admin
             'forms'          => !empty($in['forms']),
             'comments'       => !empty($in['comments']),
             'newsletter'     => !empty($in['newsletter']),
+            'registrations'  => !empty($in['registrations']),
+            'bot_check'      => !empty($in['bot_check']),
+            'reputation'     => !empty($in['reputation']),
+            'trusted_ips'    => sanitize_textarea_field($in['trusted_ips'] ?? ''),
+            'login'          => !empty($in['login']),
+            'xmlrpc'         => !empty($in['xmlrpc']),
+            'ai_registrations' => !empty($in['ai_registrations']),
             'skip_forms'     => array_values(array_unique(array_merge(array_diff($old['skip_forms'], $shown), array_diff($shown, $checked)))),
             'ai_forms'       => !empty($in['ai_forms']),
             'ai_comments'    => !empty($in['ai_comments']),
@@ -219,7 +239,7 @@ class Admin
         $messages = [
             'opgeslagen'  => ['success', __('Settings saved.', 'ai-spamfilter')],
             'adres'       => ['error', __('Not saved: enter a valid https address for the API.', 'ai-spamfilter')],
-            'vrijgegeven' => ['success', __('Released. Emails that were held back have been sent; a comment is waiting for your approval.', 'ai-spamfilter')],
+            'vrijgegeven' => ['success', __('Released. Emails that were held back have been sent; a comment is waiting for your approval, and a refused visitor can register again.', 'ai-spamfilter')],
             'mislukt'     => ['error', __('Release failed. The entry may have been deleted or changed.', 'ai-spamfilter')],
         ];
         $config = Providers::config();
@@ -275,7 +295,7 @@ class Admin
                             <?php endif; ?>
                         </td>
                         <td><?php echo esc_html($verdicts[$row->verdict] ?? $row->verdict); ?></td>
-                        <td><?php echo esc_html($row->method === 'ai' ? 'AI' : __('Fixed rule', 'ai-spamfilter')); ?></td>
+                        <td><?php echo esc_html(self::method_label($row->method)); ?></td>
                         <td><?php echo $row->confidence ? (int) $row->confidence . '%' : '–'; ?></td>
                         <td><?php echo esc_html(Log::reason_label($row->reason)); ?></td>
                         <td>
@@ -325,6 +345,23 @@ class Admin
                         <?php $check('newsletter', __('Check', 'ai-spamfilter')); ?>
                         <?php $check('ai_newsletter', __('Also with AI (this sends the email address to the model)', 'ai-spamfilter')); ?>
                         <?php if (!defined('S2VERSION')) : ?><p class="description"><?php esc_html_e('Subscribe2 is not active on this site.', 'ai-spamfilter'); ?></p><?php endif; ?>
+                    </td></tr>
+                    <tr><th><?php esc_html_e('Registrations', 'ai-spamfilter'); ?></th><td>
+                        <?php $check('registrations', __('Check', 'ai-spamfilter')); ?>
+                        <?php $check('ai_registrations', __('Also with AI (this sends the username and email address to the model)', 'ai-spamfilter')); ?>
+                        <p class="description"><?php esc_html_e('New accounts in WordPress and on the account page of WooCommerce. Accounts created at the checkout are not checked.', 'ai-spamfilter'); ?></p>
+                    </td></tr>
+                    <tr><th><?php esc_html_e('Known spammers', 'ai-spamfilter'); ?></th><td>
+                        <?php $check('reputation', __('Refuse addresses that are known at Stop Forum Spam', 'ai-spamfilter')); ?>
+                        <p class="description"><?php esc_html_e('Saves AI checks. When a visitor sends something, the IP address goes to stopforumspam.com, and for registrations also a hash of the email address. Ordinary visits are not checked.', 'ai-spamfilter'); ?></p>
+                        <p><label for="ais-trusted"><?php esc_html_e('IP addresses that are never refused, one per line', 'ai-spamfilter'); ?></label><br>
+                        <textarea id="ais-trusted" name="trusted_ips" rows="3" class="regular-text code" placeholder="192.0.2.10&#10;192.0.2.0/24"><?php echo esc_textarea($s['trusted_ips']); ?></textarea></p>
+                    </td></tr>
+                    <tr><th><?php esc_html_e('Bots', 'ai-spamfilter'); ?></th><td>
+                        <?php $check('bot_check', __('Invisible check on the comment and registration forms', 'ai-spamfilter')); ?>
+                        <?php $check('login', __('Refuse bots and known spammers on the login page', 'ai-spamfilter')); ?>
+                        <?php $check('xmlrpc', __('Block XML-RPC, which bots use to guess passwords', 'ai-spamfilter')); ?>
+                        <p class="description"><?php esc_html_e('Visitors notice nothing, but need JavaScript. Empty your page cache after turning this on. Without XML-RPC, Jetpack keeps working, but the WordPress app and some other services may not.', 'ai-spamfilter'); ?></p>
                     </td></tr>
                     <tr><th><label for="ais-context"><?php esc_html_e('About this site', 'ai-spamfilter'); ?></label></th><td>
                         <textarea id="ais-context" name="context" rows="5" class="large-text" placeholder="<?php echo esc_attr(Ai::context()); ?>"><?php echo esc_textarea($s['context']); ?></textarea>

@@ -1,6 +1,8 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: AI Spamfilter 1.5.1\n"
+"Project-Id-Version: AI Spamfilter 1.6.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ai-spamfilter\n"
+"POT-Creation-Date: 2026-12-26T12:50:54+00:00\n"
 "Language: nl_NL\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -8,254 +10,191 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: ai-spamfilter\n"
 
-msgid "%1$s works: spam message recognized in %2$s seconds."
-msgstr "%1$s werkt: spambericht herkend in %2$s seconden."
+#. Plugin Name of the plugin
+msgid "AI Spamfilter"
+msgstr ""
 
-msgid "%s models fetched."
-msgstr "%s modellen opgehaald."
+#. Plugin URI of the plugin
+msgid "https://github.com/gerard-kanters/ai-spamfilter"
+msgstr ""
 
-msgid "($%1$s in / $%2$s out)"
-msgstr "($%1$s in / $%2$s uit)"
+#. Description of the plugin
+msgid "Checks contact forms (Contact Form 7, WPForms, Fluent Forms and others), comments, registrations and newsletter sign-ups with fixed rules, known spam addresses and AI. Keeps bots off the login page. Spam from forms is set aside instead of refused."
+msgstr "Beoordeelt contactformulieren (Contact Form 7, WPForms, Fluent Forms en andere), reacties, registraties en nieuwsbriefaanmeldingen met vaste regels, bekende spamadressen en AI. Houdt bots weg van de inlogpagina. Spam van formulieren wordt apart gezet in plaats van geweigerd."
 
-msgid "AI checks per day"
-msgstr "AI-controles per dag"
+#. Author of the plugin
+msgid "NetCare"
+msgstr ""
 
-msgid "API address"
-msgstr "Adres van de API"
-
-msgid "API key"
-msgstr "API-sleutel"
-
-msgid "API provider"
-msgstr "API-provider"
-
-msgid "About this site"
-msgstr "Over deze site"
-
-msgid "Access denied."
-msgstr "Geen toegang."
-
-msgid "Access denied. Reload the page."
-msgstr "Geen toegang. Laad de pagina opnieuw."
-
-msgid "All"
-msgstr "Alles"
-
-msgid "Also with AI (subject and message, without name and email address)"
-msgstr "Ook met AI (onderwerp en bericht, zonder naam en e-mailadres)"
-
-msgid "Also with AI (this sends the email address to the model)"
-msgstr "Ook met AI (hierbij gaat het e-mailadres naar het model)"
-
-msgid "Automatic follows the model AI Translate uses for this provider. Prices are per million tokens."
-msgstr "Automatisch volgt het model dat AI Translate voor deze provider gebruikt. Prijzen zijn per miljoen tokens."
-
-msgid "Automatic: %s"
-msgstr "Automatisch: %s"
-
-msgid "Beyond this number, entries are simply let through."
-msgstr "Daarboven worden inzendingen gewoon doorgelaten."
-
-msgid "By"
-msgstr "Door"
-
-msgid "Check"
-msgstr "Controleren"
-
-msgid "Confidence"
-msgstr "Zekerheid"
-
-msgid "Contact forms"
-msgstr "Contactformulieren"
-
-msgid "Custom API"
-msgstr "Eigen API"
-
-msgid "Daily limit for AI checks reached"
-msgstr "Daglimiet voor AI-controles bereikt"
-
-msgid "Date"
-msgstr "Datum"
-
-msgid "Delete saved key"
-msgstr "Opgeslagen sleutel verwijderen"
-
-msgid "Empty: the key saved earlier for this provider, or else the one from AI Translate."
-msgstr "Leeg: de eerder opgeslagen sleutel van deze provider, en anders die van AI Translate."
-
-msgid "Enter a valid https address for the API first."
-msgstr "Vul eerst een geldig https-adres van de API in."
-
-msgid "Enter manually…"
-msgstr "Zelf invullen…"
-
-msgid "Entry %d"
-msgstr "Inzending %d"
-
-msgid "Fetch models"
-msgstr "Modellen ophalen"
-
-msgid "Fetching models…"
-msgstr "Modellen ophalen…"
-
-msgid "Fixed rule"
-msgstr "Vaste regel"
-
-msgid "Form %d"
-msgstr "Formulier %d"
-
-msgid "Gmail address full of dots"
-msgstr "Gmail-adres vol puntjes"
-
-msgid "Good"
-msgstr "Goed"
-
-msgid "Helps the AI tell customer questions from advertising. Empty: the website context of AI Translate."
-msgstr "Helpt de AI om klantvragen van reclame te onderscheiden. Leeg: de websitecontext van AI Translate."
-
-msgid "How certain the AI must be at minimum. For the newsletter this is always at least 90%."
-msgstr "Zo zeker moet de AI minimaal zijn. Voor de nieuwsbrief geldt altijd minstens 90%."
-
-msgid "Keep log"
-msgstr "Logboek bewaren"
-
-msgid "Model"
-msgstr "Model"
-
-msgid "Model name"
-msgstr "Naam van het model"
-
-msgid "Newsletter"
-msgstr "Nieuwsbrief"
-
-msgid "Newsletter: %s"
-msgstr "Nieuwsbrief: %s"
-
-msgid "Not checked"
-msgstr "Niet gecontroleerd"
-
-msgid "Not saved: enter a valid https address for the API."
-msgstr "Niet opgeslagen: vul een geldig https-adres van de API in."
-
-msgid "Not spam"
-msgstr "Geen spam"
-
-msgid "Note: zero data retention is not enforced here. Check the terms; messages and newsletter addresses are sent to this provider."
-msgstr "Let op: hier is niet afgedwongen dat de provider niets bewaart. Controleer de voorwaarden; berichten en nieuwsbriefadressen gaan naar deze provider."
-
-msgid "Nothing yet."
-msgstr "Nog niets."
-
-msgid "Only forms with a message field are checked."
-msgstr "Alleen formulieren met een berichtveld worden beoordeeld."
-
-msgid "Provider, key or model is missing"
-msgstr "Provider, sleutel of model ontbreekt"
-
-msgid "Provider, key or model is missing."
-msgstr "Provider, sleutel of model ontbreekt."
-
-msgid "Random characters"
-msgstr "Willekeurige tekens"
-
-msgid "Reason"
-msgstr "Reden"
-
-msgid "Release failed. The entry may have been deleted or changed."
-msgstr "Vrijgeven is niet gelukt. Mogelijk is de inzending al verwijderd of aangepast."
-
-msgid "Released"
-msgstr "Vrijgegeven"
-
-msgid "Request failed (HTTP %s)."
-msgstr "Verzoek mislukt (HTTP %s)."
-
-msgid "Requests only go to providers that do not retain any data (ZDR)."
-msgstr "Verzoeken gaan alleen naar aanbieders die niets bewaren (ZDR)."
-
-msgid "Save"
-msgstr "Opslaan"
-
-msgid "Settings"
-msgstr "Instellingen"
-
-msgid "Settings saved."
-msgstr "Instellingen opgeslagen."
-
-msgid "Several unconfirmed sign-ups from the same domain"
-msgstr "Meerdere onbevestigde aanmeldingen van hetzelfde domein"
-
-msgid "Source"
-msgstr "Bron"
-
-msgid "Spam"
-msgstr "Spam"
+#. Author URI of the plugin
+msgid "https://netcare.nl/"
+msgstr ""
 
 msgid "Spam filter"
 msgstr "Spamfilter"
 
-msgid "Subscribe2 is not active on this site."
-msgstr "Subscribe2 is niet actief op deze site."
+msgid "Settings"
+msgstr "Instellingen"
 
-msgid "Test failed."
-msgstr "Test mislukt."
+msgid "Spam"
+msgstr "Spam"
 
-msgid "Test model"
-msgstr "Model testen"
+msgid "Good"
+msgstr "Goed"
+
+msgid "Not checked"
+msgstr "Niet gecontroleerd"
+
+msgid "Released"
+msgstr "Vrijgegeven"
+
+msgid "Refused"
+msgstr "Geweigerd"
+
+#. translators: %s: email address
+msgid "Newsletter: %s"
+msgstr "Nieuwsbrief: %s"
+
+#. translators: %s: email address
+msgid "Registration: %s"
+msgstr "Registratie: %s"
+
+msgid "Login page"
+msgstr "Inlogpagina"
+
+#. translators: %d: comment number
+msgid "Comment %d"
+msgstr "Reactie %d"
+
+#. translators: %d: comment number
+msgid "Comment"
+msgstr "Reactie"
+
+#. translators: %d: entry number
+msgid "Entry %d"
+msgstr "Inzending %d"
+
+#. translators: %d: form number
+msgid "Form %d"
+msgstr "Formulier %d"
+
+msgid "Bot check"
+msgstr "Botcontrole"
+
+msgid "Fixed rule"
+msgstr "Vaste regel"
+
+msgid "Access denied."
+msgstr "Geen toegang."
+
+#. translators: %s: HTTP status code
+msgid "Request failed (HTTP %s)."
+msgstr "Verzoek mislukt (HTTP %s)."
+
+#. translators: %s: model name
+msgid "Automatic: %s"
+msgstr "Automatisch: %s"
+
+#. translators: %s: model name
+msgid "— Select a model —"
+msgstr "— Kies een model —"
+
+msgid "Enter manually…"
+msgstr "Zelf invullen…"
+
+msgid "Fetching models…"
+msgstr "Modellen ophalen…"
+
+#. translators: %s: number of models
+msgid "%s models fetched."
+msgstr "%s modellen opgehaald."
 
 msgid "Testing model…"
 msgstr "Model testen…"
 
+msgid "Access denied. Reload the page."
+msgstr "Geen toegang. Laad de pagina opnieuw."
+
+msgid "Provider, key or model is missing."
+msgstr "Provider, sleutel of model ontbreekt."
+
+msgid "Test failed."
+msgstr "Test mislukt."
+
 msgid "The model responds, but does not recognize an obvious spam message. Choose another model."
 msgstr "Het model antwoordt, maar herkent een duidelijk spambericht niet. Kies een ander model."
 
-msgid "The provider rejects the key (HTTP %d)."
-msgstr "De provider weigert de sleutel (HTTP %d)."
+#. translators: 1: model name, 2: number of seconds
+msgid "%1$s works: spam message recognized in %2$s seconds."
+msgstr "%1$s werkt: spambericht herkend in %2$s seconden."
 
-msgid "There is no key for this provider."
-msgstr "Er is geen sleutel voor deze provider."
+msgid "Settings saved."
+msgstr "Instellingen opgeslagen."
 
+msgid "Not saved: enter a valid https address for the API."
+msgstr "Niet opgeslagen: vul een geldig https-adres van de API in."
+
+msgid "Released. Emails that were held back have been sent; a comment is waiting for your approval, and a refused visitor can register again."
+msgstr "Vrijgegeven. Vastgehouden mails zijn verstuurd, een reactie wacht op je goedkeuring en een geweigerde bezoeker kan zich opnieuw registreren."
+
+msgid "Release failed. The entry may have been deleted or changed."
+msgstr "Vrijgeven is niet gelukt. Mogelijk is de inzending al verwijderd of aangepast."
+
+msgid "Only the fixed rules work now. The AI check starts once you save the settings below; from then on, submitted text is sent to the provider you choose."
+msgstr "Nu werken alleen de vaste regels. De AI-controle begint zodra je hieronder de instellingen opslaat; vanaf dan gaat ingezonden tekst naar de provider die je kiest."
+
+#. translators: %s: API provider
 msgid "There is no key or model for %s. Only the fixed rules work now."
 msgstr "Er is geen sleutel of model voor %s. Alleen de vaste regels werken nu."
-
-msgid "This provider does not return a list of models (HTTP %d). Enter the model manually."
-msgstr "Deze provider geeft geen modellenlijst (HTTP %d). Vul het model zelf in."
-
-msgid "Threshold"
-msgstr "Drempel"
-
-msgid "Unreadable answer from the model"
-msgstr "Onleesbaar antwoord van het model"
-
-msgid "Verdict"
-msgstr "Oordeel"
 
 msgid "Verdicts"
 msgstr "Beoordelingen"
 
-msgid "days"
-msgstr "dagen"
+msgid "All"
+msgstr "Alles"
 
-msgid "— Select a model —"
-msgstr "— Kies een model —"
+msgid "Date"
+msgstr "Datum"
 
-msgid "Released. Emails that were held back have been sent; a comment is waiting for your approval."
-msgstr "Vrijgegeven. Vastgehouden mails zijn verstuurd; een reactie wacht op je goedkeuring."
+msgid "Source"
+msgstr "Bron"
 
-msgid "Checks contact forms (Contact Form 7, WPForms, Fluent Forms and others), comments and newsletter sign-ups with fixed rules and AI. Spam from forms is set aside instead of refused."
-msgstr "Beoordeelt contactformulieren (Contact Form 7, WPForms, Fluent Forms en andere), reacties en nieuwsbriefaanmeldingen met vaste regels en AI. Spam van formulieren wordt apart gezet in plaats van geweigerd."
+msgid "Verdict"
+msgstr "Oordeel"
 
-msgid "Comment %d"
-msgstr "Reactie %d"
+msgid "By"
+msgstr "Door"
 
-msgid "Comment"
-msgstr "Reactie"
+msgid "Confidence"
+msgstr "Zekerheid"
+
+msgid "Reason"
+msgstr "Reden"
+
+msgid "Nothing yet."
+msgstr "Nog niets."
+
+msgid "Not spam"
+msgstr "Geen spam"
+
+msgid "Contact forms"
+msgstr "Contactformulieren"
+
+msgid "Check"
+msgstr "Controleren"
+
+msgid "Also with AI (subject and message, without name and email address)"
+msgstr "Ook met AI (onderwerp en bericht, zonder naam en e-mailadres)"
+
+msgid "Only forms with a message field are checked."
+msgstr "Alleen formulieren met een berichtveld worden beoordeeld."
+
+#. translators: %s: list of plugins
+msgid "No supported form plugin is active. Supported: %s."
+msgstr "Er is geen ondersteunde formulierplugin actief. Ondersteund: %s."
 
 msgid "Comments"
 msgstr "Reacties"
-
-msgid "No supported form plugin is active. Supported: %s."
-msgstr "Er is geen ondersteunde formulierplugin actief. Ondersteund: %s."
 
 msgid "Also with AI (comment and website, without name and email address)"
 msgstr "Ook met AI (reactie en website, zonder naam en e-mailadres)"
@@ -263,14 +202,188 @@ msgstr "Ook met AI (reactie en website, zonder naam en e-mailadres)"
 msgid "WordPress comments and product reviews. Comments by users who can write posts are not checked."
 msgstr "Reacties en productbeoordelingen van WordPress. Reacties van gebruikers die berichten mogen schrijven worden niet gecontroleerd."
 
-msgid "WordPress (Settings > Connectors)"
-msgstr "WordPress (Instellingen > Connectors)"
+msgid "Newsletter"
+msgstr "Nieuwsbrief"
 
-msgid "No AI provider is connected yet. Add a key under Settings > Connectors."
-msgstr "Er is nog geen AI-provider gekoppeld. Vul een sleutel in onder Instellingen > Connectors."
+msgid "Also with AI (this sends the email address to the model)"
+msgstr "Ook met AI (hierbij gaat het e-mailadres naar het model)"
+
+msgid "Subscribe2 is not active on this site."
+msgstr "Subscribe2 is niet actief op deze site."
+
+msgid "Registrations"
+msgstr "Registraties"
+
+msgid "Also with AI (this sends the username and email address to the model)"
+msgstr "Ook met AI (dan gaan de gebruikersnaam en het e-mailadres naar het model)"
+
+msgid "New accounts in WordPress and on the account page of WooCommerce. Accounts created at the checkout are not checked."
+msgstr "Nieuwe accounts in WordPress en op de accountpagina van WooCommerce. Accounts die bij het afrekenen ontstaan, worden niet gecontroleerd."
+
+msgid "Known spammers"
+msgstr "Bekende spammers"
+
+msgid "Refuse addresses that are known at Stop Forum Spam"
+msgstr "Weiger adressen die bekendstaan bij Stop Forum Spam"
+
+msgid "Saves AI checks. When a visitor sends something, the IP address goes to stopforumspam.com, and for registrations also a hash of the email address. Ordinary visits are not checked."
+msgstr "Bespaart AI-controles. Als een bezoeker iets verstuurt, gaat het IP-adres naar stopforumspam.com, en bij registraties ook een hash van het e-mailadres. Gewone bezoeken worden niet gecontroleerd."
+
+msgid "IP addresses that are never refused, one per line"
+msgstr "IP-adressen die nooit worden geweigerd, één per regel"
+
+msgid "Bots"
+msgstr "Bots"
+
+msgid "Invisible check on the comment and registration forms"
+msgstr "Onzichtbare controle op de reactie- en registratieformulieren"
+
+msgid "Refuse bots and known spammers on the login page"
+msgstr "Weiger bots en bekende spammers op de inlogpagina"
+
+msgid "Block XML-RPC, which bots use to guess passwords"
+msgstr "Blokkeer XML-RPC, waarmee bots wachtwoorden raden"
+
+msgid "Visitors notice nothing, but need JavaScript. Empty your page cache after turning this on. Without XML-RPC, Jetpack keeps working, but the WordPress app and some other services may not."
+msgstr "Bezoekers merken er niets van, maar hebben wel JavaScript nodig. Leeg je paginacache nadat je dit aanzet. Zonder XML-RPC blijft Jetpack werken, maar de WordPress-app en sommige andere diensten misschien niet."
+
+msgid "About this site"
+msgstr "Over deze site"
+
+msgid "Helps the AI tell customer questions from advertising. Empty: the website context of AI Translate."
+msgstr "Helpt de AI om klantvragen van reclame te onderscheiden. Leeg: de websitecontext van AI Translate."
+
+msgid "Threshold"
+msgstr "Drempel"
+
+msgid "How certain the AI must be at minimum. For the newsletter this is always at least 90%."
+msgstr "Zo zeker moet de AI minimaal zijn. Voor de nieuwsbrief geldt altijd minstens 90%."
+
+msgid "API provider"
+msgstr "API-provider"
+
+msgid "API address"
+msgstr "Adres van de API"
+
+msgid "Requests only go to providers that do not retain any data (ZDR)."
+msgstr "Verzoeken gaan alleen naar aanbieders die niets bewaren (ZDR)."
+
+msgid "Note: zero data retention is not enforced here. Check the terms; messages and newsletter addresses are sent to this provider."
+msgstr "Let op: hier is niet afgedwongen dat de provider niets bewaart. Controleer de voorwaarden; berichten en nieuwsbriefadressen gaan naar deze provider."
+
+msgid "API key"
+msgstr "API-sleutel"
+
+msgid "Delete saved key"
+msgstr "Opgeslagen sleutel verwijderen"
+
+msgid "Empty: the key saved earlier for this provider, or else the one from AI Translate."
+msgstr "Leeg: de eerder opgeslagen sleutel van deze provider, en anders die van AI Translate."
+
+msgid "Model"
+msgstr "Model"
+
+msgid "Fetch models"
+msgstr "Modellen ophalen"
+
+msgid "Test model"
+msgstr "Model testen"
+
+msgid "Model name"
+msgstr "Naam van het model"
+
+msgid "Automatic follows the model AI Translate uses for this provider. Prices are per million tokens."
+msgstr "Automatisch volgt het model dat AI Translate voor deze provider gebruikt. Prijzen zijn per miljoen tokens."
+
+msgid "AI checks per day"
+msgstr "AI-controles per dag"
+
+msgid "Beyond this number, entries are simply let through."
+msgstr "Daarboven worden inzendingen gewoon doorgelaten."
+
+msgid "Keep log"
+msgstr "Logboek bewaren"
+
+msgid "days"
+msgstr "dagen"
+
+msgid "Save"
+msgstr "Opslaan"
+
+msgid "Leave this field empty"
+msgstr "Laat dit veld leeg"
+
+msgid "Gmail address full of dots"
+msgstr "Gmail-adres vol puntjes"
+
+msgid "Disposable email address"
+msgstr "Wegwerpadres"
+
+msgid "IP address known for spam"
+msgstr "IP-adres staat bekend om spam"
+
+msgid "Email address known for spam"
+msgstr "E-mailadres staat bekend om spam"
+
+msgid "Hidden field filled in"
+msgstr "Verborgen veld ingevuld"
+
+msgid "Sent without JavaScript"
+msgstr "Verstuurd zonder JavaScript"
+
+msgid "Random characters"
+msgstr "Willekeurige tekens"
+
+msgid "Provider, key or model is missing"
+msgstr "Provider, sleutel of model ontbreekt"
 
 msgid "AI is off until the settings have been saved"
 msgstr "AI staat uit tot de instellingen zijn opgeslagen"
 
-msgid "Only the fixed rules work now. The AI check starts once you save the settings below; from then on, submitted text is sent to the provider you choose."
-msgstr "Nu werken alleen de vaste regels. De AI-controle begint zodra je hieronder de instellingen opslaat; vanaf dan gaat ingezonden tekst naar de provider die je kiest."
+msgid "Daily limit for AI checks reached"
+msgstr "Daglimiet voor AI-controles bereikt"
+
+msgid "Unreadable answer from the model"
+msgstr "Onleesbaar antwoord van het model"
+
+msgid "Several unconfirmed sign-ups from the same domain"
+msgstr "Meerdere onbevestigde aanmeldingen van hetzelfde domein"
+
+msgid "Login refused. Turn on JavaScript, reload this page and try again."
+msgstr "Inloggen geweigerd. Zet JavaScript aan, laad deze pagina opnieuw en probeer het nog eens."
+
+msgid "Refused: your internet address is known for spam. Try another network or contact the owner of this site."
+msgstr "Geweigerd: je internetadres staat bekend om spam. Probeer een ander netwerk of neem contact op met de eigenaar van deze site."
+
+msgid "WordPress (Settings > Connectors)"
+msgstr "WordPress (Instellingen > Connectors)"
+
+msgid "Custom API"
+msgstr "Eigen API"
+
+msgid "Enter a valid https address for the API first."
+msgstr "Vul eerst een geldig https-adres van de API in."
+
+msgid "There is no key for this provider."
+msgstr "Er is geen sleutel voor deze provider."
+
+#. translators: %d: HTTP status code
+msgid "The provider rejects the key (HTTP %d)."
+msgstr "De provider weigert de sleutel (HTTP %d)."
+
+#. translators: %d: HTTP status code
+msgid "This provider does not return a list of models (HTTP %d). Enter the model manually."
+msgstr "Deze provider geeft geen modellenlijst (HTTP %d). Vul het model zelf in."
+
+msgid "No AI provider is connected yet. Add a key under Settings > Connectors."
+msgstr "Er is nog geen AI-provider gekoppeld. Vul een sleutel in onder Instellingen > Connectors."
+
+#. translators: 1: input price, 2: output price, in dollars per million tokens
+msgid "($%1$s in / $%2$s out)"
+msgstr "($%1$s in / $%2$s uit)"
+
+msgid "Registration refused. Turn on JavaScript, reload this page and try again."
+msgstr "Registratie geweigerd. Zet JavaScript aan, laad deze pagina opnieuw en probeer het nog eens."
+
+msgid "Registration refused: this looks like spam. If that is wrong, contact the owner of this site."
+msgstr "Registratie geweigerd: dit lijkt op spam. Klopt dat niet? Neem dan contact op met de eigenaar van deze site."

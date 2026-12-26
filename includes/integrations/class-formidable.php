@@ -11,6 +11,7 @@ class Formidable extends Integration
 {
     public const ID = 'formidable';
     public const NAME = 'Formidable Forms';
+    protected const REFUSES = true;
 
     private const SOURCE = 'ai_spamfilter';
 
@@ -60,6 +61,9 @@ class Formidable extends Integration
             }
         }
         $verdict = self::judge($formId, $fields);
+        if (self::is_refused($verdict)) {
+            return ['spam' => Login::refusal()];
+        }
         if (self::is_spam($verdict)) {
             self::$spamLog = $verdict['log'];
             $flagged = class_exists('\FrmSpamEntriesHelper')

@@ -29,6 +29,9 @@ class Integrations
         }
         Comments::register();
         Subscribe2::register();
+        Registrations::register();
+        Guard::register();
+        Login::register();
     }
 
     /** @return array<string,class-string<Integration>> Formulierplugins die op deze site actief zijn. */
@@ -42,6 +45,9 @@ class Integrations
     {
         if ($row->source === 'newsletter') {
             return Subscribe2::release($row);
+        }
+        if ($row->source === 'account') {
+            return true; // Het adres mag zich nu registreren.
         }
         $class = $row->source === 'comment' ? Comments::class : (self::FORMS[$row->source] ?? '');
         return $class !== '' && Mail::release($row) && $class::release($row);

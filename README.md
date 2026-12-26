@@ -6,21 +6,24 @@
 - Requires at least: 6.2
 - Tested up to: 7.2
 - Requires PHP: 8.1
-- Stable tag: 1.5.1
+- Stable tag: 1.6.0
 - License: GPLv2 or later
 - License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Judges contact form entries, comments and newsletter sign-ups with fixed rules and the AI model of your choice.
+Judges form entries, comments, registrations and newsletter sign-ups with fixed rules and AI, and keeps bots off the login page.
 
 ## Description
 
-AI Spamfilter catches the spam that gets past reCAPTCHA and keyword lists, such as sales pitches written by people.
+AI Spamfilter catches the spam that gets past reCAPTCHA and keyword lists, such as sales pitches written by people. What is certain without AI, such as a known spam address, is stopped first and costs nothing.
 
 1. The checks of the form plugin itself (reCAPTCHA, keywords, honeypot) run first.
-2. Fixed rules catch random characters, Gmail addresses full of dots and, for the newsletter, series of unconfirmed sign-ups from one domain.
-3. What is left goes to an AI model, which answers with a verdict, a confidence and a reason.
+2. Fixed rules catch random characters, Gmail addresses full of dots and, for the newsletter, series of unconfirmed sign-ups from one domain. For registrations and the newsletter, they also catch disposable email addresses.
+3. If you turn it on, visitors whose IP address is almost certainly that of a spammer according to Stop Forum Spam are stopped. In doubt, the AI decides.
+4. What is left goes to an AI model, which answers with a verdict, a confidence and a reason.
 
 Spam from forms is not refused but set aside. The visitor sees the normal confirmation, and you can release an entry with one click. The emails are then sent after all.
+
+Visitors with a known spam address are refused with a message by Fluent Forms, Contact Form 7, WPForms, Formidable Forms, Forminator and comments. With the other form plugins, their entry is set aside like other spam.
 
 ### Supported plugins
 
@@ -38,11 +41,21 @@ Spam from forms is not refused but set aside. The visitor sees the normal confir
 
 The integrations with Gravity Forms and Elementor Pro follow their documented hooks but have not been tested with the real, paid plugins. WPForms was tested with the Lite version.
 
+### Registrations, login page and XML-RPC
+
+* **Registrations** in WordPress and on the account page of WooCommerce are checked. Refused addresses are in the log; release one and that person can register. Accounts created at the checkout are not checked.
+* **Invisible check:** a script and a hidden field on the comment and registration forms of WordPress stop simple bots. Form plugins have their own.
+* **Login page** (off by default): refuses bots and known spam addresses before the password is checked. Locked out? Add `define('AI_SPAMFILTER_NO_LOGIN_CHECK', true);` to wp-config.php.
+* **XML-RPC** (off by default): blocks `xmlrpc.php`, except for Jetpack.
+
 ### Good to know
 
 * Only forms with a message field are judged.
 * Comments by users who can write posts are not checked. A released comment goes to the moderation queue.
 * Comments that were already waiting for approval without a verdict are checked every hour, so spam from before the installation or from while the AI model was unreachable also moves to the spam folder.
+* Visitors without JavaScript end up in the spam folder with a comment, and cannot register or log in while those checks are on.
+* If your site is behind a proxy or CDN, the address of the visitor is not known for certain and is not checked. Return it with the filter `ai_spamfilter_visitor_ip` to use the check.
+* If Stop Forum Spam cannot be reached, everybody goes through to the next check.
 * If the AI model cannot be reached, gives an unreadable answer, or the daily limit is reached, the entry goes through.
 * With Contact Form 7, Forminator and Elementor Pro, services connected to the form (such as a CRM or mailing list) still receive an entry that was judged as spam.
 * File attachments are not kept with emails that are held back.
@@ -51,6 +64,7 @@ The integrations with Gravity Forms and Elementor Pro follow their documented ho
 
 * **API provider:** the AI connectors of WordPress 7, OpenRouter, OpenAI, DeepSeek, Groq, DeepInfra, or any other API that is compatible with OpenAI's `/chat/completions`.
 * **About this site:** a short description that helps the model tell customer questions from advertising.
+* **Known spammers:** turns on the check with Stop Forum Spam, with a list of IP addresses that are never refused.
 * **Threshold:** how certain the model must be (default 80%; at least 90% for the newsletter).
 * **AI checks per day:** limits the cost when a bot floods the form (default 200).
 * **Keep log:** how long verdicts are kept (default 90 days).
@@ -59,13 +73,16 @@ If [AI Translate](https://wordpress.org/plugins/ai-translate/) is installed, its
 
 ## External services
 
-This plugin sends text to the AI provider that you choose on the settings page, to judge whether it is spam. Nothing is sent until you have saved the settings of this plugin and an API key is available: one you enter, one from Settings > Connectors, or one from the AI Translate plugin. You can switch off the AI check separately for forms, comments and the newsletter.
+### AI provider
+
+This plugin sends text to the AI provider that you choose on the settings page, to judge whether it is spam. Nothing is sent until you have saved the settings of this plugin and an API key is available: one you enter, one from Settings > Connectors, or one from the AI Translate plugin. You can switch off the AI check separately for forms, comments and the newsletter. For registrations it is off until you turn it on.
 
 What is sent, each time a visitor submits something:
 
 * Contact forms: the text, choice and URL fields. Email fields and fields recognized as a name are left out. Email addresses and phone numbers in the text are replaced; other personal details in the text are not.
 * Comments: the text, the website of the visitor and the title of the post. The name and email address are left out.
 * Newsletter: the email address.
+* Registrations, if turned on: the username and the email address.
 * With every request: the description of your site from the settings.
 
 When you fetch the list of models on the settings page, only your API key is sent.
@@ -80,7 +97,16 @@ The providers and their terms:
 * DeepInfra: [terms](https://deepinfra.com/terms), [privacy](https://deepinfra.com/privacy)
 * Custom API: any address you enter yourself. The terms of that service apply.
 
-Mention this processing in your privacy statement.
+### Stop Forum Spam
+
+If you turn on the check for known spammers, this plugin asks [Stop Forum Spam](https://www.stopforumspam.com/) whether an address is known for spam. This is off by default. The request goes to its server in the EU, and only when somebody sends a form, comment, newsletter sign-up, registration or login, never for an ordinary visit. What is sent:
+
+* The IP address of the visitor.
+* For registrations, also an MD5 hash of the email address.
+
+Answers are kept for up to one day, without the address itself. Nothing is reported to Stop Forum Spam. Its [terms](https://www.stopforumspam.com/legal) limit the number of requests per day and describe the use as non-commercial; ask them if you are unsure whether your site qualifies.
+
+Mention the processing by both services in your privacy statement.
 
 ## Installation
 
@@ -98,17 +124,29 @@ The plugin is free. You pay your AI provider for the requests. The number of AI 
 
 ### What does the plugin store?
 
-A log with a reference to each entry, the verdict and the reason. It also contains the email address of newsletter sign-ups and the full text of emails that are held back. That text is removed when you release the email or when the log entry expires, after 90 days by default.
+A log with a reference to each entry, the verdict and the reason. It also contains the email address of newsletter sign-ups and registrations and the full text of emails that are held back. That text is removed when you release the email or when the log entry expires, after 90 days by default.
 
 ### In which languages is it available?
 
 The admin page is available in English and Dutch and follows the language of the WordPress user. The reasons given by the AI model are written in the language of the site. Visitors can write in any language.
+
+### Where does the list of disposable email addresses come from?
+
+From [disposable-email-domains](https://github.com/disposable-email-domains/disposable-email-domains) (CC0). It is part of the plugin and is not downloaded by your site.
 
 ### What happens when I delete the plugin?
 
 The settings and the log are removed, including emails that are still held back.
 
 ## Changelog
+
+### 1.6.0
+
+* Adds a check of the IP address with Stop Forum Spam before the AI, which saves AI checks. Off by default.
+* Checks new registrations in WordPress and WooCommerce.
+* Refuses disposable email addresses for registrations and the newsletter.
+* Adds an invisible check against bots on the comment and registration forms.
+* Can keep bots off the login page and block XML-RPC. Off by default.
 
 ### 1.5.1
 

@@ -11,6 +11,7 @@ class Forminator extends Integration
 {
     public const ID = 'forminator';
     public const NAME = 'Forminator';
+    protected const REFUSES = true;
 
     private static int $spamLog = 0;
 
@@ -58,6 +59,9 @@ class Forminator extends Integration
             }
         }
         $verdict = self::judge((int) $formId, $fields);
+        if (self::is_refused($verdict)) {
+            return true; // Hier mag de foutmelding wel.
+        }
         if (self::is_spam($verdict)) {
             self::$spamLog = $verdict['log'];
             Mail::hold($verdict['log']);

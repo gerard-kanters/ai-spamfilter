@@ -37,6 +37,35 @@ class Rules
             && substr_count($m[1], '.') >= 4;
     }
 
+    /** Adressen die maar even bestaan. De lijst is van github.com/disposable-email-domains (CC0). */
+    public static function is_disposable(string $email): bool
+    {
+        static $domains = null;
+        $domains ??= array_flip(file(dirname(__DIR__) . '/data/disposable-domains.txt', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: []);
+        $domain = substr((string) strrchr(strtolower(trim($email)), '@'), 1);
+        while (str_contains($domain, '.')) {
+            if (isset($domains[$domain])) {
+                return true;
+            }
+            $domain = substr((string) strstr($domain, '.'), 1); // Ook subdomeinen.
+        }
+        return false;
+    }
+
+    private static function check_address(string $email): ?array
+    {
+        if (self::is_dotted_gmail($email)) {
+            return self::verdict('spam', 'regel', 100, 'Gmail address full of dots');
+        }
+        return self::is_disposable($email) ? self::verdict('spam', 'regel', 100, 'Disposable email address') : null;
+    }
+
+    public static function check_registration(string $login, string $email): ?array
+    {
+        return self::check_address($email)
+            ?? (self::is_random_token($login) ? self::verdict('spam', 'regel', 100, 'Random characters') : null);
+    }
+
     /** @param string[] $texts Ingevulde teksten. */
     public static function check_form(array $texts, string $email): ?array
     {
@@ -53,8 +82,9 @@ class Rules
 
     public static function check_newsletter(string $email): ?array
     {
-        if (self::is_dotted_gmail($email)) {
-            return self::verdict('spam', 'regel', 100, 'Gmail address full of dots');
+        $verdict = self::check_address($email);
+        if ($verdict) {
+            return $verdict;
         }
         $domain = substr((string) strrchr($email, '@'), 1);
         if ($domain !== '' && !in_array($domain, self::FREEMAIL, true) && self::is_burst($domain, $email)) {

@@ -11,6 +11,7 @@ class WPForms extends Integration
 {
     public const ID = 'wpforms';
     public const NAME = 'WPForms';
+    protected const REFUSES = true;
 
     public static function register(): void
     {
@@ -44,6 +45,10 @@ class WPForms extends Integration
             }
         }
         $verdict = self::judge($formId, $fields);
+        if (self::is_refused($verdict)) {
+            $process->errors[$formId]['header'] = Login::refusal();
+            return;
+        }
         if (self::is_spam($verdict)) {
             Mail::hold($verdict['log']);
             // Anders gaat de mail later weg, in een ander verzoek.
