@@ -139,7 +139,7 @@ A log with a reference to each entry, the verdict and the reason. For messages j
 
 ### In which languages is it available?
 
-The admin page is available in English and Dutch and follows the language of the WordPress user. The reasons given by the AI model are written in the language of the site. Visitors can write in any language.
+The plugin is available in English, Dutch, French, Spanish, German, Simplified Chinese, Hindi and Japanese. The admin page follows the language of the WordPress user. The reasons given by the AI model are written in the language of the site. Visitors can write in any language.
 
 ### Where does the list of disposable email addresses come from?
 
@@ -157,6 +157,7 @@ The settings, the examples and the log are removed, including emails that are st
 * Adds a "This is spam" button for spam that came through.
 * Adds a list of trusted senders that are always let through.
 * Can send a weekly overview by email, and a message when the AI check stops working. Off by default.
+* Adds translations in French, Spanish, German, Simplified Chinese, Hindi and Japanese.
 
 ### 1.8.1
 

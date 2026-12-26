@@ -87,7 +87,7 @@ class AdminSettings
         <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
             <input type="hidden" name="action" value="ai_spamfilter_save">
             <?php wp_nonce_field('ai_spamfilter_save'); ?>
-            <h2>AI</h2>
+            <h2><?php esc_html_e('AI', 'ai-spamfilter'); ?></h2>
             <table class="form-table" role="presentation">
                 <?php self::render_provider($s, Providers::config()); ?>
                 <?php self::render_model($s, Providers::config()); ?>

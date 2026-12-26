@@ -1,0 +1,490 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: AI Spamfilter 1.9.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ai-spamfilter\n"
+"POT-Creation-Date: 2026-12-26T14:01:21+00:00\n"
+"Language: hi_IN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: ai-spamfilter\n"
+
+#. Plugin Name of the plugin
+msgid "AI Spamfilter"
+msgstr ""
+
+#. Plugin URI of the plugin
+msgid "https://github.com/gerard-kanters/ai-spamfilter"
+msgstr ""
+
+#. Description of the plugin
+msgid "Checks contact forms (Contact Form 7, WPForms, Fluent Forms and others), comments, registrations and newsletter sign-ups with fixed rules, known spam addresses and AI. Keeps bots off the login page. Spam from forms is set aside instead of refused."
+msgstr "संपर्क फ़ॉर्म (Contact Form 7, WPForms, Fluent Forms और अन्य), टिप्पणियों, पंजीकरणों और न्यूज़लेटर साइन-अप की जाँच निश्चित नियमों, ज्ञात स्पैम पतों और AI से करता है। बॉट को लॉगिन पेज से दूर रखता है। फ़ॉर्म से आया स्पैम अस्वीकार करने के बजाय अलग रखा जाता है।"
+
+#. Author of the plugin
+msgid "NetCare"
+msgstr ""
+
+#. Author URI of the plugin
+msgid "https://netcare.nl/"
+msgstr ""
+
+msgid "All"
+msgstr "सभी"
+
+msgid "Select all"
+msgstr "सभी चुनें"
+
+msgid "Date"
+msgstr "तारीख"
+
+msgid "Source"
+msgstr "स्रोत"
+
+msgid "Verdict"
+msgstr "निर्णय"
+
+msgid "By"
+msgstr "किसके द्वारा"
+
+msgid "Confidence"
+msgstr "निश्चितता"
+
+msgid "Reason"
+msgstr "कारण"
+
+msgid "Nothing yet."
+msgstr "अभी कुछ नहीं है।"
+
+msgid "This cannot be undone. Spam is also permanently deleted from the form plugin or the comments."
+msgstr "इसे पहले जैसा नहीं किया जा सकता। स्पैम फ़ॉर्म प्लगइन या टिप्पणियों से भी स्थायी रूप से हटा दिया जाता है।"
+
+msgid "Delete selected"
+msgstr "चुने हुए हटाएँ"
+
+#. translators: %s: number of entries
+msgid "Delete all spam (%s)"
+msgstr "सारा स्पैम हटाएँ (%s)"
+
+msgid "Not spam"
+msgstr "स्पैम नहीं"
+
+msgid "This is spam"
+msgstr "यह स्पैम है"
+
+msgid "AI"
+msgstr "AI"
+
+msgid "Bot check"
+msgstr "बॉट जाँच"
+
+msgid "Fixed rule"
+msgstr "निश्चित नियम"
+
+#. translators: %s: HTTP status code
+msgid "Request failed (HTTP %s)."
+msgstr "अनुरोध विफल रहा (HTTP %s)।"
+
+#. translators: %s: model name
+msgid "Automatic: %s"
+msgstr "स्वचालित: %s"
+
+#. translators: %s: model name
+msgid "— Select a model —"
+msgstr "— मॉडल चुनें —"
+
+msgid "Enter manually…"
+msgstr "स्वयं दर्ज करें…"
+
+msgid "Fetching models…"
+msgstr "मॉडल लाए जा रहे हैं…"
+
+#. translators: %s: number of models
+msgid "%s models fetched."
+msgstr "%s मॉडल लाए गए।"
+
+msgid "Testing model…"
+msgstr "मॉडल की जाँच हो रही है…"
+
+msgid "Provider, key or model is missing."
+msgstr "प्रदाता, कुंजी या मॉडल मौजूद नहीं है।"
+
+msgid "Test failed."
+msgstr "जाँच विफल रही।"
+
+msgid "The model responds, but does not recognize an obvious spam message. Choose another model."
+msgstr "मॉडल जवाब देता है, लेकिन साफ़ दिखने वाले स्पैम संदेश को नहीं पहचानता। कोई दूसरा मॉडल चुनें।"
+
+#. translators: 1: model name, 2: number of seconds
+msgid "%1$s works: spam message recognized in %2$s seconds."
+msgstr "%1$s काम कर रहा है: स्पैम संदेश %2$s सेकंड में पहचाना गया।"
+
+msgid "Access denied. Reload the page."
+msgstr "पहुँच अस्वीकृत। पेज फिर से लोड करें।"
+
+msgid "What is checked"
+msgstr "किसकी जाँच होती है"
+
+msgid "Limits and log"
+msgstr "सीमाएँ और लॉग"
+
+msgid "Overview by email"
+msgstr "ईमेल से सारांश"
+
+msgid "Send a weekly overview, and a message when the AI check stops working"
+msgstr "हर हफ़्ते सारांश भेजें, और AI जाँच बंद होने पर संदेश भेजें"
+
+msgid "Email address for the overview"
+msgstr "सारांश के लिए ईमेल पता"
+
+msgid "The first overview comes within about an hour, after that every Monday morning. Empty: the email address of the site administrator."
+msgstr "पहला सारांश लगभग एक घंटे में आता है, उसके बाद हर सोमवार सुबह। खाली: साइट व्यवस्थापक का ईमेल पता।"
+
+msgid "Keep log"
+msgstr "लॉग रखें"
+
+msgid "days"
+msgstr "दिन"
+
+msgid "Save"
+msgstr "सहेजें"
+
+msgid "Contact forms"
+msgstr "संपर्क फ़ॉर्म"
+
+msgid "Check"
+msgstr "जाँचें"
+
+msgid "Also with AI (subject and message, without name and email address)"
+msgstr "AI से भी (विषय और संदेश, नाम और ईमेल पते के बिना)"
+
+msgid "Only forms with a message field are checked."
+msgstr "केवल संदेश फ़ील्ड वाले फ़ॉर्म जाँचे जाते हैं।"
+
+#. translators: %s: list of plugins
+msgid "No supported form plugin is active. Supported: %s."
+msgstr "कोई समर्थित फ़ॉर्म प्लगइन सक्रिय नहीं है। समर्थित: %s।"
+
+msgid "Comments"
+msgstr "टिप्पणियाँ"
+
+msgid "Also with AI (comment and website, without name and email address)"
+msgstr "AI से भी (टिप्पणी और वेबसाइट, नाम और ईमेल पते के बिना)"
+
+msgid "WordPress comments and product reviews. Comments by users who can write posts are not checked."
+msgstr "WordPress की टिप्पणियाँ और उत्पाद समीक्षाएँ। जो उपयोगकर्ता पोस्ट लिख सकते हैं, उनकी टिप्पणियाँ नहीं जाँची जातीं।"
+
+msgid "Registrations"
+msgstr "पंजीकरण"
+
+msgid "Also with AI (this sends the username and email address to the model)"
+msgstr "AI से भी (इससे उपयोगकर्ता नाम और ईमेल पता मॉडल को भेजा जाता है)"
+
+msgid "New accounts in WordPress and on the account page of WooCommerce. Accounts created at the checkout are not checked."
+msgstr "WordPress में और WooCommerce के खाता पेज पर बने नए खाते। चेकआउट के समय बने खाते नहीं जाँचे जाते।"
+
+msgid "Newsletter"
+msgstr "न्यूज़लेटर"
+
+msgid "Also with AI (this sends the email address to the model)"
+msgstr "AI से भी (इससे ईमेल पता मॉडल को भेजा जाता है)"
+
+msgid "Subscribe2 is not active on this site."
+msgstr "इस साइट पर Subscribe2 सक्रिय नहीं है।"
+
+msgid "Trusted senders"
+msgstr "विश्वसनीय प्रेषक"
+
+msgid "Email addresses or whole domains that are always let through, one per line. Do not enter general providers such as gmail.com."
+msgstr "ईमेल पते या पूरे डोमेन जिन्हें हमेशा आने दिया जाता है, हर पंक्ति में एक। gmail.com जैसे सामान्य प्रदाता दर्ज न करें।"
+
+msgid "Known spammers"
+msgstr "ज्ञात स्पैमर"
+
+msgid "Refuse addresses that are known at Stop Forum Spam"
+msgstr "Stop Forum Spam में दर्ज पतों को अस्वीकार करें"
+
+msgid "Saves AI checks. When a visitor sends something, the IP address goes to stopforumspam.com, and for registrations also a hash of the email address. Ordinary visits are not checked."
+msgstr "AI जाँचों की बचत होती है। जब कोई आगंतुक कुछ भेजता है, तो IP पता stopforumspam.com को जाता है, और पंजीकरण में ईमेल पते का हैश भी। सामान्य विज़िट नहीं जाँची जातीं।"
+
+msgid "IP addresses that are never refused, one per line"
+msgstr "IP पते जिन्हें कभी अस्वीकार नहीं किया जाता, हर पंक्ति में एक"
+
+msgid "Bots"
+msgstr "बॉट"
+
+msgid "Invisible check on the comment and registration forms"
+msgstr "टिप्पणी और पंजीकरण फ़ॉर्म पर अदृश्य जाँच"
+
+msgid "Refuse bots and known spammers on the login page"
+msgstr "लॉगिन पेज पर बॉट और ज्ञात स्पैमर को अस्वीकार करें"
+
+msgid "Block XML-RPC, which bots use to guess passwords"
+msgstr "XML-RPC को ब्लॉक करें, जिससे बॉट पासवर्ड का अनुमान लगाते हैं"
+
+msgid "Visitors notice nothing, but need JavaScript. Empty your page cache after turning this on. Without XML-RPC, Jetpack keeps working, but the WordPress app and some other services may not."
+msgstr "आगंतुकों को कुछ पता नहीं चलता, लेकिन JavaScript ज़रूरी है। इसे चालू करने के बाद अपना पेज कैश खाली करें। XML-RPC के बिना Jetpack काम करता रहता है, लेकिन WordPress ऐप और कुछ अन्य सेवाएँ शायद काम न करें।"
+
+msgid "API provider"
+msgstr "API प्रदाता"
+
+msgid "API address"
+msgstr "API का पता"
+
+msgid "Requests only go to providers that do not retain any data (ZDR)."
+msgstr "अनुरोध केवल उन प्रदाताओं को जाते हैं जो कोई डेटा नहीं रखते (ZDR)।"
+
+msgid "Note: zero data retention is not enforced here. Check the terms; messages and newsletter addresses are sent to this provider."
+msgstr "ध्यान दें: यहाँ यह सुनिश्चित नहीं किया जाता कि प्रदाता डेटा न रखे। शर्तें देखें; संदेश और न्यूज़लेटर के पते इस प्रदाता को भेजे जाते हैं।"
+
+msgid "API key"
+msgstr "API कुंजी"
+
+msgid "Delete saved key"
+msgstr "सहेजी गई कुंजी हटाएँ"
+
+msgid "Empty: the key saved earlier for this provider, or else the one from AI Translate."
+msgstr "खाली: इस प्रदाता के लिए पहले सहेजी गई कुंजी, या फिर AI Translate वाली।"
+
+msgid "Model"
+msgstr "मॉडल"
+
+msgid "Fetch models"
+msgstr "मॉडल लाएँ"
+
+msgid "Test model"
+msgstr "मॉडल जाँचें"
+
+msgid "Model name"
+msgstr "मॉडल का नाम"
+
+msgid "Automatic follows the model AI Translate uses for this provider. Prices are per million tokens."
+msgstr "स्वचालित वही मॉडल चुनता है जो AI Translate इस प्रदाता के लिए उपयोग करता है। कीमतें प्रति दस लाख टोकन हैं।"
+
+msgid "About this site"
+msgstr "इस साइट के बारे में"
+
+msgid "Helps the AI tell customer questions from advertising. Empty: the website context of AI Translate."
+msgstr "AI को ग्राहकों के सवालों और विज्ञापन में अंतर करने में मदद करता है। खाली: AI Translate का वेबसाइट संदर्भ।"
+
+msgid "Your corrections"
+msgstr "आपके सुधार"
+
+#. translators: %s: number of examples
+msgid "%s example"
+msgid_plural "%s examples"
+msgstr[0] "%s उदाहरण"
+msgstr[1] "%s उदाहरण"
+
+msgid "Forget all examples"
+msgstr "सभी उदाहरण भूल जाएँ"
+
+msgid "When you choose \"Not spam\" or \"This is spam\" under Verdicts, that message goes to the AI as an example with later checks, without email addresses and phone numbers. The most recent ones are kept."
+msgstr "जब आप निर्णय में “स्पैम नहीं” या “यह स्पैम है” चुनते हैं, तो वह संदेश आगे की जाँचों में उदाहरण के रूप में AI को जाता है, ईमेल पतों और फ़ोन नंबरों के बिना। सबसे नए उदाहरण रखे जाते हैं।"
+
+msgid "Threshold"
+msgstr "सीमा"
+
+msgid "How certain the AI must be at minimum. For the newsletter this is always at least 90%."
+msgstr "AI को कम से कम कितना निश्चित होना चाहिए। न्यूज़लेटर के लिए यह हमेशा कम से कम 90% है।"
+
+msgid "AI checks per day"
+msgstr "प्रतिदिन AI जाँचें"
+
+msgid "Beyond this number, entries are simply let through."
+msgstr "इस संख्या के बाद प्रविष्टियों को सीधे आने दिया जाता है।"
+
+msgid "Settings"
+msgstr "सेटिंग्स"
+
+msgid "Verdicts"
+msgstr "निर्णय"
+
+msgid "Access denied."
+msgstr "पहुँच अस्वीकृत।"
+
+msgid "Settings saved."
+msgstr "सेटिंग्स सहेजी गईं।"
+
+msgid "Not saved: enter a valid https address for the API."
+msgstr "सहेजा नहीं गया: API का मान्य https पता दर्ज करें।"
+
+msgid "Released. Emails that were held back have been sent; a comment is waiting for your approval, and a refused visitor can register again."
+msgstr "जारी किया गया। रोके गए ईमेल भेज दिए गए हैं; टिप्पणी आपकी स्वीकृति की प्रतीक्षा में है, और अस्वीकृत आगंतुक फिर से पंजीकरण कर सकता है।"
+
+msgid "Release failed. The entry may have been deleted or changed."
+msgstr "जारी नहीं किया जा सका। हो सकता है कि प्रविष्टि हटा दी गई हो या बदल दी गई हो।"
+
+msgid "Marked as spam. The AI uses this message as an example from now on. An email about it may already have been sent."
+msgstr "स्पैम के रूप में चिह्नित किया गया। अब से AI इस संदेश का उदाहरण के रूप में उपयोग करेगा। हो सकता है कि इसके बारे में ईमेल पहले ही भेजा जा चुका हो।"
+
+msgid "No longer marked as spam."
+msgstr "अब स्पैम के रूप में चिह्नित नहीं है।"
+
+#. translators: %s: number of verdicts
+msgid "%s verdict deleted."
+msgid_plural "%s verdicts deleted."
+msgstr[0] "%s निर्णय हटाया गया।"
+msgstr[1] "%s निर्णय हटाए गए।"
+
+msgid "The AI check and the check for known spammers start once you save the settings. From then on, submitted text goes to the provider you choose, and the IP address of the sender to Stop Forum Spam."
+msgstr "AI जाँच और ज्ञात स्पैमर की जाँच सेटिंग्स सहेजने के बाद शुरू होती है। उसके बाद भेजा गया टेक्स्ट आपके चुने हुए प्रदाता को और प्रेषक का IP पता Stop Forum Spam को जाता है।"
+
+#. translators: %s: API provider
+msgid "There is no key or model for %s. Only the fixed rules work now."
+msgstr "%s के लिए कोई कुंजी या मॉडल नहीं है। अभी केवल निश्चित नियम काम कर रहे हैं।"
+
+msgid "Leave this field empty"
+msgstr "इस फ़ील्ड को खाली छोड़ें"
+
+#. translators: %s: email address
+msgid "Newsletter: %s"
+msgstr "न्यूज़लेटर: %s"
+
+#. translators: %s: email address
+msgid "Registration: %s"
+msgstr "पंजीकरण: %s"
+
+msgid "Login page"
+msgstr "लॉगिन पेज"
+
+#. translators: %d: comment number
+msgid "Comment %d"
+msgstr "टिप्पणी %d"
+
+#. translators: %d: comment number
+msgid "Comment"
+msgstr "टिप्पणी"
+
+#. translators: %d: entry number
+msgid "Entry %d"
+msgstr "प्रविष्टि %d"
+
+#. translators: %d: form number
+msgid "Form %d"
+msgstr "फ़ॉर्म %d"
+
+msgid "Gmail address full of dots"
+msgstr "बिंदुओं से भरा Gmail पता"
+
+msgid "Disposable email address"
+msgstr "अस्थायी ईमेल पता"
+
+msgid "IP address known for spam"
+msgstr "स्पैम के लिए ज्ञात IP पता"
+
+msgid "Email address known for spam"
+msgstr "स्पैम के लिए ज्ञात ईमेल पता"
+
+msgid "Hidden field filled in"
+msgstr "छिपा हुआ फ़ील्ड भरा गया"
+
+msgid "Sent without JavaScript"
+msgstr "JavaScript के बिना भेजा गया"
+
+msgid "Trusted sender"
+msgstr "विश्वसनीय प्रेषक"
+
+msgid "Random characters"
+msgstr "बेतरतीब अक्षर"
+
+msgid "Provider, key or model is missing"
+msgstr "प्रदाता, कुंजी या मॉडल मौजूद नहीं है"
+
+msgid "AI is off until the settings have been saved"
+msgstr "सेटिंग्स सहेजे जाने तक AI बंद है"
+
+msgid "Daily limit for AI checks reached"
+msgstr "AI जाँचों की दैनिक सीमा पूरी हो गई"
+
+msgid "Unreadable answer from the model"
+msgstr "मॉडल का जवाब पढ़ने योग्य नहीं है"
+
+msgid "Several unconfirmed sign-ups from the same domain"
+msgstr "एक ही डोमेन से कई अपुष्ट साइन-अप"
+
+msgid "Spam"
+msgstr "स्पैम"
+
+msgid "Good"
+msgstr "सही"
+
+msgid "Not checked"
+msgstr "जाँचा नहीं गया"
+
+msgid "Released"
+msgstr "जारी किया गया"
+
+msgid "Missed spam"
+msgstr "छूटा हुआ स्पैम"
+
+msgid "Refused"
+msgstr "अस्वीकृत"
+
+msgid "Login refused. Turn on JavaScript, reload this page and try again."
+msgstr "लॉगिन अस्वीकृत। JavaScript चालू करें, यह पेज फिर से लोड करें और दोबारा कोशिश करें।"
+
+msgid "Refused: your internet address is known for spam. Try another network or contact the owner of this site."
+msgstr "अस्वीकृत: आपका इंटरनेट पता स्पैम के लिए जाना जाता है। कोई दूसरा नेटवर्क आज़माएँ या इस साइट के मालिक से संपर्क करें।"
+
+msgid "WordPress (Settings > Connectors)"
+msgstr "WordPress (सेटिंग्स > Connectors)"
+
+msgid "Custom API"
+msgstr "कस्टम API"
+
+msgid "Enter a valid https address for the API first."
+msgstr "पहले API का मान्य https पता दर्ज करें।"
+
+msgid "There is no key for this provider."
+msgstr "इस प्रदाता के लिए कोई कुंजी नहीं है।"
+
+#. translators: %d: HTTP status code
+msgid "The provider rejects the key (HTTP %d)."
+msgstr "प्रदाता ने कुंजी अस्वीकार कर दी (HTTP %d)।"
+
+#. translators: %d: HTTP status code
+msgid "This provider does not return a list of models (HTTP %d). Enter the model manually."
+msgstr "यह प्रदाता मॉडल की सूची नहीं देता (HTTP %d)। मॉडल स्वयं दर्ज करें।"
+
+msgid "No AI provider is connected yet. Add a key under Settings > Connectors."
+msgstr "अभी कोई AI प्रदाता जुड़ा नहीं है। सेटिंग्स > Connectors में कुंजी जोड़ें।"
+
+#. translators: 1: input price, 2: output price, in dollars per million tokens
+msgid "($%1$s in / $%2$s out)"
+msgstr "($%1$s इनपुट / $%2$s आउटपुट)"
+
+msgid "The AI check does not work"
+msgstr "AI जाँच काम नहीं कर रही है"
+
+msgid "The last AI checks failed. Messages are now only checked with the fixed rules, so more spam may come through."
+msgstr "पिछली AI जाँचें विफल रहीं। अब संदेश केवल निश्चित नियमों से जाँचे जाते हैं, इसलिए अधिक स्पैम आ सकता है।"
+
+#. translators: %s: error message
+msgid "Error: %s"
+msgstr "त्रुटि: %s"
+
+msgid "Check the key, the credit and the model:"
+msgstr "कुंजी, क्रेडिट और मॉडल जाँचें:"
+
+msgid "The past 7 days:"
+msgstr "पिछले 7 दिन:"
+
+msgid "Marked as spam with the least certainty. Is there a real message among them?"
+msgstr "सबसे कम निश्चितता के साथ स्पैम माने गए। क्या इनमें कोई असली संदेश है?"
+
+msgid "View and correct:"
+msgstr "देखें और सुधारें:"
+
+msgid "Spam overview of the past week"
+msgstr "पिछले सप्ताह का स्पैम सारांश"
+
+msgid "Spam filter"
+msgstr "स्पैम फ़िल्टर"
+
+msgid "Registration refused. Turn on JavaScript, reload this page and try again."
+msgstr "पंजीकरण अस्वीकृत। JavaScript चालू करें, यह पेज फिर से लोड करें और दोबारा कोशिश करें।"
+
+msgid "Registration refused: this looks like spam. If that is wrong, contact the owner of this site."
+msgstr "पंजीकरण अस्वीकृत: यह स्पैम लगता है। अगर यह गलत है, तो इस साइट के मालिक से संपर्क करें।"

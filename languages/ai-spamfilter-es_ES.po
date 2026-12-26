@@ -1,0 +1,490 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: AI Spamfilter 1.9.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ai-spamfilter\n"
+"POT-Creation-Date: 2026-12-26T14:01:21+00:00\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: ai-spamfilter\n"
+
+#. Plugin Name of the plugin
+msgid "AI Spamfilter"
+msgstr ""
+
+#. Plugin URI of the plugin
+msgid "https://github.com/gerard-kanters/ai-spamfilter"
+msgstr ""
+
+#. Description of the plugin
+msgid "Checks contact forms (Contact Form 7, WPForms, Fluent Forms and others), comments, registrations and newsletter sign-ups with fixed rules, known spam addresses and AI. Keeps bots off the login page. Spam from forms is set aside instead of refused."
+msgstr "Comprueba los formularios de contacto (Contact Form 7, WPForms, Fluent Forms y otros), los comentarios, los registros y las suscripciones al boletín con reglas fijas, direcciones de spam conocidas e IA. Mantiene a los bots alejados de la página de acceso. El spam de los formularios se aparta en lugar de rechazarse."
+
+#. Author of the plugin
+msgid "NetCare"
+msgstr ""
+
+#. Author URI of the plugin
+msgid "https://netcare.nl/"
+msgstr ""
+
+msgid "All"
+msgstr "Todos"
+
+msgid "Select all"
+msgstr "Seleccionar todo"
+
+msgid "Date"
+msgstr "Fecha"
+
+msgid "Source"
+msgstr "Origen"
+
+msgid "Verdict"
+msgstr "Veredicto"
+
+msgid "By"
+msgstr "Por"
+
+msgid "Confidence"
+msgstr "Certeza"
+
+msgid "Reason"
+msgstr "Motivo"
+
+msgid "Nothing yet."
+msgstr "Todavía no hay nada."
+
+msgid "This cannot be undone. Spam is also permanently deleted from the form plugin or the comments."
+msgstr "Esta acción no se puede deshacer. El spam también se borra definitivamente del plugin de formularios o de los comentarios."
+
+msgid "Delete selected"
+msgstr "Borrar la selección"
+
+#. translators: %s: number of entries
+msgid "Delete all spam (%s)"
+msgstr "Borrar todo el spam (%s)"
+
+msgid "Not spam"
+msgstr "No es spam"
+
+msgid "This is spam"
+msgstr "Es spam"
+
+msgid "AI"
+msgstr "IA"
+
+msgid "Bot check"
+msgstr "Control de bots"
+
+msgid "Fixed rule"
+msgstr "Regla fija"
+
+#. translators: %s: HTTP status code
+msgid "Request failed (HTTP %s)."
+msgstr "La solicitud ha fallado (HTTP %s)."
+
+#. translators: %s: model name
+msgid "Automatic: %s"
+msgstr "Automático: %s"
+
+#. translators: %s: model name
+msgid "— Select a model —"
+msgstr "— Elige un modelo —"
+
+msgid "Enter manually…"
+msgstr "Introducir manualmente…"
+
+msgid "Fetching models…"
+msgstr "Obteniendo los modelos…"
+
+#. translators: %s: number of models
+msgid "%s models fetched."
+msgstr "%s modelos obtenidos."
+
+msgid "Testing model…"
+msgstr "Probando el modelo…"
+
+msgid "Provider, key or model is missing."
+msgstr "Falta el proveedor, la clave o el modelo."
+
+msgid "Test failed."
+msgstr "La prueba ha fallado."
+
+msgid "The model responds, but does not recognize an obvious spam message. Choose another model."
+msgstr "El modelo responde, pero no reconoce un mensaje de spam evidente. Elige otro modelo."
+
+#. translators: 1: model name, 2: number of seconds
+msgid "%1$s works: spam message recognized in %2$s seconds."
+msgstr "%1$s funciona: mensaje de spam reconocido en %2$s segundos."
+
+msgid "Access denied. Reload the page."
+msgstr "Acceso denegado. Recarga la página."
+
+msgid "What is checked"
+msgstr "Qué se comprueba"
+
+msgid "Limits and log"
+msgstr "Límites y registro"
+
+msgid "Overview by email"
+msgstr "Resumen por correo electrónico"
+
+msgid "Send a weekly overview, and a message when the AI check stops working"
+msgstr "Enviar un resumen semanal, y un aviso cuando la comprobación con IA deje de funcionar"
+
+msgid "Email address for the overview"
+msgstr "Dirección de correo electrónico para el resumen"
+
+msgid "The first overview comes within about an hour, after that every Monday morning. Empty: the email address of the site administrator."
+msgstr "El primer resumen llega en aproximadamente una hora y después cada lunes por la mañana. Vacío: la dirección de correo electrónico del administrador del sitio."
+
+msgid "Keep log"
+msgstr "Conservar el registro"
+
+msgid "days"
+msgstr "días"
+
+msgid "Save"
+msgstr "Guardar"
+
+msgid "Contact forms"
+msgstr "Formularios de contacto"
+
+msgid "Check"
+msgstr "Comprobar"
+
+msgid "Also with AI (subject and message, without name and email address)"
+msgstr "También con IA (asunto y mensaje, sin nombre ni dirección de correo electrónico)"
+
+msgid "Only forms with a message field are checked."
+msgstr "Solo se comprueban los formularios con un campo de mensaje."
+
+#. translators: %s: list of plugins
+msgid "No supported form plugin is active. Supported: %s."
+msgstr "No hay ningún plugin de formularios compatible activo. Compatibles: %s."
+
+msgid "Comments"
+msgstr "Comentarios"
+
+msgid "Also with AI (comment and website, without name and email address)"
+msgstr "También con IA (comentario y web, sin nombre ni dirección de correo electrónico)"
+
+msgid "WordPress comments and product reviews. Comments by users who can write posts are not checked."
+msgstr "Comentarios de WordPress y valoraciones de productos. No se comprueban los comentarios de usuarios que pueden escribir entradas."
+
+msgid "Registrations"
+msgstr "Registros"
+
+msgid "Also with AI (this sends the username and email address to the model)"
+msgstr "También con IA (se envían al modelo el nombre de usuario y la dirección de correo electrónico)"
+
+msgid "New accounts in WordPress and on the account page of WooCommerce. Accounts created at the checkout are not checked."
+msgstr "Cuentas nuevas en WordPress y en la página de cuenta de WooCommerce. No se comprueban las cuentas creadas al finalizar la compra."
+
+msgid "Newsletter"
+msgstr "Boletín"
+
+msgid "Also with AI (this sends the email address to the model)"
+msgstr "También con IA (se envía al modelo la dirección de correo electrónico)"
+
+msgid "Subscribe2 is not active on this site."
+msgstr "Subscribe2 no está activo en este sitio."
+
+msgid "Trusted senders"
+msgstr "Remitentes de confianza"
+
+msgid "Email addresses or whole domains that are always let through, one per line. Do not enter general providers such as gmail.com."
+msgstr "Direcciones de correo electrónico o dominios completos que siempre se dejan pasar, uno por línea. No introduzcas proveedores generales como gmail.com."
+
+msgid "Known spammers"
+msgstr "Spammers conocidos"
+
+msgid "Refuse addresses that are known at Stop Forum Spam"
+msgstr "Rechazar las direcciones conocidas por Stop Forum Spam"
+
+msgid "Saves AI checks. When a visitor sends something, the IP address goes to stopforumspam.com, and for registrations also a hash of the email address. Ordinary visits are not checked."
+msgstr "Ahorra comprobaciones con IA. Cuando un visitante envía algo, la dirección IP se envía a stopforumspam.com y, en los registros, también un hash de la dirección de correo electrónico. Las visitas normales no se comprueban."
+
+msgid "IP addresses that are never refused, one per line"
+msgstr "Direcciones IP que nunca se rechazan, una por línea"
+
+msgid "Bots"
+msgstr "Bots"
+
+msgid "Invisible check on the comment and registration forms"
+msgstr "Control invisible en los formularios de comentarios y de registro"
+
+msgid "Refuse bots and known spammers on the login page"
+msgstr "Rechazar bots y spammers conocidos en la página de acceso"
+
+msgid "Block XML-RPC, which bots use to guess passwords"
+msgstr "Bloquear XML-RPC, que los bots usan para adivinar contraseñas"
+
+msgid "Visitors notice nothing, but need JavaScript. Empty your page cache after turning this on. Without XML-RPC, Jetpack keeps working, but the WordPress app and some other services may not."
+msgstr "Los visitantes no notan nada, pero necesitan JavaScript. Vacía la caché de páginas después de activarlo. Sin XML-RPC, Jetpack sigue funcionando, pero puede que la aplicación de WordPress y algunos otros servicios no."
+
+msgid "API provider"
+msgstr "Proveedor de API"
+
+msgid "API address"
+msgstr "Dirección de la API"
+
+msgid "Requests only go to providers that do not retain any data (ZDR)."
+msgstr "Las solicitudes solo se envían a proveedores que no conservan ningún dato (ZDR)."
+
+msgid "Note: zero data retention is not enforced here. Check the terms; messages and newsletter addresses are sent to this provider."
+msgstr "Atención: aquí no se garantiza que el proveedor no conserve datos. Revisa las condiciones; los mensajes y las direcciones del boletín se envían a este proveedor."
+
+msgid "API key"
+msgstr "Clave de API"
+
+msgid "Delete saved key"
+msgstr "Borrar la clave guardada"
+
+msgid "Empty: the key saved earlier for this provider, or else the one from AI Translate."
+msgstr "Vacío: la clave guardada anteriormente para este proveedor o, si no la hay, la de AI Translate."
+
+msgid "Model"
+msgstr "Modelo"
+
+msgid "Fetch models"
+msgstr "Obtener modelos"
+
+msgid "Test model"
+msgstr "Probar el modelo"
+
+msgid "Model name"
+msgstr "Nombre del modelo"
+
+msgid "Automatic follows the model AI Translate uses for this provider. Prices are per million tokens."
+msgstr "Automático sigue el modelo que AI Translate usa para este proveedor. Los precios son por millón de tokens."
+
+msgid "About this site"
+msgstr "Sobre este sitio"
+
+msgid "Helps the AI tell customer questions from advertising. Empty: the website context of AI Translate."
+msgstr "Ayuda a la IA a distinguir las preguntas de clientes de la publicidad. Vacío: el contexto del sitio de AI Translate."
+
+msgid "Your corrections"
+msgstr "Tus correcciones"
+
+#. translators: %s: number of examples
+msgid "%s example"
+msgid_plural "%s examples"
+msgstr[0] "%s ejemplo"
+msgstr[1] "%s ejemplos"
+
+msgid "Forget all examples"
+msgstr "Olvidar todos los ejemplos"
+
+msgid "When you choose \"Not spam\" or \"This is spam\" under Verdicts, that message goes to the AI as an example with later checks, without email addresses and phone numbers. The most recent ones are kept."
+msgstr "Cuando eliges «No es spam» o «Es spam» en Veredictos, ese mensaje se envía a la IA como ejemplo en las comprobaciones siguientes, sin direcciones de correo electrónico ni números de teléfono. Se conservan los más recientes."
+
+msgid "Threshold"
+msgstr "Umbral"
+
+msgid "How certain the AI must be at minimum. For the newsletter this is always at least 90%."
+msgstr "Certeza mínima que debe tener la IA. Para el boletín siempre es al menos del 90 %."
+
+msgid "AI checks per day"
+msgstr "Comprobaciones con IA al día"
+
+msgid "Beyond this number, entries are simply let through."
+msgstr "Por encima de este número, los envíos simplemente se dejan pasar."
+
+msgid "Settings"
+msgstr "Ajustes"
+
+msgid "Verdicts"
+msgstr "Veredictos"
+
+msgid "Access denied."
+msgstr "Acceso denegado."
+
+msgid "Settings saved."
+msgstr "Ajustes guardados."
+
+msgid "Not saved: enter a valid https address for the API."
+msgstr "No se ha guardado: introduce una dirección https válida para la API."
+
+msgid "Released. Emails that were held back have been sent; a comment is waiting for your approval, and a refused visitor can register again."
+msgstr "Liberado. Los correos retenidos se han enviado; un comentario queda a la espera de tu aprobación y un visitante rechazado puede volver a registrarse."
+
+msgid "Release failed. The entry may have been deleted or changed."
+msgstr "No se ha podido liberar. Es posible que el envío se haya borrado o modificado."
+
+msgid "Marked as spam. The AI uses this message as an example from now on. An email about it may already have been sent."
+msgstr "Marcado como spam. A partir de ahora, la IA usa este mensaje como ejemplo. Es posible que ya se haya enviado un correo sobre él."
+
+msgid "No longer marked as spam."
+msgstr "Ya no está marcado como spam."
+
+#. translators: %s: number of verdicts
+msgid "%s verdict deleted."
+msgid_plural "%s verdicts deleted."
+msgstr[0] "%s veredicto borrado."
+msgstr[1] "%s veredictos borrados."
+
+msgid "The AI check and the check for known spammers start once you save the settings. From then on, submitted text goes to the provider you choose, and the IP address of the sender to Stop Forum Spam."
+msgstr "La comprobación con IA y la de spammers conocidos empiezan cuando guardas los ajustes. A partir de entonces, el texto enviado va al proveedor que elijas y la dirección IP del remitente a Stop Forum Spam."
+
+#. translators: %s: API provider
+msgid "There is no key or model for %s. Only the fixed rules work now."
+msgstr "No hay clave o modelo para %s. Ahora solo funcionan las reglas fijas."
+
+msgid "Leave this field empty"
+msgstr "Deja este campo vacío"
+
+#. translators: %s: email address
+msgid "Newsletter: %s"
+msgstr "Boletín: %s"
+
+#. translators: %s: email address
+msgid "Registration: %s"
+msgstr "Registro: %s"
+
+msgid "Login page"
+msgstr "Página de acceso"
+
+#. translators: %d: comment number
+msgid "Comment %d"
+msgstr "Comentario %d"
+
+#. translators: %d: comment number
+msgid "Comment"
+msgstr "Comentario"
+
+#. translators: %d: entry number
+msgid "Entry %d"
+msgstr "Envío %d"
+
+#. translators: %d: form number
+msgid "Form %d"
+msgstr "Formulario %d"
+
+msgid "Gmail address full of dots"
+msgstr "Dirección de Gmail llena de puntos"
+
+msgid "Disposable email address"
+msgstr "Dirección de correo electrónico desechable"
+
+msgid "IP address known for spam"
+msgstr "Dirección IP conocida por spam"
+
+msgid "Email address known for spam"
+msgstr "Dirección de correo electrónico conocida por spam"
+
+msgid "Hidden field filled in"
+msgstr "Campo oculto rellenado"
+
+msgid "Sent without JavaScript"
+msgstr "Enviado sin JavaScript"
+
+msgid "Trusted sender"
+msgstr "Remitente de confianza"
+
+msgid "Random characters"
+msgstr "Caracteres aleatorios"
+
+msgid "Provider, key or model is missing"
+msgstr "Falta el proveedor, la clave o el modelo"
+
+msgid "AI is off until the settings have been saved"
+msgstr "La IA está desactivada hasta que se guarden los ajustes"
+
+msgid "Daily limit for AI checks reached"
+msgstr "Se ha alcanzado el límite diario de comprobaciones con IA"
+
+msgid "Unreadable answer from the model"
+msgstr "Respuesta ilegible del modelo"
+
+msgid "Several unconfirmed sign-ups from the same domain"
+msgstr "Varias suscripciones sin confirmar del mismo dominio"
+
+msgid "Spam"
+msgstr "Spam"
+
+msgid "Good"
+msgstr "Correcto"
+
+msgid "Not checked"
+msgstr "Sin comprobar"
+
+msgid "Released"
+msgstr "Liberado"
+
+msgid "Missed spam"
+msgstr "Spam no detectado"
+
+msgid "Refused"
+msgstr "Rechazado"
+
+msgid "Login refused. Turn on JavaScript, reload this page and try again."
+msgstr "Acceso rechazado. Activa JavaScript, recarga esta página e inténtalo de nuevo."
+
+msgid "Refused: your internet address is known for spam. Try another network or contact the owner of this site."
+msgstr "Rechazado: tu dirección de internet es conocida por spam. Prueba con otra red o ponte en contacto con el propietario de este sitio."
+
+msgid "WordPress (Settings > Connectors)"
+msgstr "WordPress (Ajustes > Conectores)"
+
+msgid "Custom API"
+msgstr "API personalizada"
+
+msgid "Enter a valid https address for the API first."
+msgstr "Introduce primero una dirección https válida para la API."
+
+msgid "There is no key for this provider."
+msgstr "No hay ninguna clave para este proveedor."
+
+#. translators: %d: HTTP status code
+msgid "The provider rejects the key (HTTP %d)."
+msgstr "El proveedor rechaza la clave (HTTP %d)."
+
+#. translators: %d: HTTP status code
+msgid "This provider does not return a list of models (HTTP %d). Enter the model manually."
+msgstr "Este proveedor no devuelve una lista de modelos (HTTP %d). Introduce el modelo manualmente."
+
+msgid "No AI provider is connected yet. Add a key under Settings > Connectors."
+msgstr "Todavía no hay ningún proveedor de IA conectado. Añade una clave en Ajustes > Conectores."
+
+#. translators: 1: input price, 2: output price, in dollars per million tokens
+msgid "($%1$s in / $%2$s out)"
+msgstr "($%1$s entrada / $%2$s salida)"
+
+msgid "The AI check does not work"
+msgstr "La comprobación con IA no funciona"
+
+msgid "The last AI checks failed. Messages are now only checked with the fixed rules, so more spam may come through."
+msgstr "Las últimas comprobaciones con IA han fallado. Ahora los mensajes solo se comprueban con las reglas fijas, por lo que puede pasar más spam."
+
+#. translators: %s: error message
+msgid "Error: %s"
+msgstr "Error: %s"
+
+msgid "Check the key, the credit and the model:"
+msgstr "Comprueba la clave, el saldo y el modelo:"
+
+msgid "The past 7 days:"
+msgstr "Los últimos 7 días:"
+
+msgid "Marked as spam with the least certainty. Is there a real message among them?"
+msgstr "Marcados como spam con menos certeza. ¿Hay algún mensaje real entre ellos?"
+
+msgid "View and correct:"
+msgstr "Ver y corregir:"
+
+msgid "Spam overview of the past week"
+msgstr "Resumen de spam de la última semana"
+
+msgid "Spam filter"
+msgstr "Filtro de spam"
+
+msgid "Registration refused. Turn on JavaScript, reload this page and try again."
+msgstr "Registro rechazado. Activa JavaScript, recarga esta página e inténtalo de nuevo."
+
+msgid "Registration refused: this looks like spam. If that is wrong, contact the owner of this site."
+msgstr "Registro rechazado: parece spam. Si no es así, ponte en contacto con el propietario de este sitio."

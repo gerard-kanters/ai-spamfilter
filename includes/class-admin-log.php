@@ -160,7 +160,7 @@ class AdminLog
     private static function method_label(string $method): string
     {
         return match ($method) {
-            'ai'    => 'AI',
+            'ai'    => __('AI', 'ai-spamfilter'),
             'sfs'   => 'Stop Forum Spam',
             'bot'   => __('Bot check', 'ai-spamfilter'),
             default => __('Fixed rule', 'ai-spamfilter'),

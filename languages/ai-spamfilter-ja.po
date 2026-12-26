@@ -1,0 +1,488 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: AI Spamfilter 1.9.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ai-spamfilter\n"
+"POT-Creation-Date: 2026-12-26T14:01:21+00:00\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Domain: ai-spamfilter\n"
+
+#. Plugin Name of the plugin
+msgid "AI Spamfilter"
+msgstr ""
+
+#. Plugin URI of the plugin
+msgid "https://github.com/gerard-kanters/ai-spamfilter"
+msgstr ""
+
+#. Description of the plugin
+msgid "Checks contact forms (Contact Form 7, WPForms, Fluent Forms and others), comments, registrations and newsletter sign-ups with fixed rules, known spam addresses and AI. Keeps bots off the login page. Spam from forms is set aside instead of refused."
+msgstr "お問い合わせフォーム（Contact Form 7、WPForms、Fluent Forms など）、コメント、ユーザー登録、ニュースレター登録を、固定ルール、既知のスパムアドレス、AI でチェックします。ログインページからボットを遠ざけます。フォームからのスパムは拒否せず、別に保管します。"
+
+#. Author of the plugin
+msgid "NetCare"
+msgstr ""
+
+#. Author URI of the plugin
+msgid "https://netcare.nl/"
+msgstr ""
+
+msgid "All"
+msgstr "すべて"
+
+msgid "Select all"
+msgstr "すべて選択"
+
+msgid "Date"
+msgstr "日付"
+
+msgid "Source"
+msgstr "送信元"
+
+msgid "Verdict"
+msgstr "判定"
+
+msgid "By"
+msgstr "判定方法"
+
+msgid "Confidence"
+msgstr "確信度"
+
+msgid "Reason"
+msgstr "理由"
+
+msgid "Nothing yet."
+msgstr "まだ何もありません。"
+
+msgid "This cannot be undone. Spam is also permanently deleted from the form plugin or the comments."
+msgstr "この操作は取り消せません。スパムはフォームプラグインやコメントからも完全に削除されます。"
+
+msgid "Delete selected"
+msgstr "選択した項目を削除"
+
+#. translators: %s: number of entries
+msgid "Delete all spam (%s)"
+msgstr "すべてのスパムを削除 (%s)"
+
+msgid "Not spam"
+msgstr "スパムではない"
+
+msgid "This is spam"
+msgstr "これはスパム"
+
+msgid "AI"
+msgstr "AI"
+
+msgid "Bot check"
+msgstr "ボットチェック"
+
+msgid "Fixed rule"
+msgstr "固定ルール"
+
+#. translators: %s: HTTP status code
+msgid "Request failed (HTTP %s)."
+msgstr "リクエストに失敗しました (HTTP %s)。"
+
+#. translators: %s: model name
+msgid "Automatic: %s"
+msgstr "自動: %s"
+
+#. translators: %s: model name
+msgid "— Select a model —"
+msgstr "— モデルを選択 —"
+
+msgid "Enter manually…"
+msgstr "手動で入力…"
+
+msgid "Fetching models…"
+msgstr "モデルを取得中…"
+
+#. translators: %s: number of models
+msgid "%s models fetched."
+msgstr "%s 件のモデルを取得しました。"
+
+msgid "Testing model…"
+msgstr "モデルをテスト中…"
+
+msgid "Provider, key or model is missing."
+msgstr "プロバイダー、キー、またはモデルが設定されていません。"
+
+msgid "Test failed."
+msgstr "テストに失敗しました。"
+
+msgid "The model responds, but does not recognize an obvious spam message. Choose another model."
+msgstr "モデルは応答しましたが、明らかなスパムメッセージを認識できませんでした。別のモデルを選択してください。"
+
+#. translators: 1: model name, 2: number of seconds
+msgid "%1$s works: spam message recognized in %2$s seconds."
+msgstr "%1$s は正常に動作しています: %2$s 秒でスパムメッセージを認識しました。"
+
+msgid "Access denied. Reload the page."
+msgstr "アクセスが拒否されました。ページを再読み込みしてください。"
+
+msgid "What is checked"
+msgstr "チェック対象"
+
+msgid "Limits and log"
+msgstr "上限とログ"
+
+msgid "Overview by email"
+msgstr "メールでの概要"
+
+msgid "Send a weekly overview, and a message when the AI check stops working"
+msgstr "毎週概要を送信し、AI チェックが動作しなくなったときに通知する"
+
+msgid "Email address for the overview"
+msgstr "概要の送信先メールアドレス"
+
+msgid "The first overview comes within about an hour, after that every Monday morning. Empty: the email address of the site administrator."
+msgstr "最初の概要は約 1 時間以内に届き、その後は毎週月曜日の朝に届きます。空欄の場合: サイト管理者のメールアドレス。"
+
+msgid "Keep log"
+msgstr "ログの保存期間"
+
+msgid "days"
+msgstr "日"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Contact forms"
+msgstr "お問い合わせフォーム"
+
+msgid "Check"
+msgstr "チェックする"
+
+msgid "Also with AI (subject and message, without name and email address)"
+msgstr "AI でもチェックする (件名と本文。名前とメールアドレスは含まない)"
+
+msgid "Only forms with a message field are checked."
+msgstr "メッセージ欄のあるフォームのみチェックします。"
+
+#. translators: %s: list of plugins
+msgid "No supported form plugin is active. Supported: %s."
+msgstr "対応するフォームプラグインが有効になっていません。対応プラグイン: %s。"
+
+msgid "Comments"
+msgstr "コメント"
+
+msgid "Also with AI (comment and website, without name and email address)"
+msgstr "AI でもチェックする (コメントとウェブサイト。名前とメールアドレスは含まない)"
+
+msgid "WordPress comments and product reviews. Comments by users who can write posts are not checked."
+msgstr "WordPress のコメントと商品レビュー。投稿を作成できるユーザーのコメントはチェックしません。"
+
+msgid "Registrations"
+msgstr "ユーザー登録"
+
+msgid "Also with AI (this sends the username and email address to the model)"
+msgstr "AI でもチェックする (ユーザー名とメールアドレスがモデルに送信されます)"
+
+msgid "New accounts in WordPress and on the account page of WooCommerce. Accounts created at the checkout are not checked."
+msgstr "WordPress および WooCommerce のアカウントページで作成された新規アカウント。購入手続き時に作成されたアカウントはチェックしません。"
+
+msgid "Newsletter"
+msgstr "ニュースレター"
+
+msgid "Also with AI (this sends the email address to the model)"
+msgstr "AI でもチェックする (メールアドレスがモデルに送信されます)"
+
+msgid "Subscribe2 is not active on this site."
+msgstr "このサイトでは Subscribe2 が有効になっていません。"
+
+msgid "Trusted senders"
+msgstr "信頼できる送信者"
+
+msgid "Email addresses or whole domains that are always let through, one per line. Do not enter general providers such as gmail.com."
+msgstr "常に通過させるメールアドレスまたはドメイン全体を 1 行に 1 つ入力します。gmail.com のような一般的なプロバイダーは入力しないでください。"
+
+msgid "Known spammers"
+msgstr "既知のスパマー"
+
+msgid "Refuse addresses that are known at Stop Forum Spam"
+msgstr "Stop Forum Spam に登録されているアドレスを拒否する"
+
+msgid "Saves AI checks. When a visitor sends something, the IP address goes to stopforumspam.com, and for registrations also a hash of the email address. Ordinary visits are not checked."
+msgstr "AI チェックの回数を節約できます。訪問者が何かを送信すると、IP アドレスが stopforumspam.com に送られ、ユーザー登録の場合はメールアドレスのハッシュも送られます。通常の閲覧はチェックしません。"
+
+msgid "IP addresses that are never refused, one per line"
+msgstr "拒否しない IP アドレス (1 行に 1 つ)"
+
+msgid "Bots"
+msgstr "ボット"
+
+msgid "Invisible check on the comment and registration forms"
+msgstr "コメントフォームと登録フォームでの見えないチェック"
+
+msgid "Refuse bots and known spammers on the login page"
+msgstr "ログインページでボットと既知のスパマーを拒否する"
+
+msgid "Block XML-RPC, which bots use to guess passwords"
+msgstr "ボットがパスワードの推測に使う XML-RPC をブロックする"
+
+msgid "Visitors notice nothing, but need JavaScript. Empty your page cache after turning this on. Without XML-RPC, Jetpack keeps working, but the WordPress app and some other services may not."
+msgstr "訪問者が気づくことはありませんが、JavaScript が必要です。有効にした後はページキャッシュを空にしてください。XML-RPC がなくても Jetpack は動作しますが、WordPress アプリや一部のサービスは動作しない場合があります。"
+
+msgid "API provider"
+msgstr "API プロバイダー"
+
+msgid "API address"
+msgstr "API のアドレス"
+
+msgid "Requests only go to providers that do not retain any data (ZDR)."
+msgstr "リクエストは、データを一切保持しないプロバイダー (ZDR) にのみ送信されます。"
+
+msgid "Note: zero data retention is not enforced here. Check the terms; messages and newsletter addresses are sent to this provider."
+msgstr "注意: ここではデータの非保持 (ZDR) は強制されません。規約を確認してください。メッセージとニュースレターのアドレスはこのプロバイダーに送信されます。"
+
+msgid "API key"
+msgstr "API キー"
+
+msgid "Delete saved key"
+msgstr "保存済みのキーを削除"
+
+msgid "Empty: the key saved earlier for this provider, or else the one from AI Translate."
+msgstr "空欄の場合: このプロバイダー用に以前保存したキー。なければ AI Translate のキー。"
+
+msgid "Model"
+msgstr "モデル"
+
+msgid "Fetch models"
+msgstr "モデルを取得"
+
+msgid "Test model"
+msgstr "モデルをテスト"
+
+msgid "Model name"
+msgstr "モデル名"
+
+msgid "Automatic follows the model AI Translate uses for this provider. Prices are per million tokens."
+msgstr "「自動」は、AI Translate がこのプロバイダーで使用しているモデルに従います。価格は 100 万トークンあたりです。"
+
+msgid "About this site"
+msgstr "このサイトについて"
+
+msgid "Helps the AI tell customer questions from advertising. Empty: the website context of AI Translate."
+msgstr "AI がお客様からの質問と広告を見分けるのに役立ちます。空欄の場合: AI Translate のサイト情報。"
+
+msgid "Your corrections"
+msgstr "あなたの訂正"
+
+#. translators: %s: number of examples
+msgid "%s example"
+msgid_plural "%s examples"
+msgstr[0] "%s 件の例"
+
+msgid "Forget all examples"
+msgstr "すべての例を消去"
+
+msgid "When you choose \"Not spam\" or \"This is spam\" under Verdicts, that message goes to the AI as an example with later checks, without email addresses and phone numbers. The most recent ones are kept."
+msgstr "「判定」で「スパムではない」または「これはスパム」を選ぶと、そのメッセージは以降のチェックで例として AI に送られます。メールアドレスと電話番号は含まれません。最新のものが保存されます。"
+
+msgid "Threshold"
+msgstr "しきい値"
+
+msgid "How certain the AI must be at minimum. For the newsletter this is always at least 90%."
+msgstr "AI に必要な最低限の確信度です。ニュースレターでは常に 90% 以上です。"
+
+msgid "AI checks per day"
+msgstr "1 日あたりの AI チェック数"
+
+msgid "Beyond this number, entries are simply let through."
+msgstr "この回数を超えると、送信内容はそのまま通過します。"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "Verdicts"
+msgstr "判定"
+
+msgid "Access denied."
+msgstr "アクセスが拒否されました。"
+
+msgid "Settings saved."
+msgstr "設定を保存しました。"
+
+msgid "Not saved: enter a valid https address for the API."
+msgstr "保存されませんでした: API の有効な https アドレスを入力してください。"
+
+msgid "Released. Emails that were held back have been sent; a comment is waiting for your approval, and a refused visitor can register again."
+msgstr "解除しました。保留されていたメールは送信されました。コメントは承認待ちになり、拒否された訪問者は再度登録できます。"
+
+msgid "Release failed. The entry may have been deleted or changed."
+msgstr "解除に失敗しました。送信内容が削除または変更された可能性があります。"
+
+msgid "Marked as spam. The AI uses this message as an example from now on. An email about it may already have been sent."
+msgstr "スパムとしてマークしました。今後 AI はこのメッセージを例として使用します。このメッセージに関するメールはすでに送信されている可能性があります。"
+
+msgid "No longer marked as spam."
+msgstr "スパムのマークを解除しました。"
+
+#. translators: %s: number of verdicts
+msgid "%s verdict deleted."
+msgid_plural "%s verdicts deleted."
+msgstr[0] "%s 件の判定を削除しました。"
+
+msgid "The AI check and the check for known spammers start once you save the settings. From then on, submitted text goes to the provider you choose, and the IP address of the sender to Stop Forum Spam."
+msgstr "AI チェックと既知のスパマーのチェックは、設定を保存すると始まります。それ以降、送信されたテキストは選択したプロバイダーに、送信者の IP アドレスは Stop Forum Spam に送られます。"
+
+#. translators: %s: API provider
+msgid "There is no key or model for %s. Only the fixed rules work now."
+msgstr "%s のキーまたはモデルがありません。現在は固定ルールのみが機能しています。"
+
+msgid "Leave this field empty"
+msgstr "この欄は空のままにしてください"
+
+#. translators: %s: email address
+msgid "Newsletter: %s"
+msgstr "ニュースレター: %s"
+
+#. translators: %s: email address
+msgid "Registration: %s"
+msgstr "ユーザー登録: %s"
+
+msgid "Login page"
+msgstr "ログインページ"
+
+#. translators: %d: comment number
+msgid "Comment %d"
+msgstr "コメント %d"
+
+#. translators: %d: comment number
+msgid "Comment"
+msgstr "コメント"
+
+#. translators: %d: entry number
+msgid "Entry %d"
+msgstr "送信 %d"
+
+#. translators: %d: form number
+msgid "Form %d"
+msgstr "フォーム %d"
+
+msgid "Gmail address full of dots"
+msgstr "ドットだらけの Gmail アドレス"
+
+msgid "Disposable email address"
+msgstr "使い捨てメールアドレス"
+
+msgid "IP address known for spam"
+msgstr "スパムで知られている IP アドレス"
+
+msgid "Email address known for spam"
+msgstr "スパムで知られているメールアドレス"
+
+msgid "Hidden field filled in"
+msgstr "非表示の欄に入力あり"
+
+msgid "Sent without JavaScript"
+msgstr "JavaScript なしで送信"
+
+msgid "Trusted sender"
+msgstr "信頼できる送信者"
+
+msgid "Random characters"
+msgstr "ランダムな文字列"
+
+msgid "Provider, key or model is missing"
+msgstr "プロバイダー、キー、またはモデルが未設定"
+
+msgid "AI is off until the settings have been saved"
+msgstr "設定が保存されるまで AI はオフです"
+
+msgid "Daily limit for AI checks reached"
+msgstr "AI チェックの 1 日の上限に達しました"
+
+msgid "Unreadable answer from the model"
+msgstr "モデルの応答を読み取れません"
+
+msgid "Several unconfirmed sign-ups from the same domain"
+msgstr "同じドメインからの複数の未確認登録"
+
+msgid "Spam"
+msgstr "スパム"
+
+msgid "Good"
+msgstr "正常"
+
+msgid "Not checked"
+msgstr "未チェック"
+
+msgid "Released"
+msgstr "解除済み"
+
+msgid "Missed spam"
+msgstr "見逃したスパム"
+
+msgid "Refused"
+msgstr "拒否"
+
+msgid "Login refused. Turn on JavaScript, reload this page and try again."
+msgstr "ログインが拒否されました。JavaScript を有効にし、このページを再読み込みしてからもう一度お試しください。"
+
+msgid "Refused: your internet address is known for spam. Try another network or contact the owner of this site."
+msgstr "拒否されました: お使いのインターネットアドレスはスパムの送信元として知られています。別のネットワークを試すか、このサイトの所有者にお問い合わせください。"
+
+msgid "WordPress (Settings > Connectors)"
+msgstr "WordPress (設定 > コネクタ)"
+
+msgid "Custom API"
+msgstr "カスタム API"
+
+msgid "Enter a valid https address for the API first."
+msgstr "先に API の有効な https アドレスを入力してください。"
+
+msgid "There is no key for this provider."
+msgstr "このプロバイダーのキーがありません。"
+
+#. translators: %d: HTTP status code
+msgid "The provider rejects the key (HTTP %d)."
+msgstr "プロバイダーがキーを拒否しました (HTTP %d)。"
+
+#. translators: %d: HTTP status code
+msgid "This provider does not return a list of models (HTTP %d). Enter the model manually."
+msgstr "このプロバイダーはモデルの一覧を返しません (HTTP %d)。モデルを手動で入力してください。"
+
+msgid "No AI provider is connected yet. Add a key under Settings > Connectors."
+msgstr "AI プロバイダーがまだ接続されていません。「設定 > コネクタ」でキーを追加してください。"
+
+#. translators: 1: input price, 2: output price, in dollars per million tokens
+msgid "($%1$s in / $%2$s out)"
+msgstr "(入力 $%1$s / 出力 $%2$s)"
+
+msgid "The AI check does not work"
+msgstr "AI チェックが動作していません"
+
+msgid "The last AI checks failed. Messages are now only checked with the fixed rules, so more spam may come through."
+msgstr "直近の AI チェックが失敗しました。現在、メッセージは固定ルールのみでチェックされているため、通過するスパムが増える可能性があります。"
+
+#. translators: %s: error message
+msgid "Error: %s"
+msgstr "エラー: %s"
+
+msgid "Check the key, the credit and the model:"
+msgstr "キー、残高、モデルを確認してください:"
+
+msgid "The past 7 days:"
+msgstr "過去 7 日間:"
+
+msgid "Marked as spam with the least certainty. Is there a real message among them?"
+msgstr "スパムと判定されたもののうち、確信度が最も低いものです。本物のメッセージは含まれていませんか？"
+
+msgid "View and correct:"
+msgstr "確認と訂正:"
+
+msgid "Spam overview of the past week"
+msgstr "過去 1 週間のスパム概要"
+
+msgid "Spam filter"
+msgstr "スパムフィルター"
+
+msgid "Registration refused. Turn on JavaScript, reload this page and try again."
+msgstr "登録が拒否されました。JavaScript を有効にし、このページを再読み込みしてからもう一度お試しください。"
+
+msgid "Registration refused: this looks like spam. If that is wrong, contact the owner of this site."
+msgstr "登録が拒否されました: スパムの可能性があります。間違いの場合は、このサイトの所有者にお問い合わせください。"
