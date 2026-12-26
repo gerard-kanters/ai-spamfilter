@@ -99,7 +99,7 @@ class Ai
     private static function ask(string $prompt, string $input, int $threshold): array
     {
         $config = Providers::config();
-        if (get_option(OPTION) === false) {
+        if (!is_configured()) {
             return self::error('AI is off until the settings have been saved'); // Zonder keuze van de beheerder gaat er niets naar buiten.
         }
         if (!Providers::ready($config)) {

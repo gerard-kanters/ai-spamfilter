@@ -111,8 +111,8 @@ class Admin
             self::notice(...$messages[$notice]);
         }
         $config = Providers::config();
-        if (get_option(OPTION) === false) {
-            self::notice('info', __('Only the fixed rules work now. The AI check starts once you save the settings; from then on, submitted text is sent to the provider you choose.', 'ai-spamfilter'));
+        if (!is_configured()) {
+            self::notice('info', __('The AI check and the check for known spammers start once you save the settings. From then on, submitted text goes to the provider you choose, and the IP address of the sender to Stop Forum Spam.', 'ai-spamfilter'));
         } elseif (!Providers::ready($config)) {
             /* translators: %s: API provider */
             self::notice('warning', sprintf(__('There is no key or model for %s. Only the fixed rules work now.', 'ai-spamfilter'), Providers::name($config['provider'])));

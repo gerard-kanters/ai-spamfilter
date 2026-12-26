@@ -6,7 +6,7 @@
 - Requires at least: 6.2
 - Tested up to: 7.2
 - Requires PHP: 8.1
-- Stable tag: 1.7.1
+- Stable tag: 1.8.0
 - License: GPLv2 or later
 - License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -18,7 +18,7 @@ AI Spamfilter catches the spam that gets past reCAPTCHA and keyword lists, such 
 
 1. The checks of the form plugin itself (reCAPTCHA, keywords, honeypot) run first.
 2. Fixed rules catch random characters, Gmail addresses full of dots and, for the newsletter, series of unconfirmed sign-ups from one domain. For registrations and the newsletter, they also catch disposable email addresses.
-3. If you turn it on, visitors whose IP address is almost certainly that of a spammer according to Stop Forum Spam are stopped. In doubt, the AI decides.
+3. Visitors whose IP address is almost certainly that of a spammer according to Stop Forum Spam are stopped. In doubt, the AI decides.
 4. What is left goes to an AI model, which answers with a verdict, a confidence and a reason.
 
 Spam from forms is not refused but set aside. The visitor sees the normal confirmation, and you can release an entry with one click. The emails are then sent after all.
@@ -45,8 +45,8 @@ The integrations with Gravity Forms and Elementor Pro follow their documented ho
 
 * **Registrations** in WordPress and on the account page of WooCommerce are checked. Refused addresses are in the log; release one and that person can register. Accounts created at the checkout are not checked.
 * **Invisible check:** a script and a hidden field on the comment and registration forms of WordPress stop simple bots. Form plugins have their own.
-* **Login page** (off by default): refuses bots and known spam addresses before the password is checked. Locked out? Add `define('AI_SPAMFILTER_NO_LOGIN_CHECK', true);` to wp-config.php.
-* **XML-RPC** (off by default): blocks `xmlrpc.php`, except for Jetpack.
+* **Login page:** refuses bots and known spam addresses before the password is checked. Locked out? Add `define('AI_SPAMFILTER_NO_LOGIN_CHECK', true);` to wp-config.php.
+* **XML-RPC:** blocks `xmlrpc.php`, except for Jetpack. Turn this off if you use the WordPress app or another service that needs it.
 
 ### Cleaning up
 
@@ -79,7 +79,7 @@ If [AI Translate](https://wordpress.org/plugins/ai-translate/) is installed, its
 
 ### AI provider
 
-This plugin sends text to the AI provider that you choose on the settings page, to judge whether it is spam. Nothing is sent until you have saved the settings of this plugin and an API key is available: one you enter, one from Settings > Connectors, or one from the AI Translate plugin. You can switch off the AI check separately for forms, comments and the newsletter. For registrations it is off until you turn it on.
+This plugin sends text to the AI provider that you choose on the settings page, to judge whether it is spam. Nothing is sent until you have saved the settings of this plugin and an API key is available: one you enter, one from Settings > Connectors, or one from the AI Translate plugin. You can switch off the AI check separately for forms, comments, the newsletter and registrations.
 
 What is sent, each time a visitor submits something:
 
@@ -103,7 +103,7 @@ The providers and their terms:
 
 ### Stop Forum Spam
 
-If you turn on the check for known spammers, this plugin asks [Stop Forum Spam](https://www.stopforumspam.com/) whether an address is known for spam. This is off by default. The request goes to its server in the EU, and only when somebody sends a form, comment, newsletter sign-up, registration or login, never for an ordinary visit. What is sent:
+With the check for known spammers, this plugin asks [Stop Forum Spam](https://www.stopforumspam.com/) whether an address is known for spam. Nothing is sent until you have saved the settings of this plugin, and you can turn this check off there. The request goes to its server in the EU, and only when somebody sends a form, comment, newsletter sign-up, registration or login, never for an ordinary visit. What is sent:
 
 * The IP address of the visitor.
 * For registrations, also an MD5 hash of the email address.
@@ -118,7 +118,7 @@ Mention the processing by both services in your privacy statement.
 2. Go to AI Spamfilter in the sidebar.
 3. Choose an API provider. With WordPress 7.0 or later you can use the keys under Settings > Connectors; for other providers, enter an API key.
 4. Fetch the models, pick one and test it.
-5. Save. The AI check starts only after you have saved.
+5. Save. The AI check and the check for known spammers start only after you have saved.
 
 ## Frequently Asked Questions
 
@@ -143,6 +143,10 @@ From [disposable-email-domains](https://github.com/disposable-email-domains/disp
 The settings and the log are removed, including emails that are still held back.
 
 ## Changelog
+
+### 1.8.0
+
+* Turns on every check by default for new sites. The AI check and the check for known spammers still wait until you have saved the settings. Sites that were set up before keep their own settings.
 
 ### 1.7.1
 

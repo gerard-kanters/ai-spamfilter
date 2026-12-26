@@ -34,7 +34,7 @@ class Reputation
     /** @return array|null Oordeel 'refused', of null als er niets bekend is. */
     public static function check(string $ip, string $email = ''): ?array
     {
-        if (!settings()['reputation'] || self::is_trusted($ip)) {
+        if (!is_configured() || !settings()['reputation'] || self::is_trusted($ip)) {
             return null;
         }
         $confidence = self::confidence('ip', self::is_public($ip) ? $ip : '');

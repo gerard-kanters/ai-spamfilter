@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: AI Spamfilter 1.7.1\n"
+"Project-Id-Version: AI Spamfilter 1.8.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ai-spamfilter\n"
-"POT-Creation-Date: 2026-12-26T13:19:46+00:00\n"
+"POT-Creation-Date: 2026-12-26T13:37:41+00:00\n"
 "Language: nl_NL\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -325,8 +325,8 @@ msgid_plural "%s verdicts deleted."
 msgstr[0] "%s beoordeling verwijderd."
 msgstr[1] "%s beoordelingen verwijderd."
 
-msgid "Only the fixed rules work now. The AI check starts once you save the settings; from then on, submitted text is sent to the provider you choose."
-msgstr "Nu werken alleen de vaste regels. De AI-controle begint zodra je de instellingen opslaat; vanaf dan gaat ingezonden tekst naar de provider die je kiest."
+msgid "The AI check and the check for known spammers start once you save the settings. From then on, submitted text goes to the provider you choose, and the IP address of the sender to Stop Forum Spam."
+msgstr "De AI-controle en de controle op bekende spammers beginnen zodra je de instellingen opslaat. Vanaf dan gaat ingezonden tekst naar de provider die je kiest, en het IP-adres van de afzender naar Stop Forum Spam."
 
 #. translators: %s: API provider
 msgid "There is no key or model for %s. Only the fixed rules work now."
