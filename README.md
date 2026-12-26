@@ -121,11 +121,12 @@ Mention the processing by both services in your privacy statement.
 
 ## Installation
 
-1. Upload the zip file under Plugins > Add New > Upload Plugin and activate the plugin.
-2. Go to AI Spamfilter in the sidebar.
-3. Choose an API provider. With WordPress 7.0 or later you can use the keys under Settings > Connectors; for other providers, enter an API key.
-4. Fetch the models, pick one and test it.
-5. Save. The AI check and the check for known spammers start only after you have saved.
+1. Download [ai-spamfilter.zip](https://github.com/gerard-kanters/ai-spamfilter/releases/latest/download/ai-spamfilter.zip) (the latest release).
+2. Upload the zip file under Plugins > Add New > Upload Plugin and activate the plugin.
+3. Go to AI Spamfilter in the sidebar.
+4. Choose an API provider. With WordPress 7.0 or later you can use the keys under Settings > Connectors; for other providers, enter an API key.
+5. Fetch the models, pick one and test it.
+6. Save. The AI check and the check for known spammers start only after you have saved.
 
 ## Frequently Asked Questions
 
