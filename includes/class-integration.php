@@ -42,6 +42,11 @@ abstract class Integration
         return true;
     }
 
+    /** Zet een inzending alsnog bij de spam, of weer terug. Alleen waar de plugin daar een map voor heeft. */
+    public static function set_spam(object $row, bool $spam): void
+    {
+    }
+
     /** Verwijder de inzending bij de plugin zelf, maar alleen als die daar nog als spam staat. */
     public static function delete_spam(object $row): void
     {
@@ -98,11 +103,21 @@ abstract class Integration
     /** Voor plugins die een inzending al opslaan voordat judge() aan de beurt is. */
     protected static function refuse_early(int $formId, array $fields): bool
     {
-        $verdict = self::applies($formId, $fields) ? Reputation::check(Reputation::visitor_ip()) : null;
+        $verdict = self::applies($formId, $fields) && !Rules::check_sender(self::sender($fields)) ? Reputation::check(Reputation::visitor_ip()) : null;
         if ($verdict) {
             Log::add(static::ID, $verdict, $formId);
         }
         return $verdict !== null;
+    }
+
+    private static function sender(array $fields): string
+    {
+        foreach ($fields as $field) {
+            if ($field['type'] === 'email' && $field['value'] !== '') {
+                return $field['value'];
+            }
+        }
+        return '';
     }
 
     protected static function is_refused(?array $verdict): bool
@@ -118,13 +133,9 @@ abstract class Integration
     {
         $texts = [];
         $free = [];
-        $email = '';
+        $email = self::sender($fields);
         foreach ($fields as $field) {
-            if ($field['value'] === '') {
-                continue;
-            }
-            if ($field['type'] === 'email') {
-                $email = $email ?: $field['value'];
+            if ($field['value'] === '' || $field['type'] === 'email') {
                 continue;
             }
             if ($field['type'] === 'message') {
@@ -138,7 +149,7 @@ abstract class Integration
             }
             $texts[$label] = $field['value'];
         }
-        $verdict = Rules::check_form($free, $email) ?? Reputation::check($ip);
+        $verdict = Rules::check_sender($email) ?? Rules::check_form($free, $email) ?? Reputation::check($ip);
         if ($verdict) {
             return $verdict;
         }

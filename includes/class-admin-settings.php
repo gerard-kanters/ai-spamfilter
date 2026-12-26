@@ -11,7 +11,7 @@ class AdminSettings
 {
     private const CHECKBOXES = [
         'forms', 'comments', 'newsletter', 'registrations', 'bot_check', 'reputation', 'login', 'xmlrpc',
-        'ai_forms', 'ai_comments', 'ai_newsletter', 'ai_registrations',
+        'ai_forms', 'ai_comments', 'ai_newsletter', 'ai_registrations', 'report',
     ];
 
     public static function save(): void
@@ -22,6 +22,9 @@ class AdminSettings
             Admin::redirect(Admin::SETTINGS_TAB, 'adres');
         }
         update_option(OPTION, $new, false);
+        if (!empty($_POST['forget_examples'])) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- guard() controleert de nonce.
+            Corrections::forget();
+        }
         Admin::redirect(Admin::SETTINGS_TAB, 'opgeslagen');
     }
 
@@ -38,16 +41,18 @@ class AdminSettings
         $model = sanitize_text_field($in['model'] ?? '');
         $model = $model === '__own' ? sanitize_text_field($in['model_own'] ?? '') : $model;
         $new = [
-            'trusted_ips'    => sanitize_textarea_field($in['trusted_ips'] ?? ''),
-            'skip_forms'     => self::skipped_forms($in, $old['skip_forms']),
-            'provider'       => $provider,
-            'custom_url'     => $url,
-            'api_keys'       => self::keys($in, $old['api_keys'], $slot),
-            'models'         => array_filter([$slot => $model] + $old['models']),
-            'context'        => sanitize_textarea_field($in['context'] ?? ''),
-            'threshold'      => max(50, min(100, (int) ($in['threshold'] ?? 80))),
-            'daily_limit'    => max(0, (int) ($in['daily_limit'] ?? 200)),
-            'retention_days' => max(1, (int) ($in['retention_days'] ?? 90)),
+            'trusted_ips'     => sanitize_textarea_field($in['trusted_ips'] ?? ''),
+            'trusted_senders' => sanitize_textarea_field($in['trusted_senders'] ?? ''),
+            'report_email'    => sanitize_email($in['report_email'] ?? ''),
+            'skip_forms'      => self::skipped_forms($in, $old['skip_forms']),
+            'provider'        => $provider,
+            'custom_url'      => $url,
+            'api_keys'        => self::keys($in, $old['api_keys'], $slot),
+            'models'          => array_filter([$slot => $model] + $old['models']),
+            'context'         => sanitize_textarea_field($in['context'] ?? ''),
+            'threshold'       => max(50, min(100, (int) ($in['threshold'] ?? 80))),
+            'daily_limit'     => max(0, (int) ($in['daily_limit'] ?? 200)),
+            'retention_days'  => max(1, (int) ($in['retention_days'] ?? 90)),
         ];
         foreach (self::CHECKBOXES as $name) {
             $new[$name] = !empty($in[$name]);
@@ -97,7 +102,12 @@ class AdminSettings
             <h2><?php esc_html_e('Limits and log', 'ai-spamfilter'); ?></h2>
             <table class="form-table" role="presentation">
                 <?php self::render_limits($s); ?>
-                <tr><th><label for="ais-days"><?php esc_html_e('Keep log', 'ai-spamfilter'); ?></label></th><td>
+                <tr><th><?php esc_html_e('Overview by email', 'ai-spamfilter'); ?></th><td>
+            <?php self::checkbox($s, 'report', __('Send a weekly overview, and a message when the AI check stops working', 'ai-spamfilter')); ?>
+            <p><input type="email" name="report_email" class="regular-text" value="<?php echo esc_attr($s['report_email']); ?>" placeholder="<?php echo esc_attr(get_option('admin_email')); ?>" aria-label="<?php esc_attr_e('Email address for the overview', 'ai-spamfilter'); ?>"></p>
+            <p class="description"><?php esc_html_e('The first overview comes within about an hour, after that every Monday morning. Empty: the email address of the site administrator.', 'ai-spamfilter'); ?></p>
+        </td></tr>
+        <tr><th><label for="ais-days"><?php esc_html_e('Keep log', 'ai-spamfilter'); ?></label></th><td>
                     <input id="ais-days" type="number" name="retention_days" min="1" value="<?php echo (int) $s['retention_days']; ?>"> <?php esc_html_e('days', 'ai-spamfilter'); ?>
                 </td></tr>
             </table>
@@ -166,6 +176,10 @@ class AdminSettings
     private static function render_visitors(array $s): void
     {
         ?>
+        <tr><th><label for="ais-senders"><?php esc_html_e('Trusted senders', 'ai-spamfilter'); ?></label></th><td>
+            <textarea id="ais-senders" name="trusted_senders" rows="3" class="regular-text code" placeholder="jan@example.com&#10;example.org"><?php echo esc_textarea($s['trusted_senders']); ?></textarea>
+            <p class="description"><?php esc_html_e('Email addresses or whole domains that are always let through, one per line. Do not enter general providers such as gmail.com.', 'ai-spamfilter'); ?></p>
+        </td></tr>
         <tr><th><?php esc_html_e('Known spammers', 'ai-spamfilter'); ?></th><td>
             <?php self::checkbox($s, 'reputation', __('Refuse addresses that are known at Stop Forum Spam', 'ai-spamfilter')); ?>
             <p class="description"><?php esc_html_e('Saves AI checks. When a visitor sends something, the IP address goes to stopforumspam.com, and for registrations also a hash of the email address. Ordinary visits are not checked.', 'ai-spamfilter'); ?></p>
@@ -232,6 +246,15 @@ class AdminSettings
         <tr><th><label for="ais-context"><?php esc_html_e('About this site', 'ai-spamfilter'); ?></label></th><td>
             <textarea id="ais-context" name="context" rows="5" class="large-text" placeholder="<?php echo esc_attr(Ai::context()); ?>"><?php echo esc_textarea($s['context']); ?></textarea>
             <p class="description"><?php esc_html_e('Helps the AI tell customer questions from advertising. Empty: the website context of AI Translate.', 'ai-spamfilter'); ?></p>
+        </td></tr>
+        <tr><th><?php esc_html_e('Your corrections', 'ai-spamfilter'); ?></th><td>
+            <?php $count = count(Corrections::all()); ?>
+            <?php
+            /* translators: %s: number of examples */
+            echo esc_html(sprintf(_n('%s example', '%s examples', $count, 'ai-spamfilter'), number_format_i18n($count)));
+            ?>
+            <?php if ($count) : ?><label><input type="checkbox" name="forget_examples" value="1"> <?php esc_html_e('Forget all examples', 'ai-spamfilter'); ?></label><?php endif; ?>
+            <p class="description"><?php esc_html_e('When you choose "Not spam" or "This is spam" under Verdicts, that message goes to the AI as an example with later checks, without email addresses and phone numbers. The most recent ones are kept.', 'ai-spamfilter'); ?></p>
         </td></tr>
         <?php
     }

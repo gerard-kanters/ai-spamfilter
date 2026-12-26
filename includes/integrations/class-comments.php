@@ -14,7 +14,7 @@ class Comments
 
     /** @var array<string,array> WordPress kan dezelfde reactie in één verzoek vaker controleren. */
     private static array $results = [];
-    private static int $spamLog = 0;
+    private static int $log = 0;
     private static bool $checked = false;
 
     public static function register(): void
@@ -22,13 +22,15 @@ class Comments
         add_filter('pre_comment_approved', [self::class, 'check'], 99, 2);
         add_action('wp_insert_comment', [self::class, 'remember_comment']);
         add_action('unspammed_comment', [self::class, 'mark_checked']);
+        add_action('spammed_comment', [self::class, 'learn_spam']);
+        add_action('unspammed_comment', [self::class, 'learn_good']);
         add_action('untrashed_comment', [self::class, 'mark_checked']);
         add_action(QUEUE_HOOK, [self::class, 'check_queue']);
     }
 
     public static function check($approved, $comment)
     {
-        self::$spamLog = 0;
+        self::$log = 0;
         self::$checked = false;
         if (
             !settings()['comments'] || is_wp_error($approved) || in_array($approved, ['spam', 'trash'], true)
@@ -41,7 +43,8 @@ class Comments
         $postId = (int) ($comment['comment_post_ID'] ?? 0);
         $key = md5($postId . $text . ($comment['comment_author_email'] ?? ''));
         if (!isset(self::$results[$key])) {
-            $verdict = (self::from_form() ? Guard::check() : null)
+            $verdict = Rules::check_sender((string) ($comment['comment_author_email'] ?? ''))
+                ?? (self::from_form() ? Guard::check() : null)
                 ?? self::classify($text, (string) ($comment['comment_author_email'] ?? ''), (string) ($comment['comment_author_url'] ?? ''), $postId, Reputation::visitor_ip());
             $verdict['log'] = Log::add('comment', $verdict, $postId);
             self::$results[$key] = $verdict;
@@ -50,11 +53,8 @@ class Comments
         if (self::$results[$key]['verdict'] === 'refused') {
             return new \WP_Error('ai_spamfilter', Login::refusal(), 403);
         }
-        if (self::$results[$key]['verdict'] === 'spam') {
-            self::$spamLog = self::$results[$key]['log'];
-            return 'spam';
-        }
-        return $approved;
+        self::$log = self::$results[$key]['log'];
+        return self::$results[$key]['verdict'] === 'spam' ? 'spam' : $approved;
     }
 
     /** Of de reactie via het gewone formulier komt. Dat van Jetpack staat in een frame, buiten bereik van het script. */
@@ -66,7 +66,7 @@ class Comments
 
     public static function classify(string $text, string $email, string $url, int $postId, string $ip = ''): array
     {
-        $verdict = Rules::check_form([$text], $email) ?? Reputation::check($ip);
+        $verdict = Rules::check_sender($email) ?? Rules::check_form([$text], $email) ?? Reputation::check($ip);
         if ($verdict) {
             return $verdict;
         }
@@ -77,13 +77,43 @@ class Comments
 
     public static function remember_comment($id): void
     {
-        if (self::$spamLog) {
-            Log::set(self::$spamLog, ['object_id' => (int) $id]);
-            self::$spamLog = 0;
+        if (self::$log) {
+            Log::set(self::$log, ['object_id' => (int) $id]);
+            self::$log = 0;
         }
         if (self::$checked) {
             self::mark_checked($id);
             self::$checked = false;
+        }
+    }
+
+    /** De beheerder corrigeert vaak gewoon bij Reacties; ook daar leert de AI van. */
+    public static function learn_spam($id): void
+    {
+        self::learn((int) $id, true, ['ham', 'error', 'released']);
+    }
+
+    public static function learn_good($id): void
+    {
+        self::learn((int) $id, false, ['spam', 'missed']);
+    }
+
+    /** @param string[] $from Oordelen die deze correctie verandert. */
+    private static function learn(int $id, bool $spam, array $from): void
+    {
+        $row = current_user_can('moderate_comments') ? Log::find('comment', $id) : null;
+        if ($row && in_array($row->verdict, $from, true)) {
+            Corrections::learn($row, $spam);
+        }
+    }
+
+    public static function set_spam(object $row, bool $spam): void
+    {
+        $id = (int) $row->object_id;
+        if ($spam && in_array(wp_get_comment_status($id), ['approved', 'unapproved'], true)) {
+            wp_spam_comment($id);
+        } elseif (!$spam && wp_get_comment_status($id) === 'spam') {
+            wp_unspam_comment($id);
         }
     }
 

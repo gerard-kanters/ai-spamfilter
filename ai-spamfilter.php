@@ -2,7 +2,7 @@
 /**
  * Plugin Name: AI Spamfilter
  * Description: Checks contact forms (Contact Form 7, WPForms, Fluent Forms and others), comments, registrations and newsletter sign-ups with fixed rules, known spam addresses and AI. Keeps bots off the login page. Spam from forms is set aside instead of refused.
- * Version: 1.8.1
+ * Version: 1.9.0
  * Plugin URI: https://github.com/gerard-kanters/ai-spamfilter
  * Author: NetCare
  * Author URI: https://netcare.nl/
@@ -20,13 +20,14 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-const VERSION = '1.8.1';
+const VERSION = '1.9.0';
 
 require_once __DIR__ . '/includes/settings.php';
 require_once __DIR__ . '/includes/setup.php';
 require_once __DIR__ . '/includes/class-log.php';
 require_once __DIR__ . '/includes/class-rules.php';
 require_once __DIR__ . '/includes/class-providers.php';
+require_once __DIR__ . '/includes/class-corrections.php';
 require_once __DIR__ . '/includes/class-ai.php';
 require_once __DIR__ . '/includes/class-mail.php';
 require_once __DIR__ . '/includes/class-reputation.php';
@@ -46,6 +47,7 @@ require_once __DIR__ . '/includes/integrations/class-comments.php';
 require_once __DIR__ . '/includes/integrations/class-subscribe2.php';
 require_once __DIR__ . '/includes/integrations/class-registrations.php';
 require_once __DIR__ . '/includes/class-integrations.php';
+require_once __DIR__ . '/includes/class-report.php';
 if (is_admin()) {
     require_once __DIR__ . '/includes/class-admin.php';
     require_once __DIR__ . '/includes/class-admin-log.php';

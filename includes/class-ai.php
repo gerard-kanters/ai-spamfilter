@@ -49,8 +49,8 @@ class Ai
             . "Note: a message that only mentions the domain name, for example in a salutation like 'Dear example.com "
             . "Administrator', and otherwise talks about 'your products' or 'your items' without saying which, is a mass mailing "
             . "and therefore spam.\n"
-            . "When in doubt, it is not spam.";
-        return self::ask($prompt, self::redact($body), (int) settings()['threshold']);
+            . "When in doubt, it is not spam." . Corrections::prompt('form');
+        return self::ask_with_sample($prompt, self::redact($body));
     }
 
     /** @param string $title Titel van het bericht of product waarop wordt gereageerd. */
@@ -61,9 +61,9 @@ class Ai
             . "place a link or a commercial website.\n"
             . "NOT SPAM is any comment, question, addition or criticism that may concern the subject, in any language, even if it is "
             . "short, sloppy, negative or rude. A link or a website of one's own is not a reason in itself.\n"
-            . "When in doubt, it is not spam.";
+            . "When in doubt, it is not spam." . Corrections::prompt('comment');
         $input = 'Commented on: ' . $title . "\nWebsite of the visitor: " . ($url !== '' ? $url : 'none') . "\nComment: " . $text;
-        return self::ask($prompt, self::redact($input), (int) settings()['threshold']);
+        return self::ask_with_sample($prompt, self::redact($input));
     }
 
     public static function check_newsletter(string $email): array
@@ -94,6 +94,12 @@ class Ai
         $text = (string) preg_replace('/[^\s@<>]+@[^\s@<>]+\.[a-z]{2,}/iu', '[email address]', $text);
         $text = (string) preg_replace('/(?<![\w.,])(?:\+|00?)[\d][\d\s().-]{7,}\d/u', '[phone number]', $text);
         return mb_substr($text, 0, 4000);
+    }
+
+    /** Bewaar het begin van de tekst bij het oordeel, zodat de beheerder dat later als voorbeeld kan aanwijzen. */
+    private static function ask_with_sample(string $prompt, string $text): array
+    {
+        return self::ask($prompt, $text, (int) settings()['threshold']) + ['sample' => mb_substr($text, 0, Corrections::LENGTH)];
     }
 
     private static function ask(string $prompt, string $input, int $threshold): array

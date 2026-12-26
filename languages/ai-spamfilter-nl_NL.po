@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: AI Spamfilter 1.8.1\n"
+"Project-Id-Version: AI Spamfilter 1.9.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ai-spamfilter\n"
-"POT-Creation-Date: 2026-12-26T13:37:41+00:00\n"
+"POT-Creation-Date: 2026-12-26T13:55:46+00:00\n"
 "Language: nl_NL\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -70,53 +70,14 @@ msgstr "Alle spam verwijderen (%s)"
 msgid "Not spam"
 msgstr "Geen spam"
 
-msgid "Spam"
-msgstr "Spam"
-
-msgid "Good"
-msgstr "Goed"
-
-msgid "Not checked"
-msgstr "Niet gecontroleerd"
-
-msgid "Released"
-msgstr "Vrijgegeven"
-
-msgid "Refused"
-msgstr "Geweigerd"
+msgid "This is spam"
+msgstr "Dit is spam"
 
 msgid "Bot check"
 msgstr "Botcontrole"
 
 msgid "Fixed rule"
 msgstr "Vaste regel"
-
-#. translators: %s: email address
-msgid "Newsletter: %s"
-msgstr "Nieuwsbrief: %s"
-
-#. translators: %s: email address
-msgid "Registration: %s"
-msgstr "Registratie: %s"
-
-msgid "Login page"
-msgstr "Inlogpagina"
-
-#. translators: %d: comment number
-msgid "Comment %d"
-msgstr "Reactie %d"
-
-#. translators: %d: comment number
-msgid "Comment"
-msgstr "Reactie"
-
-#. translators: %d: entry number
-msgid "Entry %d"
-msgstr "Inzending %d"
-
-#. translators: %d: form number
-msgid "Form %d"
-msgstr "Formulier %d"
 
 #. translators: %s: HTTP status code
 msgid "Request failed (HTTP %s)."
@@ -164,6 +125,18 @@ msgstr "Wat wordt gecontroleerd"
 
 msgid "Limits and log"
 msgstr "Grenzen en logboek"
+
+msgid "Overview by email"
+msgstr "Overzicht per e-mail"
+
+msgid "Send a weekly overview, and a message when the AI check stops working"
+msgstr "Stuur elke week een overzicht, en een bericht als de AI-controle niet meer werkt"
+
+msgid "Email address for the overview"
+msgstr "E-mailadres voor het overzicht"
+
+msgid "The first overview comes within about an hour, after that every Monday morning. Empty: the email address of the site administrator."
+msgstr "Het eerste overzicht komt binnen ongeveer een uur, daarna elke maandagochtend. Leeg: het e-mailadres van de sitebeheerder."
 
 msgid "Keep log"
 msgstr "Logboek bewaren"
@@ -216,6 +189,12 @@ msgstr "Ook met AI (hierbij gaat het e-mailadres naar het model)"
 
 msgid "Subscribe2 is not active on this site."
 msgstr "Subscribe2 is niet actief op deze site."
+
+msgid "Trusted senders"
+msgstr "Vertrouwde afzenders"
+
+msgid "Email addresses or whole domains that are always let through, one per line. Do not enter general providers such as gmail.com."
+msgstr "E-mailadressen of hele domeinen die altijd worden doorgelaten, één per regel. Vul geen algemene providers in, zoals gmail.com."
 
 msgid "Known spammers"
 msgstr "Bekende spammers"
@@ -286,6 +265,21 @@ msgstr "Over deze site"
 msgid "Helps the AI tell customer questions from advertising. Empty: the website context of AI Translate."
 msgstr "Helpt de AI om klantvragen van reclame te onderscheiden. Leeg: de websitecontext van AI Translate."
 
+msgid "Your corrections"
+msgstr "Jouw correcties"
+
+#. translators: %s: number of examples
+msgid "%s example"
+msgid_plural "%s examples"
+msgstr[0] "%s voorbeeld"
+msgstr[1] "%s voorbeelden"
+
+msgid "Forget all examples"
+msgstr "Alle voorbeelden vergeten"
+
+msgid "When you choose \"Not spam\" or \"This is spam\" under Verdicts, that message goes to the AI as an example with later checks, without email addresses and phone numbers. The most recent ones are kept."
+msgstr "Kies je bij Beoordelingen voor \"Geen spam\" of \"Dit is spam\", dan gaat dat bericht bij volgende controles als voorbeeld mee naar de AI, zonder e-mailadressen en telefoonnummers. De nieuwste blijven bewaard."
+
 msgid "Threshold"
 msgstr "Drempel"
 
@@ -319,6 +313,12 @@ msgstr "Vrijgegeven. Vastgehouden mails zijn verstuurd, een reactie wacht op je 
 msgid "Release failed. The entry may have been deleted or changed."
 msgstr "Vrijgeven is niet gelukt. Mogelijk is de inzending al verwijderd of aangepast."
 
+msgid "Marked as spam. The AI uses this message as an example from now on. An email about it may already have been sent."
+msgstr "Als spam gemarkeerd. De AI gebruikt dit bericht voortaan als voorbeeld. Er kan al een e-mail over verstuurd zijn."
+
+msgid "No longer marked as spam."
+msgstr "Niet meer als spam gemarkeerd."
+
 #. translators: %s: number of verdicts
 msgid "%s verdict deleted."
 msgid_plural "%s verdicts deleted."
@@ -334,6 +334,33 @@ msgstr "Er is geen sleutel of model voor %s. Alleen de vaste regels werken nu."
 
 msgid "Leave this field empty"
 msgstr "Laat dit veld leeg"
+
+#. translators: %s: email address
+msgid "Newsletter: %s"
+msgstr "Nieuwsbrief: %s"
+
+#. translators: %s: email address
+msgid "Registration: %s"
+msgstr "Registratie: %s"
+
+msgid "Login page"
+msgstr "Inlogpagina"
+
+#. translators: %d: comment number
+msgid "Comment %d"
+msgstr "Reactie %d"
+
+#. translators: %d: comment number
+msgid "Comment"
+msgstr "Reactie"
+
+#. translators: %d: entry number
+msgid "Entry %d"
+msgstr "Inzending %d"
+
+#. translators: %d: form number
+msgid "Form %d"
+msgstr "Formulier %d"
 
 msgid "Gmail address full of dots"
 msgstr "Gmail-adres vol puntjes"
@@ -353,6 +380,9 @@ msgstr "Verborgen veld ingevuld"
 msgid "Sent without JavaScript"
 msgstr "Verstuurd zonder JavaScript"
 
+msgid "Trusted sender"
+msgstr "Vertrouwde afzender"
+
 msgid "Random characters"
 msgstr "Willekeurige tekens"
 
@@ -370,6 +400,24 @@ msgstr "Onleesbaar antwoord van het model"
 
 msgid "Several unconfirmed sign-ups from the same domain"
 msgstr "Meerdere onbevestigde aanmeldingen van hetzelfde domein"
+
+msgid "Spam"
+msgstr "Spam"
+
+msgid "Good"
+msgstr "Goed"
+
+msgid "Not checked"
+msgstr "Niet gecontroleerd"
+
+msgid "Released"
+msgstr "Vrijgegeven"
+
+msgid "Missed spam"
+msgstr "Gemiste spam"
+
+msgid "Refused"
+msgstr "Geweigerd"
 
 msgid "Login refused. Turn on JavaScript, reload this page and try again."
 msgstr "Inloggen geweigerd. Zet JavaScript aan, laad deze pagina opnieuw en probeer het nog eens."
@@ -403,6 +451,31 @@ msgstr "Er is nog geen AI-provider gekoppeld. Vul een sleutel in onder Instellin
 #. translators: 1: input price, 2: output price, in dollars per million tokens
 msgid "($%1$s in / $%2$s out)"
 msgstr "($%1$s in / $%2$s uit)"
+
+msgid "The AI check does not work"
+msgstr "De AI-controle werkt niet"
+
+msgid "The last AI checks failed. Messages are now only checked with the fixed rules, so more spam may come through."
+msgstr "De laatste AI-controles zijn mislukt. Berichten worden nu alleen met de vaste regels gecontroleerd, dus er kan meer spam doorkomen."
+
+#. translators: %s: error message
+msgid "Error: %s"
+msgstr "Fout: %s"
+
+msgid "Check the key, the credit and the model:"
+msgstr "Controleer de sleutel, het tegoed en het model:"
+
+msgid "The past 7 days:"
+msgstr "De afgelopen 7 dagen:"
+
+msgid "Marked as spam with the least certainty. Is there a real message among them?"
+msgstr "Met de minste zekerheid als spam gemarkeerd. Zit er een echt bericht tussen?"
+
+msgid "View and correct:"
+msgstr "Bekijken en corrigeren:"
+
+msgid "Spam overview of the past week"
+msgstr "Spamoverzicht van de afgelopen week"
 
 msgid "Spam filter"
 msgstr "Spamfilter"

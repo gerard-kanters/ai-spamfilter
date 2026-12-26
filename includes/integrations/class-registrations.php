@@ -31,7 +31,7 @@ class Registrations
         $email = strtolower(trim($email));
         if (
             !settings()['registrations'] || !is_wp_error($errors) || $errors->has_errors() || !is_email($email)
-            || current_user_can('create_users') || Log::is_released($email)
+            || current_user_can('create_users') || Log::is_released($email) || Rules::check_sender($email)
         ) {
             return $errors;
         }

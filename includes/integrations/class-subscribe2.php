@@ -37,7 +37,7 @@ class Subscribe2
 
     private static function allow(string $email): bool
     {
-        if (Log::is_released($email)) {
+        if (Log::is_released($email) || Rules::check_sender($email)) {
             return true;
         }
         $verdict = Rules::set_aside(self::classify($email, Reputation::visitor_ip())); // Vrij te geven: het adres staat in het logboek.

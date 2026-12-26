@@ -20,6 +20,7 @@ class Admin
         add_filter('plugin_action_links_' . plugin_basename(dirname(__DIR__) . '/ai-spamfilter.php'), [self::class, 'add_action_link']);
         add_action('admin_post_ai_spamfilter_release', [AdminLog::class, 'release']);
         add_action('admin_post_ai_spamfilter_delete', [AdminLog::class, 'delete']);
+        add_action('admin_post_ai_spamfilter_mark', [AdminLog::class, 'mark']);
         add_action('admin_post_ai_spamfilter_save', [AdminSettings::class, 'save']);
         add_action('wp_ajax_ai_spamfilter_models', [AdminModels::class, 'fetch']);
         add_action('wp_ajax_ai_spamfilter_test', [AdminModels::class, 'test']);
@@ -104,6 +105,8 @@ class Admin
             'adres'       => ['error', __('Not saved: enter a valid https address for the API.', 'ai-spamfilter')],
             'vrijgegeven' => ['success', __('Released. Emails that were held back have been sent; a comment is waiting for your approval, and a refused visitor can register again.', 'ai-spamfilter')],
             'mislukt'     => ['error', __('Release failed. The entry may have been deleted or changed.', 'ai-spamfilter')],
+            'gemist'      => ['success', __('Marked as spam. The AI uses this message as an example from now on. An email about it may already have been sent.', 'ai-spamfilter')],
+            'hersteld'    => ['success', __('No longer marked as spam.', 'ai-spamfilter')],
             /* translators: %s: number of verdicts */
             'verwijderd'  => ['success', sprintf(_n('%s verdict deleted.', '%s verdicts deleted.', $count, 'ai-spamfilter'), number_format_i18n($count))],
         ];

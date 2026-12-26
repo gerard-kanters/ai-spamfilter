@@ -206,4 +206,17 @@ class FluentForms extends Integration
             (new $service())->deleteEntries([(int) $row->object_id], $formId);
         }
     }
+
+    public static function set_spam(object $row, bool $spam): void
+    {
+        global $wpdb;
+        $table = $wpdb->prefix . 'fluentform_submissions';
+        // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Tabel van Fluent Forms.
+        if ($spam) {
+            $wpdb->query($wpdb->prepare("UPDATE %i SET status = 'spam' WHERE id = %d AND status IN ('read', 'unread')", $table, $row->object_id));
+        } else {
+            $wpdb->update($table, ['status' => 'read'], ['id' => (int) $row->object_id, 'status' => 'spam']);
+        }
+        // phpcs:enable
+    }
 }

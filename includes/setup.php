@@ -16,6 +16,7 @@ function start(): void
     add_action('init', __NAMESPACE__ . '\\upgrade');
     add_action(CRON_HOOK, [Log::class, 'cleanup']);
     Integrations::register();
+    Report::register();
     if (is_admin()) {
         Admin::register();
     }

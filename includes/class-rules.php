@@ -20,6 +20,25 @@ class Rules
         return compact('verdict', 'method', 'confidence', 'reason');
     }
 
+    /** Een vaste afzender van de beheerder gaat altijd door, langs alle andere controles. */
+    public static function check_sender(string $email): ?array
+    {
+        return self::in_senders($email, settings()['trusted_senders']) ? self::verdict('ham', 'regel', 100, 'Trusted sender') : null;
+    }
+
+    /** Of een adres in een lijst staat van adressen en domeinen (example.com of @example.com), gescheiden door witruimte. */
+    public static function in_senders(string $email, string $list): bool
+    {
+        $email = strtolower(trim($email));
+        $domain = substr((string) strrchr($email, '@'), 1);
+        foreach (preg_split('/[\s,;]+/', strtolower($list), -1, PREG_SPLIT_NO_EMPTY) as $entry) {
+            if ($domain !== '' && ($entry === $email || ltrim($entry, '@') === $domain)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /** Waar weigeren niet kan of niet te herstellen is, telt een bekende spammer als gewone spam. */
     public static function set_aside(array $verdict): array
     {

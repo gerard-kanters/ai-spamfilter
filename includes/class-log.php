@@ -7,9 +7,9 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * Logboek van beoordelingen. De tekst van een formulier staat hier niet in, alleen een verwijzing naar de
- * inzending. Uitzonderingen, omdat een vergissing anders niet te herstellen is: het adres bij de nieuwsbrief, en de
- * vastgehouden mails (payload) bij formulierplugins zonder eigen spammap.
+ * Logboek van beoordelingen, met een verwijzing naar de inzending. Van de tekst staat hier alleen het begin (sample),
+ * zonder e-mailadressen en telefoonnummers, om van correcties te leren. Om een vergissing te kunnen herstellen ook: het
+ * adres bij de nieuwsbrief, en de vastgehouden mails (payload) bij formulierplugins zonder eigen spammap.
  */
 // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Eigen tabel van deze plugin; WordPress heeft hier geen functies voor.
 class Log
@@ -36,6 +36,7 @@ class Log
             confidence tinyint(3) unsigned NOT NULL DEFAULT 0,
             reason varchar(255) NOT NULL DEFAULT '',
             payload longtext,
+            sample text,
             PRIMARY KEY  (id),
             KEY verdict_created (verdict, created_at),
             KEY email (email)
@@ -58,6 +59,7 @@ class Log
             'method'     => $verdict['method'],
             'confidence' => $verdict['confidence'],
             'reason'     => mb_substr($verdict['reason'], 0, 255),
+            'sample'     => $verdict['sample'] ?? '',
         ]);
         return (int) $wpdb->insert_id;
     }
@@ -72,6 +74,7 @@ class Log
             'Email address known for spam' => __('Email address known for spam', 'ai-spamfilter'),
             'Hidden field filled in' => __('Hidden field filled in', 'ai-spamfilter'),
             'Sent without JavaScript' => __('Sent without JavaScript', 'ai-spamfilter'),
+            'Trusted sender' => __('Trusted sender', 'ai-spamfilter'),
             'Random characters' => __('Random characters', 'ai-spamfilter'),
             'Provider, key or model is missing' => __('Provider, key or model is missing', 'ai-spamfilter'),
             'AI is off until the settings have been saved' => __('AI is off until the settings have been saved', 'ai-spamfilter'),
@@ -80,6 +83,19 @@ class Log
             'Several unconfirmed sign-ups from the same domain' => __('Several unconfirmed sign-ups from the same domain', 'ai-spamfilter'),
         ];
         return $labels[$reason] ?? $reason;
+    }
+
+    /** @return array<string,string> */
+    public static function verdict_labels(): array
+    {
+        return [
+            'spam'     => __('Spam', 'ai-spamfilter'),
+            'ham'      => __('Good', 'ai-spamfilter'),
+            'error'    => __('Not checked', 'ai-spamfilter'),
+            'released' => __('Released', 'ai-spamfilter'),
+            'missed'   => __('Missed spam', 'ai-spamfilter'),
+            'refused'  => __('Refused', 'ai-spamfilter'),
+        ];
     }
 
     public static function set(int $id, array $values): void
@@ -92,6 +108,18 @@ class Log
     {
         global $wpdb;
         return $wpdb->get_row($wpdb->prepare('SELECT * FROM %i WHERE id = %d', self::table(), $id)) ?: null;
+    }
+
+    /** Het laatste oordeel over een inzending of reactie. */
+    public static function find(string $source, int $objectId): ?object
+    {
+        global $wpdb;
+        return $wpdb->get_row($wpdb->prepare(
+            'SELECT * FROM %i WHERE source = %s AND object_id = %d ORDER BY id DESC LIMIT 1',
+            self::table(),
+            $source,
+            $objectId
+        )) ?: null;
     }
 
     public static function delete(int $id): void
@@ -119,6 +147,47 @@ class Log
             $verdict,
             $limit
         ));
+    }
+
+    /** @return object[] De nieuwste oordelen van de AI, ook mislukte, van de afgelopen week. */
+    public static function latest_ai(int $limit): array
+    {
+        global $wpdb;
+        return $wpdb->get_results($wpdb->prepare(
+            "SELECT verdict, reason FROM %i WHERE method = 'ai' AND created_at >= %s ORDER BY id DESC LIMIT %d",
+            self::table(),
+            self::week_ago(),
+            $limit
+        ));
+    }
+
+    /** @return array<string,int> Aantal per oordeel in de afgelopen week. */
+    public static function week_counts(): array
+    {
+        global $wpdb;
+        $rows = $wpdb->get_results($wpdb->prepare(
+            'SELECT verdict, COUNT(*) AS total FROM %i WHERE created_at >= %s GROUP BY verdict',
+            self::table(),
+            self::week_ago()
+        ));
+        return array_map('intval', array_column($rows, 'total', 'verdict'));
+    }
+
+    /** @return object[] Spam van de afgelopen week, de minst zekere eerst. */
+    public static function week_doubtful(int $limit): array
+    {
+        global $wpdb;
+        return $wpdb->get_results($wpdb->prepare(
+            "SELECT * FROM %i WHERE verdict = 'spam' AND created_at >= %s ORDER BY confidence, id DESC LIMIT %d",
+            self::table(),
+            self::week_ago(),
+            $limit
+        ));
+    }
+
+    private static function week_ago(): string
+    {
+        return current_datetime()->modify('-7 days')->format('Y-m-d H:i:s');
     }
 
     /** Of de beheerder dit adres eerder heeft vrijgegeven. */

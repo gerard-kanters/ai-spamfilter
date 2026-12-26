@@ -72,4 +72,27 @@ class RulesTest extends TestCase
         $good = Rules::verdict('ham', 'ai', 80, '');
         $this->assertSame($good, Rules::set_aside($good));
     }
+
+    public static function senders(): array
+    {
+        return [
+            ['jan@example.com', "piet@example.com\njan@example.com", true],
+            ['Jan@Example.com', ' JAN@example.com ', true],
+            ['jan@example.com', "voorbeeld.nl\r\nexample.com", true],
+            ['jan@example.com', '@example.com', true],
+            ['jan@sub.example.com', 'example.com', false],
+            ['jan@notexample.com', 'example.com', false],
+            ['jan@example.com', 'piet@example.com', false],
+            ['jan@example.com', '', false],
+            ['jan@example.com', '@', false],
+            ['', "example.com\n@", false],
+            ['geenadres', 'geenadres', false],
+        ];
+    }
+
+    #[DataProvider('senders')]
+    public function test_in_senders(string $email, string $list, bool $expected): void
+    {
+        $this->assertSame($expected, Rules::in_senders($email, $list));
+    }
 }

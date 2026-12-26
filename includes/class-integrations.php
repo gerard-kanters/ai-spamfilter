@@ -53,11 +53,19 @@ class Integrations
         return $class !== '' && Mail::release($row) && $class::release($row);
     }
 
+    public static function set_spam(object $row, bool $spam): void
+    {
+        $class = self::owner($row);
+        if ($class !== '' && $row->object_id) {
+            $class::set_spam($row, $spam);
+        }
+    }
+
     /** Verwijder een oordeel uit het logboek, en bij spam ook de inzending of reactie zelf. */
     public static function delete(object $row): void
     {
         $class = self::owner($row);
-        if ($row->verdict === 'spam' && $class !== '' && $row->object_id) {
+        if (in_array($row->verdict, ['spam', 'missed'], true) && $class !== '' && $row->object_id) {
             $class::delete_spam($row);
         }
         Log::delete((int) $row->id);
@@ -73,5 +81,32 @@ class Integrations
     {
         $class = self::owner($row);
         return $class !== '' && $row->object_id ? $class::entry_url($row) : '';
+    }
+
+    /** Waar een oordeel over gaat, in woorden. */
+    public static function label(object $row): string
+    {
+        return match ($row->source) {
+            /* translators: %s: email address */
+            'newsletter' => sprintf(__('Newsletter: %s', 'ai-spamfilter'), $row->email),
+            /* translators: %s: email address */
+            'account'    => sprintf(__('Registration: %s', 'ai-spamfilter'), $row->email),
+            'login'      => __('Login page', 'ai-spamfilter'),
+            /* translators: %d: comment number */
+            'comment'    => $row->object_id ? sprintf(__('Comment %d', 'ai-spamfilter'), $row->object_id) : __('Comment', 'ai-spamfilter'),
+            default      => self::form_label($row),
+        };
+    }
+
+    private static function form_label(object $row): string
+    {
+        $class = self::FORMS[$row->source] ?? null;
+        $name = $class ? $class::NAME : $row->source;
+        if ($row->object_id) {
+            /* translators: %d: entry number */
+            return $name . ': ' . sprintf(__('Entry %d', 'ai-spamfilter'), $row->object_id);
+        }
+        /* translators: %d: form number */
+        return $row->form_id ? $name . ': ' . sprintf(__('Form %d', 'ai-spamfilter'), $row->form_id) : $name;
     }
 }

@@ -16,9 +16,27 @@ class AdminLog
         $row = Log::get($id);
         $released = $row && $row->verdict === 'spam' && Integrations::release($row);
         if ($released) {
-            Log::set($id, ['verdict' => 'released']);
+            Corrections::learn($row, false);
         }
         Admin::redirect(Admin::LOG_TAB, $released ? 'vrijgegeven' : 'mislukt');
+    }
+
+    /** 'Dit is spam' bij iets dat is doorgelaten, en dat weer ongedaan maken. */
+    public static function mark(): void
+    {
+        $id = absint(wp_unslash($_POST['id'] ?? 0)); // phpcs:ignore WordPress.Security.NonceVerification.Missing
+        Admin::guard('ai_spamfilter_mark_' . $id);
+        $row = Log::get($id);
+        $undo = $row && $row->verdict === 'missed';
+        if ($undo || ($row && self::can_be_missed($row))) {
+            Corrections::mark($row, !$undo);
+        }
+        Admin::redirect(Admin::LOG_TAB, $undo ? 'hersteld' : 'gemist', ['oordeel' => $undo ? 'missed' : 'ham']);
+    }
+
+    private static function can_be_missed(object $row): bool
+    {
+        return in_array($row->verdict, ['ham', 'error'], true) && (string) $row->sample !== '';
     }
 
     /** De aangevinkte oordelen, of alle spam. Een heel lange lijst gaat in delen, zodat het verzoek niet vastloopt. */
@@ -44,7 +62,7 @@ class AdminLog
 
     public static function render(): void
     {
-        $verdicts = self::verdicts();
+        $verdicts = Log::verdict_labels();
         $filter = sanitize_key($_GET['oordeel'] ?? 'spam'); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- alleen weergave.
         $filter = isset($verdicts[$filter]) ? $filter : '';
         $rows = Log::latest($filter);
@@ -99,43 +117,44 @@ class AdminLog
         $url = Integrations::entry_url($row);
         ?>
         <tr>
-            <th scope="row" class="check-column"><input type="checkbox" form="ais-delete" name="ids[]" value="<?php echo (int) $row->id; ?>" aria-label="<?php echo esc_attr(self::source_label($row)); ?>"></th>
+            <th scope="row" class="check-column"><input type="checkbox" form="ais-delete" name="ids[]" value="<?php echo (int) $row->id; ?>" aria-label="<?php echo esc_attr(Integrations::label($row)); ?>"></th>
             <td><?php echo esc_html($row->created_at); ?></td>
             <td>
                 <?php if ($url !== '') : ?>
-                    <a href="<?php echo esc_url($url); ?>"><?php echo esc_html(self::source_label($row)); ?></a>
+                    <a href="<?php echo esc_url($url); ?>"><?php echo esc_html(Integrations::label($row)); ?></a>
                 <?php else : ?>
-                    <?php echo esc_html(self::source_label($row)); ?>
+                    <?php echo esc_html(Integrations::label($row)); ?>
                 <?php endif; ?>
             </td>
-            <td><?php echo esc_html(self::verdicts()[$row->verdict] ?? $row->verdict); ?></td>
+            <td><?php echo esc_html(Log::verdict_labels()[$row->verdict] ?? $row->verdict); ?></td>
             <td><?php echo esc_html(self::method_label($row->method)); ?></td>
             <td><?php echo $row->confidence ? (int) $row->confidence . '%' : '–'; ?></td>
             <td><?php echo esc_html(Log::reason_label($row->reason)); ?></td>
             <td>
-                <?php if ($row->verdict === 'spam') : ?>
-                    <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
-                        <input type="hidden" name="action" value="ai_spamfilter_release">
-                        <input type="hidden" name="id" value="<?php echo (int) $row->id; ?>">
-                        <?php wp_nonce_field('ai_spamfilter_release_' . (int) $row->id); ?>
-                        <button class="button button-small"><?php esc_html_e('Not spam', 'ai-spamfilter'); ?></button>
-                    </form>
-                <?php endif; ?>
+                <?php
+                if ($row->verdict === 'spam') {
+                    self::render_button('ai_spamfilter_release', (int) $row->id, __('Not spam', 'ai-spamfilter'));
+                } elseif ($row->verdict === 'missed') {
+                    self::render_button('ai_spamfilter_mark', (int) $row->id, __('Not spam', 'ai-spamfilter'));
+                } elseif (self::can_be_missed($row)) {
+                    self::render_button('ai_spamfilter_mark', (int) $row->id, __('This is spam', 'ai-spamfilter'));
+                }
+                ?>
             </td>
         </tr>
         <?php
     }
 
-    /** @return array<string,string> */
-    private static function verdicts(): array
+    private static function render_button(string $action, int $id, string $label): void
     {
-        return [
-            'spam'     => __('Spam', 'ai-spamfilter'),
-            'ham'      => __('Good', 'ai-spamfilter'),
-            'error'    => __('Not checked', 'ai-spamfilter'),
-            'released' => __('Released', 'ai-spamfilter'),
-            'refused'  => __('Refused', 'ai-spamfilter'),
-        ];
+        ?>
+        <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
+            <input type="hidden" name="action" value="<?php echo esc_attr($action); ?>">
+            <input type="hidden" name="id" value="<?php echo (int) $id; ?>">
+            <?php wp_nonce_field($action . '_' . $id); ?>
+            <button class="button button-small"><?php echo esc_html($label); ?></button>
+        </form>
+        <?php
     }
 
     private static function method_label(string $method): string
@@ -146,31 +165,5 @@ class AdminLog
             'bot'   => __('Bot check', 'ai-spamfilter'),
             default => __('Fixed rule', 'ai-spamfilter'),
         };
-    }
-
-    private static function source_label(object $row): string
-    {
-        return match ($row->source) {
-            /* translators: %s: email address */
-            'newsletter' => sprintf(__('Newsletter: %s', 'ai-spamfilter'), $row->email),
-            /* translators: %s: email address */
-            'account'    => sprintf(__('Registration: %s', 'ai-spamfilter'), $row->email),
-            'login'      => __('Login page', 'ai-spamfilter'),
-            /* translators: %d: comment number */
-            'comment'    => $row->object_id ? sprintf(__('Comment %d', 'ai-spamfilter'), $row->object_id) : __('Comment', 'ai-spamfilter'),
-            default      => self::form_label($row),
-        };
-    }
-
-    private static function form_label(object $row): string
-    {
-        $class = Integrations::FORMS[$row->source] ?? null;
-        $name = $class ? $class::NAME : $row->source;
-        if ($row->object_id) {
-            /* translators: %d: entry number */
-            return $name . ': ' . sprintf(__('Entry %d', 'ai-spamfilter'), $row->object_id);
-        }
-        /* translators: %d: form number */
-        return $row->form_id ? $name . ': ' . sprintf(__('Form %d', 'ai-spamfilter'), $row->form_id) : $name;
     }
 }

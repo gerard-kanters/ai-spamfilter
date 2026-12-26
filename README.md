@@ -6,7 +6,7 @@
 - Requires at least: 6.2
 - Tested up to: 7.2
 - Requires PHP: 8.1
-- Stable tag: 1.8.1
+- Stable tag: 1.9.0
 - License: GPLv2 or later
 - License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -48,6 +48,10 @@ The integrations with Gravity Forms and Elementor Pro follow their documented ho
 * **Login page:** refuses bots and known spam addresses before the password is checked. Locked out? Add `define('AI_SPAMFILTER_NO_LOGIN_CHECK', true);` to wp-config.php.
 * **XML-RPC:** blocks `xmlrpc.php`, except for Jetpack. Turn this off if you use the WordPress app or another service that needs it.
 
+### Learning from your corrections
+
+On the Verdicts tab you can choose "Not spam" for a mistake and "This is spam" for spam that came through. Marking or unmarking a checked comment as spam under Comments counts as well. The AI gets your most recent corrections as examples with every later check: at most 5 good and 5 spam messages for the forms, and the same for comments. A missed entry also moves to the spam folder with Fluent Forms and the comments of WordPress; with other form plugins only the AI learns from it. You can erase the examples in the settings.
+
 ### Cleaning up
 
 On the Verdicts tab you can delete the selected verdicts or all spam at once. A spam entry or comment is then also permanently deleted from the form plugin or the comments, unless it is no longer marked as spam there.
@@ -69,8 +73,10 @@ On the Verdicts tab you can delete the selected verdicts or all spam at once. A 
 * **API provider:** the AI connectors of WordPress 7, OpenRouter, OpenAI, DeepSeek, Groq, DeepInfra, or any other API that is compatible with OpenAI's `/chat/completions`.
 * **About this site:** a short description that helps the model tell customer questions from advertising.
 * **Known spammers:** turns on the check with Stop Forum Spam, with a list of IP addresses that are never refused.
+* **Trusted senders:** email addresses or domains that are always let through. The address in a form can be made up, so do not enter an address that is on your website.
 * **Threshold:** how certain the model must be (default 80%; at least 90% for the newsletter).
 * **AI checks per day:** limits the cost when a bot floods the form (default 200).
+* **Overview by email:** a weekly summary, and a message when the AI check stops working. Off by default.
 * **Keep log:** how long verdicts are kept (default 90 days).
 
 If [AI Translate](https://wordpress.org/plugins/ai-translate/) is installed, its API keys, models and website context are used for everything you leave empty.
@@ -88,6 +94,7 @@ What is sent, each time a visitor submits something:
 * Newsletter: the email address.
 * Registrations, if turned on: the username and the email address.
 * With every request: the description of your site from the settings.
+* Contact forms and comments: the first 400 characters of messages whose verdict you corrected, as examples. Email addresses and phone numbers in them are replaced.
 
 When you fetch the list of models on the settings page, only your API key is sent.
 
@@ -128,7 +135,7 @@ The plugin is free. You pay your AI provider for the requests. The number of AI 
 
 ### What does the plugin store?
 
-A log with a reference to each entry, the verdict and the reason. It also contains the email address of newsletter sign-ups and registrations and the full text of emails that are held back. That text is removed when you release the email or when the log entry expires, after 90 days by default.
+A log with a reference to each entry, the verdict and the reason. For messages judged by the AI it also contains the first 400 characters, without email addresses and phone numbers, so that you can correct the verdict. Messages you corrected are kept as examples until newer ones replace them or you erase them. The log also contains the email address of newsletter sign-ups and registrations and the full text of emails that are held back. That text is removed when you release the email or when the log entry expires, after 90 days by default.
 
 ### In which languages is it available?
 
@@ -140,9 +147,16 @@ From [disposable-email-domains](https://github.com/disposable-email-domains/disp
 
 ### What happens when I delete the plugin?
 
-The settings and the log are removed, including emails that are still held back.
+The settings, the examples and the log are removed, including emails that are still held back.
 
 ## Changelog
+
+### 1.9.0
+
+* Learns from your corrections: messages you mark as "Not spam" or "This is spam" go to the AI as examples.
+* Adds a "This is spam" button for spam that came through.
+* Adds a list of trusted senders that are always let through.
+* Can send a weekly overview by email, and a message when the AI check stops working. Off by default.
 
 ### 1.8.1
 
