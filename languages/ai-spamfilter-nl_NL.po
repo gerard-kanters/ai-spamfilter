@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: AI Spamfilter 1.7.0\n"
+"Project-Id-Version: AI Spamfilter 1.7.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ai-spamfilter\n"
-"POT-Creation-Date: 2026-12-26T13:06:35+00:00\n"
+"POT-Creation-Date: 2026-12-26T13:19:46+00:00\n"
 "Language: nl_NL\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -162,8 +162,8 @@ msgstr "Geen toegang. Laad de pagina opnieuw."
 msgid "What is checked"
 msgstr "Wat wordt gecontroleerd"
 
-msgid "Log"
-msgstr "Logboek"
+msgid "Limits and log"
+msgstr "Grenzen en logboek"
 
 msgid "Keep log"
 msgstr "Logboek bewaren"
@@ -199,15 +199,6 @@ msgstr "Ook met AI (reactie en website, zonder naam en e-mailadres)"
 msgid "WordPress comments and product reviews. Comments by users who can write posts are not checked."
 msgstr "Reacties en productbeoordelingen van WordPress. Reacties van gebruikers die berichten mogen schrijven worden niet gecontroleerd."
 
-msgid "Newsletter"
-msgstr "Nieuwsbrief"
-
-msgid "Also with AI (this sends the email address to the model)"
-msgstr "Ook met AI (hierbij gaat het e-mailadres naar het model)"
-
-msgid "Subscribe2 is not active on this site."
-msgstr "Subscribe2 is niet actief op deze site."
-
 msgid "Registrations"
 msgstr "Registraties"
 
@@ -216,6 +207,15 @@ msgstr "Ook met AI (dan gaan de gebruikersnaam en het e-mailadres naar het model
 
 msgid "New accounts in WordPress and on the account page of WooCommerce. Accounts created at the checkout are not checked."
 msgstr "Nieuwe accounts in WordPress en op de accountpagina van WooCommerce. Accounts die bij het afrekenen ontstaan, worden niet gecontroleerd."
+
+msgid "Newsletter"
+msgstr "Nieuwsbrief"
+
+msgid "Also with AI (this sends the email address to the model)"
+msgstr "Ook met AI (hierbij gaat het e-mailadres naar het model)"
+
+msgid "Subscribe2 is not active on this site."
+msgstr "Subscribe2 is niet actief op deze site."
 
 msgid "Known spammers"
 msgstr "Bekende spammers"

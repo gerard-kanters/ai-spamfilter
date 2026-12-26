@@ -74,6 +74,7 @@ class AdminSettings
         return $keys;
     }
 
+    /** Op volgorde van belang: eerst de aanbieder, zonder die werkt de AI-controle niet. */
     public static function render(): void
     {
         $s = settings();
@@ -81,20 +82,21 @@ class AdminSettings
         <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
             <input type="hidden" name="action" value="ai_spamfilter_save">
             <?php wp_nonce_field('ai_spamfilter_save'); ?>
+            <h2>AI</h2>
+            <table class="form-table" role="presentation">
+                <?php self::render_provider($s, Providers::config()); ?>
+                <?php self::render_model($s, Providers::config()); ?>
+                <?php self::render_context($s); ?>
+            </table>
             <h2><?php esc_html_e('What is checked', 'ai-spamfilter'); ?></h2>
             <table class="form-table" role="presentation">
                 <?php self::render_forms($s); ?>
                 <?php self::render_sources($s); ?>
                 <?php self::render_visitors($s); ?>
             </table>
-            <h2>AI</h2>
+            <h2><?php esc_html_e('Limits and log', 'ai-spamfilter'); ?></h2>
             <table class="form-table" role="presentation">
-                <?php self::render_provider($s, Providers::config()); ?>
-                <?php self::render_model($s, Providers::config()); ?>
-                <?php self::render_judgement($s); ?>
-            </table>
-            <h2><?php esc_html_e('Log', 'ai-spamfilter'); ?></h2>
-            <table class="form-table" role="presentation">
+                <?php self::render_limits($s); ?>
                 <tr><th><label for="ais-days"><?php esc_html_e('Keep log', 'ai-spamfilter'); ?></label></th><td>
                     <input id="ais-days" type="number" name="retention_days" min="1" value="<?php echo (int) $s['retention_days']; ?>"> <?php esc_html_e('days', 'ai-spamfilter'); ?>
                 </td></tr>
@@ -148,15 +150,15 @@ class AdminSettings
             <?php self::checkbox($s, 'ai_comments', __('Also with AI (comment and website, without name and email address)', 'ai-spamfilter')); ?>
             <p class="description"><?php esc_html_e('WordPress comments and product reviews. Comments by users who can write posts are not checked.', 'ai-spamfilter'); ?></p>
         </td></tr>
-        <tr><th><?php esc_html_e('Newsletter', 'ai-spamfilter'); ?></th><td>
-            <?php self::checkbox($s, 'newsletter', __('Check', 'ai-spamfilter')); ?>
-            <?php self::checkbox($s, 'ai_newsletter', __('Also with AI (this sends the email address to the model)', 'ai-spamfilter')); ?>
-            <?php if (!defined('S2VERSION')) : ?><p class="description"><?php esc_html_e('Subscribe2 is not active on this site.', 'ai-spamfilter'); ?></p><?php endif; ?>
-        </td></tr>
         <tr><th><?php esc_html_e('Registrations', 'ai-spamfilter'); ?></th><td>
             <?php self::checkbox($s, 'registrations', __('Check', 'ai-spamfilter')); ?>
             <?php self::checkbox($s, 'ai_registrations', __('Also with AI (this sends the username and email address to the model)', 'ai-spamfilter')); ?>
             <p class="description"><?php esc_html_e('New accounts in WordPress and on the account page of WooCommerce. Accounts created at the checkout are not checked.', 'ai-spamfilter'); ?></p>
+        </td></tr>
+        <tr><th><?php esc_html_e('Newsletter', 'ai-spamfilter'); ?></th><td>
+            <?php self::checkbox($s, 'newsletter', __('Check', 'ai-spamfilter')); ?>
+            <?php self::checkbox($s, 'ai_newsletter', __('Also with AI (this sends the email address to the model)', 'ai-spamfilter')); ?>
+            <?php if (!defined('S2VERSION')) : ?><p class="description"><?php esc_html_e('Subscribe2 is not active on this site.', 'ai-spamfilter'); ?></p><?php endif; ?>
         </td></tr>
         <?php
     }
@@ -224,13 +226,19 @@ class AdminSettings
         <?php
     }
 
-    private static function render_judgement(array $s): void
+    private static function render_context(array $s): void
     {
         ?>
         <tr><th><label for="ais-context"><?php esc_html_e('About this site', 'ai-spamfilter'); ?></label></th><td>
             <textarea id="ais-context" name="context" rows="5" class="large-text" placeholder="<?php echo esc_attr(Ai::context()); ?>"><?php echo esc_textarea($s['context']); ?></textarea>
             <p class="description"><?php esc_html_e('Helps the AI tell customer questions from advertising. Empty: the website context of AI Translate.', 'ai-spamfilter'); ?></p>
         </td></tr>
+        <?php
+    }
+
+    private static function render_limits(array $s): void
+    {
+        ?>
         <tr><th><label for="ais-threshold"><?php esc_html_e('Threshold', 'ai-spamfilter'); ?></label></th><td>
             <input id="ais-threshold" type="number" name="threshold" min="50" max="100" value="<?php echo (int) $s['threshold']; ?>"> %
             <p class="description"><?php esc_html_e('How certain the AI must be at minimum. For the newsletter this is always at least 90%.', 'ai-spamfilter'); ?></p>

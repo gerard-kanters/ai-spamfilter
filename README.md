@@ -6,7 +6,7 @@
 - Requires at least: 6.2
 - Tested up to: 7.2
 - Requires PHP: 8.1
-- Stable tag: 1.7.0
+- Stable tag: 1.7.1
 - License: GPLv2 or later
 - License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -143,6 +143,10 @@ From [disposable-email-domains](https://github.com/disposable-email-domains/disp
 The settings and the log are removed, including emails that are still held back.
 
 ## Changelog
+
+### 1.7.1
+
+* Puts the settings in order of importance, starting with the API provider.
 
 ### 1.7.0
 
