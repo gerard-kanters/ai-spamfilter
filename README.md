@@ -6,7 +6,7 @@
 - Requires at least: 6.2
 - Tested up to: 7.2
 - Requires PHP: 8.1
-- Stable tag: 1.5.0
+- Stable tag: 1.5.1
 - License: GPLv2 or later
 - License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -42,6 +42,7 @@ The integrations with Gravity Forms and Elementor Pro follow their documented ho
 
 * Only forms with a message field are judged.
 * Comments by users who can write posts are not checked. A released comment goes to the moderation queue.
+* Comments that were already waiting for approval without a verdict are checked every hour, so spam from before the installation or from while the AI model was unreachable also moves to the spam folder.
 * If the AI model cannot be reached, gives an unreadable answer, or the daily limit is reached, the entry goes through.
 * With Contact Form 7, Forminator and Elementor Pro, services connected to the form (such as a CRM or mailing list) still receive an entry that was judged as spam.
 * File attachments are not kept with emails that are held back.
@@ -108,6 +109,10 @@ The admin page is available in English and Dutch and follows the language of the
 The settings and the log are removed, including emails that are still held back.
 
 ## Changelog
+
+### 1.5.1
+
+* Also checks comments that are already waiting for approval and moves spam among them to the spam folder.
 
 ### 1.5.0
 

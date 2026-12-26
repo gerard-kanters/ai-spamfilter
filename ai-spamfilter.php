@@ -2,7 +2,7 @@
 /**
  * Plugin Name: AI Spamfilter
  * Description: Checks contact forms (Contact Form 7, WPForms, Fluent Forms and others), comments and newsletter sign-ups with fixed rules and AI. Spam from forms is set aside instead of refused.
- * Version: 1.5.0
+ * Version: 1.5.1
  * Plugin URI: https://github.com/gerard-kanters/ai-spamfilter
  * Author: NetCare
  * Author URI: https://netcare.nl/
@@ -20,9 +20,10 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-const VERSION = '1.5.0';
+const VERSION = '1.5.1';
 const OPTION = 'ai_spamfilter';
 const CRON_HOOK = 'ai_spamfilter_cleanup';
+const QUEUE_HOOK = 'ai_spamfilter_comment_queue';
 
 require_once __DIR__ . '/includes/class-log.php';
 require_once __DIR__ . '/includes/class-rules.php';
@@ -62,11 +63,23 @@ function settings(): array
     return $settings;
 }
 
+/** Plan de vaste taken; de wachtende reacties meteen, daarna elk uur. */
+function schedule(): void
+{
+    if (!wp_next_scheduled(CRON_HOOK)) {
+        wp_schedule_event(time() + HOUR_IN_SECONDS, 'daily', CRON_HOOK);
+    }
+    if (!wp_next_scheduled(QUEUE_HOOK)) {
+        wp_schedule_event(time(), 'hourly', QUEUE_HOOK);
+    }
+}
+
 add_action('init', function () {
     // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- De plugin levert zijn eigen Nederlandse vertaling mee.
     load_plugin_textdomain('ai-spamfilter', false, dirname(plugin_basename(__FILE__)) . '/languages');
     if (get_option('ai_spamfilter_version') !== VERSION) {
         Log::install(); // Bijwerken draait de activering niet opnieuw.
+        schedule();
         update_option('ai_spamfilter_version', VERSION);
     }
 });
@@ -82,11 +95,10 @@ add_action(CRON_HOOK, [Log::class, 'cleanup']);
 
 register_activation_hook(__FILE__, function () {
     Log::install();
-    if (!wp_next_scheduled(CRON_HOOK)) {
-        wp_schedule_event(time() + HOUR_IN_SECONDS, 'daily', CRON_HOOK);
-    }
+    schedule();
 });
 
 register_deactivation_hook(__FILE__, function () {
     wp_clear_scheduled_hook(CRON_HOOK);
+    wp_clear_scheduled_hook(QUEUE_HOOK);
 });
