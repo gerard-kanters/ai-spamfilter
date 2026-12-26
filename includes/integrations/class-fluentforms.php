@@ -26,6 +26,7 @@ class FluentForms extends Integration
     ];
 
     private static bool $quarantined = false;
+    private static bool $listing = false;
 
     public static function register(): void
     {
@@ -33,6 +34,53 @@ class FluentForms extends Integration
         add_action('fluentform/before_form_actions_processing', [self::class, 'check_entry'], 1, 3);
         add_filter('fluentform/global_notification_active_types', [self::class, 'mute_notifications'], 9999);
         add_filter('fluentform/skip_submission_success_event', [self::class, 'skip_success_event']);
+        add_filter('rest_pre_dispatch', [self::class, 'watch_listing'], 10, 3);
+        add_filter('fluentform/submission_resources', [self::class, 'count_without_spam']);
+    }
+
+    /**
+     * Fluent Forms laat onder 'Alles' alleen de prullenbak weg. Bij het lezen van de inzendingenlijst blijft hier ook
+     * spam weg; die staat onder 'Spam'. Andere verzoeken, zoals limieten op een formulier, tellen gewoon door.
+     */
+    public static function watch_listing($result, $server, $request)
+    {
+        // De tellers boven de lijst komen van het rapport, dat Fluent Forms met POST opvraagt.
+        self::$listing = settings()['forms']
+            && preg_match('#^(GET /fluentform/v\d+/submissions(/resources|/all)?|(GET|POST) /fluentform/v\d+/report/submissions)/?$#', $request->get_method() . ' ' . $request->get_route());
+        $model = '\FluentForm\App\Models\Submission';
+        if (self::$listing && method_exists($model, 'addGlobalScope')) {
+            $model::addGlobalScope('ai_spamfilter', function ($query) {
+                if (self::$listing && self::leaves_out_trash($query->getQuery()->wheres)) {
+                    $query->where('fluentform_submissions.status', '!=', 'spam');
+                }
+            });
+        }
+        return $result;
+    }
+
+    private static function leaves_out_trash($wheres): bool
+    {
+        foreach ((array) $wheres as $where) {
+            if (isset($where['query']->wheres) && self::leaves_out_trash($where['query']->wheres)) {
+                return true;
+            }
+            if (
+                ($where['operator'] ?? '') === '!=' && ($where['value'] ?? '') === 'trashed'
+                && preg_match('/(^|\.)status$/', (string) ($where['column'] ?? ''))
+            ) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Het aantal bij 'Alles' telt Fluent Forms op uit alle soorten. */
+    public static function count_without_spam($resources)
+    {
+        if (self::$listing && isset($resources['counts']['all'], $resources['counts']['spam'])) {
+            $resources['counts']['all'] = max(0, $resources['counts']['all'] - $resources['counts']['spam']);
+        }
+        return $resources;
     }
 
     public static function active(): bool

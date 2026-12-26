@@ -113,6 +113,7 @@ The settings and the log are removed, including emails that are still held back.
 ### 1.5.1
 
 * Also checks comments that are already waiting for approval and moves spam among them to the spam folder.
+* Leaves spam out of the All list of entries in Fluent Forms; it is still listed under Spam.
 
 ### 1.5.0
 
