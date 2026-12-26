@@ -53,11 +53,10 @@ class Formidable extends Integration
             return $errors;
         }
         $formId = (int) $values['form_id'];
-        $types = ['textarea' => 'message', 'email' => 'email', 'text' => 'text', 'url' => 'text', 'select' => 'text', 'radio' => 'text', 'checkbox' => 'text'];
         $fields = [];
         foreach (\FrmField::get_all_for_form($formId) as $field) {
-            if (isset($types[$field->type])) {
-                $fields[] = self::field($types[$field->type], (string) $field->name, $values['item_meta'][$field->id] ?? '');
+            if (isset(self::FIELD_TYPES[$field->type])) {
+                $fields[] = self::field(self::FIELD_TYPES[$field->type], (string) $field->name, $values['item_meta'][$field->id] ?? '');
             }
         }
         $verdict = self::judge($formId, $fields);

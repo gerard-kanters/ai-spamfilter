@@ -49,23 +49,19 @@ class Forminator extends Integration
         foreach (is_array($formFields) ? $formFields : [] as $field) {
             $labels[$field->slug] = (string) ($field->raw['field_label'] ?? '');
         }
-        $types = ['textarea' => 'message', 'email' => 'email', 'text' => 'text', 'url' => 'text', 'select' => 'text', 'radio' => 'text', 'checkbox' => 'text'];
         $fields = [];
         foreach ($values as $value) {
             $name = (string) ($value['name'] ?? '');
             $fieldType = strtok($name, '-');
-            if (isset($types[$fieldType])) {
-                $fields[] = self::field($types[$fieldType], ($labels[$name] ?? '') ?: $name, $value['value'] ?? '');
+            if (isset(self::FIELD_TYPES[$fieldType])) {
+                $fields[] = self::field(self::FIELD_TYPES[$fieldType], ($labels[$name] ?? '') ?: $name, $value['value'] ?? '');
             }
         }
         $verdict = self::judge((int) $formId, $fields);
         if (self::is_refused($verdict)) {
             return true; // Hier mag de foutmelding wel.
         }
-        if (self::is_spam($verdict)) {
-            self::$spamLog = $verdict['log'];
-            Mail::hold($verdict['log']);
-        }
+        self::$spamLog = self::hold_spam($verdict);
         return $spam;
     }
 

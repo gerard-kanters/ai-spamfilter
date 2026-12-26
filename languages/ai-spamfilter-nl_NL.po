@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: AI Spamfilter 1.6.0\n"
+"Project-Id-Version: AI Spamfilter 1.6.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ai-spamfilter\n"
-"POT-Creation-Date: 2026-12-26T12:50:54+00:00\n"
+"POT-Creation-Date: 2026-12-26T12:59:52+00:00\n"
 "Language: nl_NL\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -29,123 +29,6 @@ msgstr ""
 #. Author URI of the plugin
 msgid "https://netcare.nl/"
 msgstr ""
-
-msgid "Spam filter"
-msgstr "Spamfilter"
-
-msgid "Settings"
-msgstr "Instellingen"
-
-msgid "Spam"
-msgstr "Spam"
-
-msgid "Good"
-msgstr "Goed"
-
-msgid "Not checked"
-msgstr "Niet gecontroleerd"
-
-msgid "Released"
-msgstr "Vrijgegeven"
-
-msgid "Refused"
-msgstr "Geweigerd"
-
-#. translators: %s: email address
-msgid "Newsletter: %s"
-msgstr "Nieuwsbrief: %s"
-
-#. translators: %s: email address
-msgid "Registration: %s"
-msgstr "Registratie: %s"
-
-msgid "Login page"
-msgstr "Inlogpagina"
-
-#. translators: %d: comment number
-msgid "Comment %d"
-msgstr "Reactie %d"
-
-#. translators: %d: comment number
-msgid "Comment"
-msgstr "Reactie"
-
-#. translators: %d: entry number
-msgid "Entry %d"
-msgstr "Inzending %d"
-
-#. translators: %d: form number
-msgid "Form %d"
-msgstr "Formulier %d"
-
-msgid "Bot check"
-msgstr "Botcontrole"
-
-msgid "Fixed rule"
-msgstr "Vaste regel"
-
-msgid "Access denied."
-msgstr "Geen toegang."
-
-#. translators: %s: HTTP status code
-msgid "Request failed (HTTP %s)."
-msgstr "Verzoek mislukt (HTTP %s)."
-
-#. translators: %s: model name
-msgid "Automatic: %s"
-msgstr "Automatisch: %s"
-
-#. translators: %s: model name
-msgid "— Select a model —"
-msgstr "— Kies een model —"
-
-msgid "Enter manually…"
-msgstr "Zelf invullen…"
-
-msgid "Fetching models…"
-msgstr "Modellen ophalen…"
-
-#. translators: %s: number of models
-msgid "%s models fetched."
-msgstr "%s modellen opgehaald."
-
-msgid "Testing model…"
-msgstr "Model testen…"
-
-msgid "Access denied. Reload the page."
-msgstr "Geen toegang. Laad de pagina opnieuw."
-
-msgid "Provider, key or model is missing."
-msgstr "Provider, sleutel of model ontbreekt."
-
-msgid "Test failed."
-msgstr "Test mislukt."
-
-msgid "The model responds, but does not recognize an obvious spam message. Choose another model."
-msgstr "Het model antwoordt, maar herkent een duidelijk spambericht niet. Kies een ander model."
-
-#. translators: 1: model name, 2: number of seconds
-msgid "%1$s works: spam message recognized in %2$s seconds."
-msgstr "%1$s werkt: spambericht herkend in %2$s seconden."
-
-msgid "Settings saved."
-msgstr "Instellingen opgeslagen."
-
-msgid "Not saved: enter a valid https address for the API."
-msgstr "Niet opgeslagen: vul een geldig https-adres van de API in."
-
-msgid "Released. Emails that were held back have been sent; a comment is waiting for your approval, and a refused visitor can register again."
-msgstr "Vrijgegeven. Vastgehouden mails zijn verstuurd, een reactie wacht op je goedkeuring en een geweigerde bezoeker kan zich opnieuw registreren."
-
-msgid "Release failed. The entry may have been deleted or changed."
-msgstr "Vrijgeven is niet gelukt. Mogelijk is de inzending al verwijderd of aangepast."
-
-msgid "Only the fixed rules work now. The AI check starts once you save the settings below; from then on, submitted text is sent to the provider you choose."
-msgstr "Nu werken alleen de vaste regels. De AI-controle begint zodra je hieronder de instellingen opslaat; vanaf dan gaat ingezonden tekst naar de provider die je kiest."
-
-#. translators: %s: API provider
-msgid "There is no key or model for %s. Only the fixed rules work now."
-msgstr "Er is geen sleutel of model voor %s. Alleen de vaste regels werken nu."
 
 msgid "Verdicts"
 msgstr "Beoordelingen"
@@ -176,6 +59,113 @@ msgstr "Nog niets."
 
 msgid "Not spam"
 msgstr "Geen spam"
+
+msgid "Spam"
+msgstr "Spam"
+
+msgid "Good"
+msgstr "Goed"
+
+msgid "Not checked"
+msgstr "Niet gecontroleerd"
+
+msgid "Released"
+msgstr "Vrijgegeven"
+
+msgid "Refused"
+msgstr "Geweigerd"
+
+msgid "Bot check"
+msgstr "Botcontrole"
+
+msgid "Fixed rule"
+msgstr "Vaste regel"
+
+#. translators: %s: email address
+msgid "Newsletter: %s"
+msgstr "Nieuwsbrief: %s"
+
+#. translators: %s: email address
+msgid "Registration: %s"
+msgstr "Registratie: %s"
+
+msgid "Login page"
+msgstr "Inlogpagina"
+
+#. translators: %d: comment number
+msgid "Comment %d"
+msgstr "Reactie %d"
+
+#. translators: %d: comment number
+msgid "Comment"
+msgstr "Reactie"
+
+#. translators: %d: entry number
+msgid "Entry %d"
+msgstr "Inzending %d"
+
+#. translators: %d: form number
+msgid "Form %d"
+msgstr "Formulier %d"
+
+#. translators: %s: HTTP status code
+msgid "Request failed (HTTP %s)."
+msgstr "Verzoek mislukt (HTTP %s)."
+
+#. translators: %s: model name
+msgid "Automatic: %s"
+msgstr "Automatisch: %s"
+
+#. translators: %s: model name
+msgid "— Select a model —"
+msgstr "— Kies een model —"
+
+msgid "Enter manually…"
+msgstr "Zelf invullen…"
+
+msgid "Fetching models…"
+msgstr "Modellen ophalen…"
+
+#. translators: %s: number of models
+msgid "%s models fetched."
+msgstr "%s modellen opgehaald."
+
+msgid "Testing model…"
+msgstr "Model testen…"
+
+msgid "Provider, key or model is missing."
+msgstr "Provider, sleutel of model ontbreekt."
+
+msgid "Test failed."
+msgstr "Test mislukt."
+
+msgid "The model responds, but does not recognize an obvious spam message. Choose another model."
+msgstr "Het model antwoordt, maar herkent een duidelijk spambericht niet. Kies een ander model."
+
+#. translators: 1: model name, 2: number of seconds
+msgid "%1$s works: spam message recognized in %2$s seconds."
+msgstr "%1$s werkt: spambericht herkend in %2$s seconden."
+
+msgid "Access denied. Reload the page."
+msgstr "Geen toegang. Laad de pagina opnieuw."
+
+msgid "Settings"
+msgstr "Instellingen"
+
+msgid "What is checked"
+msgstr "Wat wordt gecontroleerd"
+
+msgid "Log"
+msgstr "Logboek"
+
+msgid "Keep log"
+msgstr "Logboek bewaren"
+
+msgid "days"
+msgstr "dagen"
+
+msgid "Save"
+msgstr "Opslaan"
 
 msgid "Contact forms"
 msgstr "Contactformulieren"
@@ -247,18 +237,6 @@ msgstr "Blokkeer XML-RPC, waarmee bots wachtwoorden raden"
 msgid "Visitors notice nothing, but need JavaScript. Empty your page cache after turning this on. Without XML-RPC, Jetpack keeps working, but the WordPress app and some other services may not."
 msgstr "Bezoekers merken er niets van, maar hebben wel JavaScript nodig. Leeg je paginacache nadat je dit aanzet. Zonder XML-RPC blijft Jetpack werken, maar de WordPress-app en sommige andere diensten misschien niet."
 
-msgid "About this site"
-msgstr "Over deze site"
-
-msgid "Helps the AI tell customer questions from advertising. Empty: the website context of AI Translate."
-msgstr "Helpt de AI om klantvragen van reclame te onderscheiden. Leeg: de websitecontext van AI Translate."
-
-msgid "Threshold"
-msgstr "Drempel"
-
-msgid "How certain the AI must be at minimum. For the newsletter this is always at least 90%."
-msgstr "Zo zeker moet de AI minimaal zijn. Voor de nieuwsbrief geldt altijd minstens 90%."
-
 msgid "API provider"
 msgstr "API-provider"
 
@@ -295,20 +273,45 @@ msgstr "Naam van het model"
 msgid "Automatic follows the model AI Translate uses for this provider. Prices are per million tokens."
 msgstr "Automatisch volgt het model dat AI Translate voor deze provider gebruikt. Prijzen zijn per miljoen tokens."
 
+msgid "About this site"
+msgstr "Over deze site"
+
+msgid "Helps the AI tell customer questions from advertising. Empty: the website context of AI Translate."
+msgstr "Helpt de AI om klantvragen van reclame te onderscheiden. Leeg: de websitecontext van AI Translate."
+
+msgid "Threshold"
+msgstr "Drempel"
+
+msgid "How certain the AI must be at minimum. For the newsletter this is always at least 90%."
+msgstr "Zo zeker moet de AI minimaal zijn. Voor de nieuwsbrief geldt altijd minstens 90%."
+
 msgid "AI checks per day"
 msgstr "AI-controles per dag"
 
 msgid "Beyond this number, entries are simply let through."
 msgstr "Daarboven worden inzendingen gewoon doorgelaten."
 
-msgid "Keep log"
-msgstr "Logboek bewaren"
+msgid "Access denied."
+msgstr "Geen toegang."
 
-msgid "days"
-msgstr "dagen"
+msgid "Settings saved."
+msgstr "Instellingen opgeslagen."
 
-msgid "Save"
-msgstr "Opslaan"
+msgid "Not saved: enter a valid https address for the API."
+msgstr "Niet opgeslagen: vul een geldig https-adres van de API in."
+
+msgid "Released. Emails that were held back have been sent; a comment is waiting for your approval, and a refused visitor can register again."
+msgstr "Vrijgegeven. Vastgehouden mails zijn verstuurd, een reactie wacht op je goedkeuring en een geweigerde bezoeker kan zich opnieuw registreren."
+
+msgid "Release failed. The entry may have been deleted or changed."
+msgstr "Vrijgeven is niet gelukt. Mogelijk is de inzending al verwijderd of aangepast."
+
+msgid "Only the fixed rules work now. The AI check starts once you save the settings; from then on, submitted text is sent to the provider you choose."
+msgstr "Nu werken alleen de vaste regels. De AI-controle begint zodra je de instellingen opslaat; vanaf dan gaat ingezonden tekst naar de provider die je kiest."
+
+#. translators: %s: API provider
+msgid "There is no key or model for %s. Only the fixed rules work now."
+msgstr "Er is geen sleutel of model voor %s. Alleen de vaste regels werken nu."
 
 msgid "Leave this field empty"
 msgstr "Laat dit veld leeg"
@@ -381,6 +384,9 @@ msgstr "Er is nog geen AI-provider gekoppeld. Vul een sleutel in onder Instellin
 #. translators: 1: input price, 2: output price, in dollars per million tokens
 msgid "($%1$s in / $%2$s out)"
 msgstr "($%1$s in / $%2$s uit)"
+
+msgid "Spam filter"
+msgstr "Spamfilter"
 
 msgid "Registration refused. Turn on JavaScript, reload this page and try again."
 msgstr "Registratie geweigerd. Zet JavaScript aan, laad deze pagina opnieuw en probeer het nog eens."

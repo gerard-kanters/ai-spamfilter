@@ -37,11 +37,10 @@ class WPForms extends Integration
         if (!is_array($values) || !empty($process->errors[$formId]) || !empty($process->spam_reason)) {
             return;
         }
-        $types = ['textarea' => 'message', 'email' => 'email', 'text' => 'text', 'url' => 'text', 'select' => 'text', 'radio' => 'text', 'checkbox' => 'text'];
         $fields = [];
         foreach ($values as $value) {
-            if (isset($types[$value['type'] ?? ''])) {
-                $fields[] = self::field($types[$value['type']], (string) ($value['name'] ?? ''), $value['value'] ?? '');
+            if (isset(self::FIELD_TYPES[$value['type'] ?? ''])) {
+                $fields[] = self::field(self::FIELD_TYPES[$value['type']], (string) ($value['name'] ?? ''), $value['value'] ?? '');
             }
         }
         $verdict = self::judge($formId, $fields);
@@ -49,8 +48,7 @@ class WPForms extends Integration
             $process->errors[$formId]['header'] = Login::refusal();
             return;
         }
-        if (self::is_spam($verdict)) {
-            Mail::hold($verdict['log']);
+        if (self::hold_spam($verdict)) {
             // Anders gaat de mail later weg, in een ander verzoek.
             add_filter('wpforms_tasks_entry_emails_trigger_send_same_process', '__return_true', 99);
             remove_all_actions('wpforms_process_complete');

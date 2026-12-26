@@ -27,16 +27,12 @@ class ElementorForms extends Integration
         if (!empty($handler->errors)) {
             return;
         }
-        $types = ['textarea' => 'message', 'email' => 'email', 'text' => 'text', 'url' => 'text', 'select' => 'text', 'radio' => 'text', 'checkbox' => 'text'];
         $fields = [];
         foreach ((array) $record->get('fields') as $id => $field) {
-            if (isset($types[$field['type'] ?? ''])) {
-                $fields[] = self::field($types[$field['type']], (string) (($field['title'] ?? '') ?: $id), $field['value'] ?? '');
+            if (isset(self::FIELD_TYPES[$field['type'] ?? ''])) {
+                $fields[] = self::field(self::FIELD_TYPES[$field['type']], (string) (($field['title'] ?? '') ?: $id), $field['value'] ?? '');
             }
         }
-        $verdict = self::judge(0, $fields);
-        if (self::is_spam($verdict)) {
-            Mail::hold($verdict['log']);
-        }
+        self::hold_spam(self::judge(0, $fields));
     }
 }

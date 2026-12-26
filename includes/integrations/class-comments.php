@@ -126,9 +126,7 @@ class Comments
                 $aiFailed = true;
                 continue;
             }
-            if ($verdict['verdict'] === 'refused') {
-                $verdict['verdict'] = 'spam';
-            }
+            $verdict = Rules::set_aside($verdict);
             self::mark_checked($id);
             // Het model doet er even over; de beheerder kan de reactie intussen zelf hebben afgehandeld.
             clean_comment_cache($id);

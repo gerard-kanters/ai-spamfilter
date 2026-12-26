@@ -36,10 +36,8 @@ class Registrations
             return $errors;
         }
         $verdict = $ownForm && settings()['bot_check'] ? Guard::check() : null;
-        $verdict ??= self::classify($login, $email, Reputation::visitor_ip());
-        if ($verdict['verdict'] === 'refused') {
-            $verdict['verdict'] = 'spam'; // Vrij te geven: het adres staat in het logboek.
-        }
+        // Vrij te geven: het adres staat in het logboek.
+        $verdict ??= Rules::set_aside(self::classify($login, $email, Reputation::visitor_ip()));
         Log::add('account', $verdict, 0, 0, $email);
         if ($verdict['verdict'] === 'spam') {
             $errors->add('ai_spamfilter', $verdict['reason'] === 'Sent without JavaScript'

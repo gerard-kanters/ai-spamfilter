@@ -15,6 +15,12 @@ abstract class Integration
     /** Of check() een bekende spammer kan weigeren; anders wordt de inzending apart gezet, net als andere spam. */
     protected const REFUSES = false;
 
+    /** Soort veld bij de plugin => soort voor field(). De meeste plugins gebruiken deze namen. */
+    protected const FIELD_TYPES = [
+        'textarea' => 'message', 'email' => 'email', 'text' => 'text', 'url' => 'text',
+        'select' => 'text', 'radio' => 'text', 'checkbox' => 'text',
+    ];
+
     private const NAME_FIELD = '/(^|[^\p{L}])(name|naam|voornaam|achternaam|firstname|lastname|vorname|nachname|nom|pr[eé]nom|nombre|apellidos?|nome|cognome)([^\p{L}]|$)/iu';
 
     /** @var array<string,array> Plugins roepen hun controle soms vaker aan; beoordeel dezelfde inzending één keer. */
@@ -63,9 +69,7 @@ abstract class Integration
         $key = md5(serialize([static::ID, $formId, $objectId, $fields]));
         if (!isset(self::$results[$key])) {
             $verdict = self::classify($fields, Reputation::visitor_ip());
-            if ($verdict['verdict'] === 'refused' && !static::REFUSES) {
-                $verdict['verdict'] = 'spam';
-            }
+            $verdict = static::REFUSES ? $verdict : Rules::set_aside($verdict);
             $verdict['log'] = Log::add(static::ID, $verdict, $formId, $objectId);
             self::$results[$key] = $verdict;
         }
@@ -132,5 +136,15 @@ abstract class Integration
     protected static function is_spam(?array $verdict): bool
     {
         return $verdict !== null && $verdict['verdict'] === 'spam';
+    }
+
+    /** Houd de mails van spam vast. Geeft het logboeknummer, of 0 als het geen spam is. */
+    protected static function hold_spam(?array $verdict): int
+    {
+        if (!self::is_spam($verdict)) {
+            return 0;
+        }
+        Mail::hold($verdict['log']);
+        return $verdict['log'];
     }
 }

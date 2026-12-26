@@ -53,11 +53,10 @@ class NinjaForms extends Integration
             }
         }
         $verdict = self::judge((int) $data['id'], $fields);
-        if (!self::is_spam($verdict)) {
+        self::$spamLog = self::hold_spam($verdict);
+        if (!self::$spamLog) {
             return $actions;
         }
-        self::$spamLog = $verdict['log'];
-        Mail::hold($verdict['log']);
         return array_values(array_filter($actions, fn($action) => in_array($action['settings']['type'] ?? '', self::KEEP, true)));
     }
 

@@ -46,21 +46,17 @@ class ContactForm7 extends Integration
         }
         $form = $submission->get_contact_form();
         $values = $submission->get_posted_data();
-        $types = ['textarea' => 'message', 'email' => 'email', 'text' => 'text', 'url' => 'text', 'select' => 'text', 'radio' => 'text', 'checkbox' => 'text'];
         $fields = [];
         foreach ($form->scan_form_tags() as $tag) {
-            if ($tag->name !== '' && isset($types[$tag->basetype])) {
-                $fields[$tag->name] = self::field($types[$tag->basetype], $tag->name, $values[$tag->name] ?? '');
+            if ($tag->name !== '' && isset(self::FIELD_TYPES[$tag->basetype])) {
+                $fields[$tag->name] = self::field(self::FIELD_TYPES[$tag->basetype], $tag->name, $values[$tag->name] ?? '');
             }
         }
         $verdict = self::judge((int) $form->id(), array_values($fields));
         if (self::is_refused($verdict)) {
             return true; // Hier mag de foutmelding wel.
         }
-        if (self::is_spam($verdict)) {
-            self::$spamLog = $verdict['log'];
-            Mail::hold($verdict['log']);
-        }
+        self::$spamLog = self::hold_spam($verdict);
         return $spam;
     }
 

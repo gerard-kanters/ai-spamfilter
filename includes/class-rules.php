@@ -20,6 +20,12 @@ class Rules
         return compact('verdict', 'method', 'confidence', 'reason');
     }
 
+    /** Waar weigeren niet kan of niet te herstellen is, telt een bekende spammer als gewone spam. */
+    public static function set_aside(array $verdict): array
+    {
+        return $verdict['verdict'] === 'refused' ? ['verdict' => 'spam'] + $verdict : $verdict;
+    }
+
     /** Eén lange reeks willekeurige letters, zoals DGLdiQGkQBPXpEdqCVtx of ABCDEFG1234567HIJKLMN. */
     public static function is_random_token(string $text): bool
     {
@@ -52,32 +58,31 @@ class Rules
         return false;
     }
 
+    private static function check_dots(string $email): ?array
+    {
+        return self::is_dotted_gmail($email) ? self::verdict('spam', 'regel', 100, 'Gmail address full of dots') : null;
+    }
+
+    private static function check_tokens(string ...$texts): ?array
+    {
+        return array_filter($texts, [self::class, 'is_random_token']) ? self::verdict('spam', 'regel', 100, 'Random characters') : null;
+    }
+
     private static function check_address(string $email): ?array
     {
-        if (self::is_dotted_gmail($email)) {
-            return self::verdict('spam', 'regel', 100, 'Gmail address full of dots');
-        }
-        return self::is_disposable($email) ? self::verdict('spam', 'regel', 100, 'Disposable email address') : null;
+        return self::check_dots($email)
+            ?? (self::is_disposable($email) ? self::verdict('spam', 'regel', 100, 'Disposable email address') : null);
     }
 
     public static function check_registration(string $login, string $email): ?array
     {
-        return self::check_address($email)
-            ?? (self::is_random_token($login) ? self::verdict('spam', 'regel', 100, 'Random characters') : null);
+        return self::check_address($email) ?? self::check_tokens($login);
     }
 
     /** @param string[] $texts Ingevulde teksten. */
     public static function check_form(array $texts, string $email): ?array
     {
-        if (self::is_dotted_gmail($email)) {
-            return self::verdict('spam', 'regel', 100, 'Gmail address full of dots');
-        }
-        foreach ($texts as $text) {
-            if (self::is_random_token($text)) {
-                return self::verdict('spam', 'regel', 100, 'Random characters');
-            }
-        }
-        return null;
+        return self::check_dots($email) ?? self::check_tokens(...array_values($texts));
     }
 
     public static function check_newsletter(string $email): ?array

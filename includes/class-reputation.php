@@ -56,11 +56,17 @@ class Reputation
     /** Eigen adressen uit de instellingen, los of als reeks (192.0.2.0/24). */
     public static function is_trusted(string $ip): bool
     {
+        return self::in_list($ip, settings()['trusted_ips']);
+    }
+
+    /** Of een adres in een lijst staat, gescheiden door witruimte. */
+    public static function in_list(string $ip, string $list): bool
+    {
         $address = filter_var($ip, FILTER_VALIDATE_IP) ? inet_pton($ip) : false;
         if ($address === false) {
             return false;
         }
-        foreach (preg_split('/\s+/', settings()['trusted_ips'], -1, PREG_SPLIT_NO_EMPTY) as $entry) {
+        foreach (preg_split('/\s+/', $list, -1, PREG_SPLIT_NO_EMPTY) as $entry) {
             [$network, $bits] = explode('/', $entry, 2) + [1 => null];
             $network = filter_var($network, FILTER_VALIDATE_IP) ? inet_pton($network) : false;
             if ($network === false || strlen($network) !== strlen($address)) {

@@ -2,20 +2,21 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: AI Spamfilter 1.6.0\n"
+"Project-Id-Version: AI Spamfilter 1.6.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ai-spamfilter\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-26T12:50:54+00:00\n"
+"POT-Creation-Date: 2026-12-26T12:59:52+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: ai-spamfilter\n"
 
 #. Plugin Name of the plugin
 #: ai-spamfilter.php
+#: includes/class-admin.php:30
 msgid "AI Spamfilter"
 msgstr ""
 
@@ -39,382 +40,386 @@ msgstr ""
 msgid "https://netcare.nl/"
 msgstr ""
 
-#: includes/class-admin.php:17
-#: includes/class-admin.php:262
-#: includes/integrations/class-formidable.php:44
-msgid "Spam filter"
+#: includes/class-admin-log.php:32
+#: includes/class-admin.php:31
+msgid "Verdicts"
 msgstr ""
 
-#: includes/class-admin.php:25
-#: includes/class-admin.php:316
-msgid "Settings"
+#: includes/class-admin-log.php:35
+msgid "All"
 msgstr ""
 
-#: includes/class-admin.php:34
+#: includes/class-admin-log.php:40
+msgid "Date"
+msgstr ""
+
+#: includes/class-admin-log.php:40
+msgid "Source"
+msgstr ""
+
+#: includes/class-admin-log.php:40
+msgid "Verdict"
+msgstr ""
+
+#: includes/class-admin-log.php:40
+msgid "By"
+msgstr ""
+
+#: includes/class-admin-log.php:40
+msgid "Confidence"
+msgstr ""
+
+#: includes/class-admin-log.php:40
+msgid "Reason"
+msgstr ""
+
+#: includes/class-admin-log.php:42
+msgid "Nothing yet."
+msgstr ""
+
+#: includes/class-admin-log.php:73
+msgid "Not spam"
+msgstr ""
+
+#: includes/class-admin-log.php:85
 msgid "Spam"
 msgstr ""
 
-#: includes/class-admin.php:35
+#: includes/class-admin-log.php:86
 msgid "Good"
 msgstr ""
 
-#: includes/class-admin.php:36
+#: includes/class-admin-log.php:87
 msgid "Not checked"
 msgstr ""
 
-#: includes/class-admin.php:37
+#: includes/class-admin-log.php:88
 msgid "Released"
 msgstr ""
 
-#: includes/class-admin.php:38
+#: includes/class-admin-log.php:89
 msgid "Refused"
 msgstr ""
 
+#: includes/class-admin-log.php:98
+msgid "Bot check"
+msgstr ""
+
+#: includes/class-admin-log.php:99
+msgid "Fixed rule"
+msgstr ""
+
 #. translators: %s: email address
-#: includes/class-admin.php:46
+#: includes/class-admin-log.php:107
 msgid "Newsletter: %s"
 msgstr ""
 
 #. translators: %s: email address
-#: includes/class-admin.php:50
+#: includes/class-admin-log.php:109
 msgid "Registration: %s"
 msgstr ""
 
-#: includes/class-admin.php:53
+#: includes/class-admin-log.php:110
 msgid "Login page"
 msgstr ""
 
 #. translators: %d: comment number
-#: includes/class-admin.php:57
+#: includes/class-admin-log.php:112
 msgid "Comment %d"
 msgstr ""
 
 #. translators: %d: comment number
-#: includes/class-admin.php:57
+#: includes/class-admin-log.php:112
 msgid "Comment"
 msgstr ""
 
 #. translators: %d: entry number
-#: includes/class-admin.php:63
+#: includes/class-admin-log.php:123
 msgid "Entry %d"
 msgstr ""
 
 #. translators: %d: form number
-#: includes/class-admin.php:66
+#: includes/class-admin-log.php:126
 msgid "Form %d"
 msgstr ""
 
-#: includes/class-admin.php:71
-msgid "Bot check"
-msgstr ""
-
-#: includes/class-admin.php:71
-msgid "Fixed rule"
-msgstr ""
-
-#: includes/class-admin.php:82
-msgid "Access denied."
-msgstr ""
-
 #. translators: %s: HTTP status code
-#: includes/class-admin.php:98
+#: includes/class-admin-models.php:23
 msgid "Request failed (HTTP %s)."
 msgstr ""
 
 #. translators: %s: model name
-#: includes/class-admin.php:100
-#: includes/class-admin.php:393
+#: includes/class-admin-models.php:25
+#: includes/class-admin-settings.php:218
 msgid "Automatic: %s"
 msgstr ""
 
 #. translators: %s: model name
-#: includes/class-admin.php:101
-#: includes/class-admin.php:393
+#: includes/class-admin-models.php:26
+#: includes/class-admin-settings.php:218
 msgid "— Select a model —"
 msgstr ""
 
-#: includes/class-admin.php:102
-#: includes/class-admin.php:395
+#: includes/class-admin-models.php:27
+#: includes/class-admin-settings.php:220
 msgid "Enter manually…"
 msgstr ""
 
-#: includes/class-admin.php:103
+#: includes/class-admin-models.php:28
 msgid "Fetching models…"
 msgstr ""
 
 #. translators: %s: number of models
-#: includes/class-admin.php:105
+#: includes/class-admin-models.php:30
 msgid "%s models fetched."
 msgstr ""
 
-#: includes/class-admin.php:106
+#: includes/class-admin-models.php:31
 msgid "Testing model…"
 msgstr ""
 
-#: includes/class-admin.php:115
-msgid "Access denied. Reload the page."
-msgstr ""
-
-#: includes/class-admin.php:143
+#: includes/class-admin-models.php:53
 msgid "Provider, key or model is missing."
 msgstr ""
 
-#: includes/class-admin.php:148
+#: includes/class-admin-models.php:58
 msgid "Test failed."
 msgstr ""
 
-#: includes/class-admin.php:151
+#: includes/class-admin-models.php:61
 msgid "The model responds, but does not recognize an obvious spam message. Choose another model."
 msgstr ""
 
 #. translators: 1: model name, 2: number of seconds
-#: includes/class-admin.php:155
+#: includes/class-admin-models.php:65
 msgid "%1$s works: spam message recognized in %2$s seconds."
 msgstr ""
 
-#: includes/class-admin.php:240
-msgid "Settings saved."
+#: includes/class-admin-models.php:75
+msgid "Access denied. Reload the page."
 msgstr ""
 
-#: includes/class-admin.php:241
-msgid "Not saved: enter a valid https address for the API."
+#: includes/class-admin-settings.php:82
+#: includes/class-admin.php:32
+#: includes/class-admin.php:54
+msgid "Settings"
 msgstr ""
 
-#: includes/class-admin.php:242
-msgid "Released. Emails that were held back have been sent; a comment is waiting for your approval, and a refused visitor can register again."
+#: includes/class-admin-settings.php:87
+msgid "What is checked"
 msgstr ""
 
-#: includes/class-admin.php:243
-msgid "Release failed. The entry may have been deleted or changed."
+#: includes/class-admin-settings.php:99
+msgid "Log"
 msgstr ""
 
-#: includes/class-admin.php:267
-msgid "Only the fixed rules work now. The AI check starts once you save the settings below; from then on, submitted text is sent to the provider you choose."
+#: includes/class-admin-settings.php:101
+msgid "Keep log"
 msgstr ""
 
-#. translators: %s: API provider
-#: includes/class-admin.php:271
-msgid "There is no key or model for %s. Only the fixed rules work now."
+#: includes/class-admin-settings.php:102
+msgid "days"
 msgstr ""
 
-#: includes/class-admin.php:275
-msgid "Verdicts"
+#: includes/class-admin-settings.php:105
+msgid "Save"
 msgstr ""
 
-#: includes/class-admin.php:277
-msgid "All"
-msgstr ""
-
-#: includes/class-admin.php:282
-msgid "Date"
-msgstr ""
-
-#: includes/class-admin.php:282
-msgid "Source"
-msgstr ""
-
-#: includes/class-admin.php:282
-msgid "Verdict"
-msgstr ""
-
-#: includes/class-admin.php:282
-msgid "By"
-msgstr ""
-
-#: includes/class-admin.php:282
-msgid "Confidence"
-msgstr ""
-
-#: includes/class-admin.php:282
-msgid "Reason"
-msgstr ""
-
-#: includes/class-admin.php:285
-msgid "Nothing yet."
-msgstr ""
-
-#: includes/class-admin.php:307
-msgid "Not spam"
-msgstr ""
-
-#: includes/class-admin.php:321
+#: includes/class-admin-settings.php:126
 msgid "Contact forms"
 msgstr ""
 
-#: includes/class-admin.php:322
-#: includes/class-admin.php:340
-#: includes/class-admin.php:345
-#: includes/class-admin.php:350
+#: includes/class-admin-settings.php:127
+#: includes/class-admin-settings.php:151
+#: includes/class-admin-settings.php:156
+#: includes/class-admin-settings.php:161
 msgid "Check"
 msgstr ""
 
-#: includes/class-admin.php:323
+#: includes/class-admin-settings.php:128
 msgid "Also with AI (subject and message, without name and email address)"
 msgstr ""
 
-#: includes/class-admin.php:334
+#: includes/class-admin-settings.php:139
 msgid "Only forms with a message field are checked."
 msgstr ""
 
 #. translators: %s: list of plugins
-#: includes/class-admin.php:336
+#: includes/class-admin-settings.php:141
 msgid "No supported form plugin is active. Supported: %s."
 msgstr ""
 
-#: includes/class-admin.php:339
+#: includes/class-admin-settings.php:150
 msgid "Comments"
 msgstr ""
 
-#: includes/class-admin.php:341
+#: includes/class-admin-settings.php:152
 msgid "Also with AI (comment and website, without name and email address)"
 msgstr ""
 
-#: includes/class-admin.php:342
+#: includes/class-admin-settings.php:153
 msgid "WordPress comments and product reviews. Comments by users who can write posts are not checked."
 msgstr ""
 
-#: includes/class-admin.php:344
+#: includes/class-admin-settings.php:155
 msgid "Newsletter"
 msgstr ""
 
-#: includes/class-admin.php:346
+#: includes/class-admin-settings.php:157
 msgid "Also with AI (this sends the email address to the model)"
 msgstr ""
 
-#: includes/class-admin.php:347
+#: includes/class-admin-settings.php:158
 msgid "Subscribe2 is not active on this site."
 msgstr ""
 
-#: includes/class-admin.php:349
+#: includes/class-admin-settings.php:160
 msgid "Registrations"
 msgstr ""
 
-#: includes/class-admin.php:351
+#: includes/class-admin-settings.php:162
 msgid "Also with AI (this sends the username and email address to the model)"
 msgstr ""
 
-#: includes/class-admin.php:352
+#: includes/class-admin-settings.php:163
 msgid "New accounts in WordPress and on the account page of WooCommerce. Accounts created at the checkout are not checked."
 msgstr ""
 
-#: includes/class-admin.php:354
+#: includes/class-admin-settings.php:171
 msgid "Known spammers"
 msgstr ""
 
-#: includes/class-admin.php:355
+#: includes/class-admin-settings.php:172
 msgid "Refuse addresses that are known at Stop Forum Spam"
 msgstr ""
 
-#: includes/class-admin.php:356
+#: includes/class-admin-settings.php:173
 msgid "Saves AI checks. When a visitor sends something, the IP address goes to stopforumspam.com, and for registrations also a hash of the email address. Ordinary visits are not checked."
 msgstr ""
 
-#: includes/class-admin.php:357
+#: includes/class-admin-settings.php:174
 msgid "IP addresses that are never refused, one per line"
 msgstr ""
 
-#: includes/class-admin.php:360
+#: includes/class-admin-settings.php:177
 msgid "Bots"
 msgstr ""
 
-#: includes/class-admin.php:361
+#: includes/class-admin-settings.php:178
 msgid "Invisible check on the comment and registration forms"
 msgstr ""
 
-#: includes/class-admin.php:362
+#: includes/class-admin-settings.php:179
 msgid "Refuse bots and known spammers on the login page"
 msgstr ""
 
-#: includes/class-admin.php:363
+#: includes/class-admin-settings.php:180
 msgid "Block XML-RPC, which bots use to guess passwords"
 msgstr ""
 
-#: includes/class-admin.php:364
+#: includes/class-admin-settings.php:181
 msgid "Visitors notice nothing, but need JavaScript. Empty your page cache after turning this on. Without XML-RPC, Jetpack keeps working, but the WordPress app and some other services may not."
 msgstr ""
 
-#: includes/class-admin.php:366
-msgid "About this site"
-msgstr ""
-
-#: includes/class-admin.php:368
-msgid "Helps the AI tell customer questions from advertising. Empty: the website context of AI Translate."
-msgstr ""
-
-#: includes/class-admin.php:370
-msgid "Threshold"
-msgstr ""
-
-#: includes/class-admin.php:372
-msgid "How certain the AI must be at minimum. For the newsletter this is always at least 90%."
-msgstr ""
-
-#: includes/class-admin.php:374
+#: includes/class-admin-settings.php:190
 msgid "API provider"
 msgstr ""
 
-#: includes/class-admin.php:381
+#: includes/class-admin-settings.php:197
 msgid "API address"
 msgstr ""
 
-#: includes/class-admin.php:383
+#: includes/class-admin-settings.php:199
 msgid "Requests only go to providers that do not retain any data (ZDR)."
 msgstr ""
 
-#: includes/class-admin.php:384
+#: includes/class-admin-settings.php:200
 msgid "Note: zero data retention is not enforced here. Check the terms; messages and newsletter addresses are sent to this provider."
 msgstr ""
 
-#: includes/class-admin.php:386
+#: includes/class-admin-settings.php:202
 msgid "API key"
 msgstr ""
 
-#: includes/class-admin.php:388
+#: includes/class-admin-settings.php:204
 msgid "Delete saved key"
 msgstr ""
 
-#: includes/class-admin.php:389
+#: includes/class-admin-settings.php:205
 msgid "Empty: the key saved earlier for this provider, or else the one from AI Translate."
 msgstr ""
 
-#: includes/class-admin.php:391
+#: includes/class-admin-settings.php:216
 msgid "Model"
 msgstr ""
 
-#: includes/class-admin.php:397
+#: includes/class-admin-settings.php:222
 msgid "Fetch models"
 msgstr ""
 
-#: includes/class-admin.php:398
+#: includes/class-admin-settings.php:223
 msgid "Test model"
 msgstr ""
 
-#: includes/class-admin.php:399
+#: includes/class-admin-settings.php:224
 msgid "Model name"
 msgstr ""
 
-#: includes/class-admin.php:401
+#: includes/class-admin-settings.php:226
 msgid "Automatic follows the model AI Translate uses for this provider. Prices are per million tokens."
 msgstr ""
 
-#: includes/class-admin.php:403
+#: includes/class-admin-settings.php:234
+msgid "About this site"
+msgstr ""
+
+#: includes/class-admin-settings.php:236
+msgid "Helps the AI tell customer questions from advertising. Empty: the website context of AI Translate."
+msgstr ""
+
+#: includes/class-admin-settings.php:238
+msgid "Threshold"
+msgstr ""
+
+#: includes/class-admin-settings.php:240
+msgid "How certain the AI must be at minimum. For the newsletter this is always at least 90%."
+msgstr ""
+
+#: includes/class-admin-settings.php:242
 msgid "AI checks per day"
 msgstr ""
 
-#: includes/class-admin.php:405
+#: includes/class-admin-settings.php:244
 msgid "Beyond this number, entries are simply let through."
 msgstr ""
 
-#: includes/class-admin.php:407
-msgid "Keep log"
+#: includes/class-admin.php:74
+msgid "Access denied."
 msgstr ""
 
-#: includes/class-admin.php:408
-msgid "days"
+#: includes/class-admin.php:83
+msgid "Settings saved."
 msgstr ""
 
-#: includes/class-admin.php:411
-msgid "Save"
+#: includes/class-admin.php:84
+msgid "Not saved: enter a valid https address for the API."
+msgstr ""
+
+#: includes/class-admin.php:85
+msgid "Released. Emails that were held back have been sent; a comment is waiting for your approval, and a refused visitor can register again."
+msgstr ""
+
+#: includes/class-admin.php:86
+msgid "Release failed. The entry may have been deleted or changed."
+msgstr ""
+
+#: includes/class-admin.php:94
+msgid "Only the fixed rules work now. The AI check starts once you save the settings; from then on, submitted text is sent to the provider you choose."
+msgstr ""
+
+#. translators: %s: API provider
+#: includes/class-admin.php:97
+msgid "There is no key or model for %s. Only the fixed rules work now."
 msgstr ""
 
 #: includes/class-guard.php:58
@@ -512,10 +517,14 @@ msgstr ""
 msgid "($%1$s in / $%2$s out)"
 msgstr ""
 
-#: includes/integrations/class-registrations.php:46
+#: includes/integrations/class-formidable.php:44
+msgid "Spam filter"
+msgstr ""
+
+#: includes/integrations/class-registrations.php:44
 msgid "Registration refused. Turn on JavaScript, reload this page and try again."
 msgstr ""
 
-#: includes/integrations/class-registrations.php:47
+#: includes/integrations/class-registrations.php:45
 msgid "Registration refused: this looks like spam. If that is wrong, contact the owner of this site."
 msgstr ""
