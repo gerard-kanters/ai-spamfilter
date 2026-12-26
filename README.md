@@ -6,7 +6,7 @@
 - Requires at least: 6.2
 - Tested up to: 7.2
 - Requires PHP: 8.1
-- Stable tag: 1.6.1
+- Stable tag: 1.7.0
 - License: GPLv2 or later
 - License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,10 @@ The integrations with Gravity Forms and Elementor Pro follow their documented ho
 * **Invisible check:** a script and a hidden field on the comment and registration forms of WordPress stop simple bots. Form plugins have their own.
 * **Login page** (off by default): refuses bots and known spam addresses before the password is checked. Locked out? Add `define('AI_SPAMFILTER_NO_LOGIN_CHECK', true);` to wp-config.php.
 * **XML-RPC** (off by default): blocks `xmlrpc.php`, except for Jetpack.
+
+### Cleaning up
+
+On the Verdicts tab you can delete the selected verdicts or all spam at once. A spam entry or comment is then also permanently deleted from the form plugin or the comments, unless it is no longer marked as spam there.
 
 ### Good to know
 
@@ -111,7 +115,7 @@ Mention the processing by both services in your privacy statement.
 ## Installation
 
 1. Upload the zip file under Plugins > Add New > Upload Plugin and activate the plugin.
-2. Go to AI Spamfilter > Settings.
+2. Go to AI Spamfilter in the sidebar.
 3. Choose an API provider. With WordPress 7.0 or later you can use the keys under Settings > Connectors; for other providers, enter an API key.
 4. Fetch the models, pick one and test it.
 5. Save. The AI check starts only after you have saved.
@@ -139,6 +143,11 @@ From [disposable-email-domains](https://github.com/disposable-email-domains/disp
 The settings and the log are removed, including emails that are still held back.
 
 ## Changelog
+
+### 1.7.0
+
+* Deletes selected verdicts or all spam at once, including the spam entries themselves.
+* Shows the settings and the verdicts as two tabs on one page.
 
 ### 1.6.1
 

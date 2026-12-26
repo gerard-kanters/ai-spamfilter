@@ -88,4 +88,9 @@ class ContactForm7 extends Integration
     {
         return admin_url('admin.php?page=flamingo_inbound&action=edit&post=' . (int) $row->object_id);
     }
+
+    public static function delete_spam(object $row): void
+    {
+        self::delete_post($row, 'flamingo_inbound', 'flamingo-spam');
+    }
 }

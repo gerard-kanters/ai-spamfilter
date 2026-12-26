@@ -192,4 +192,18 @@ class FluentForms extends Integration
         do_action('fluentform/submission_inserted', (int) $entry->id, json_decode($entry->response, true), $form);
         return true;
     }
+
+    public static function delete_spam(object $row): void
+    {
+        global $wpdb;
+        $service = '\FluentForm\App\Services\Submission\SubmissionService';
+        if (!class_exists($service)) {
+            return;
+        }
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Tabel van Fluent Forms.
+        $formId = (int) $wpdb->get_var($wpdb->prepare("SELECT form_id FROM %i WHERE id = %d AND status = 'spam'", $wpdb->prefix . 'fluentform_submissions', $row->object_id));
+        if ($formId) {
+            (new $service())->deleteEntries([(int) $row->object_id], $formId);
+        }
+    }
 }

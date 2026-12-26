@@ -107,4 +107,11 @@ class Formidable extends Integration
     {
         return admin_url('admin.php?page=formidable-entries&frm_action=show&id=' . (int) $row->object_id);
     }
+
+    public static function delete_spam(object $row): void
+    {
+        if (class_exists('\FrmSpamEntriesHelper') && \FrmSpamEntriesHelper::is_spam(\FrmEntry::getOne((int) $row->object_id))) {
+            \FrmEntry::destroy((int) $row->object_id);
+        }
+    }
 }

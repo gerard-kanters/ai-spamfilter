@@ -6,7 +6,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-/** Beheerpagina AI Spamfilter > Instellingen. */
+/** Tabblad Instellingen. */
 class AdminSettings
 {
     private const CHECKBOXES = [
@@ -19,10 +19,10 @@ class AdminSettings
         Admin::guard('ai_spamfilter_save');
         $new = self::from_post(wp_unslash($_POST), settings()); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- guard() controleert de nonce.
         if ($new === null) {
-            Admin::redirect(Admin::SETTINGS_PAGE, 'adres');
+            Admin::redirect(Admin::SETTINGS_TAB, 'adres');
         }
         update_option(OPTION, $new, false);
-        Admin::redirect(Admin::SETTINGS_PAGE, 'opgeslagen');
+        Admin::redirect(Admin::SETTINGS_TAB, 'opgeslagen');
     }
 
     /** @return array|null De nieuwe instellingen, of null als het adres van de eigen API niet klopt. */
@@ -78,33 +78,29 @@ class AdminSettings
     {
         $s = settings();
         ?>
-        <div class="wrap">
-            <h1><?php esc_html_e('Settings', 'ai-spamfilter'); ?></h1>
-            <?php Admin::notices(); ?>
-            <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
-                <input type="hidden" name="action" value="ai_spamfilter_save">
-                <?php wp_nonce_field('ai_spamfilter_save'); ?>
-                <h2><?php esc_html_e('What is checked', 'ai-spamfilter'); ?></h2>
-                <table class="form-table" role="presentation">
-                    <?php self::render_forms($s); ?>
-                    <?php self::render_sources($s); ?>
-                    <?php self::render_visitors($s); ?>
-                </table>
-                <h2>AI</h2>
-                <table class="form-table" role="presentation">
-                    <?php self::render_provider($s, Providers::config()); ?>
-                    <?php self::render_model($s, Providers::config()); ?>
-                    <?php self::render_judgement($s); ?>
-                </table>
-                <h2><?php esc_html_e('Log', 'ai-spamfilter'); ?></h2>
-                <table class="form-table" role="presentation">
-                    <tr><th><label for="ais-days"><?php esc_html_e('Keep log', 'ai-spamfilter'); ?></label></th><td>
-                        <input id="ais-days" type="number" name="retention_days" min="1" value="<?php echo (int) $s['retention_days']; ?>"> <?php esc_html_e('days', 'ai-spamfilter'); ?>
-                    </td></tr>
-                </table>
-                <?php submit_button(__('Save', 'ai-spamfilter')); ?>
-            </form>
-        </div>
+        <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
+            <input type="hidden" name="action" value="ai_spamfilter_save">
+            <?php wp_nonce_field('ai_spamfilter_save'); ?>
+            <h2><?php esc_html_e('What is checked', 'ai-spamfilter'); ?></h2>
+            <table class="form-table" role="presentation">
+                <?php self::render_forms($s); ?>
+                <?php self::render_sources($s); ?>
+                <?php self::render_visitors($s); ?>
+            </table>
+            <h2>AI</h2>
+            <table class="form-table" role="presentation">
+                <?php self::render_provider($s, Providers::config()); ?>
+                <?php self::render_model($s, Providers::config()); ?>
+                <?php self::render_judgement($s); ?>
+            </table>
+            <h2><?php esc_html_e('Log', 'ai-spamfilter'); ?></h2>
+            <table class="form-table" role="presentation">
+                <tr><th><label for="ais-days"><?php esc_html_e('Keep log', 'ai-spamfilter'); ?></label></th><td>
+                    <input id="ais-days" type="number" name="retention_days" min="1" value="<?php echo (int) $s['retention_days']; ?>"> <?php esc_html_e('days', 'ai-spamfilter'); ?>
+                </td></tr>
+            </table>
+            <?php submit_button(__('Save', 'ai-spamfilter')); ?>
+        </form>
         <?php
     }
 

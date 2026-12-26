@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: AI Spamfilter 1.6.1\n"
+"Project-Id-Version: AI Spamfilter 1.7.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ai-spamfilter\n"
-"POT-Creation-Date: 2026-12-26T12:59:52+00:00\n"
+"POT-Creation-Date: 2026-12-26T13:06:35+00:00\n"
 "Language: nl_NL\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -30,11 +30,11 @@ msgstr ""
 msgid "https://netcare.nl/"
 msgstr ""
 
-msgid "Verdicts"
-msgstr "Beoordelingen"
-
 msgid "All"
 msgstr "Alles"
+
+msgid "Select all"
+msgstr "Alles selecteren"
 
 msgid "Date"
 msgstr "Datum"
@@ -56,6 +56,16 @@ msgstr "Reden"
 
 msgid "Nothing yet."
 msgstr "Nog niets."
+
+msgid "This cannot be undone. Spam is also permanently deleted from the form plugin or the comments."
+msgstr "Dit kan niet ongedaan worden gemaakt. Spam wordt ook definitief verwijderd uit de formulierplugin of de reacties."
+
+msgid "Delete selected"
+msgstr "Selectie verwijderen"
+
+#. translators: %s: number of entries
+msgid "Delete all spam (%s)"
+msgstr "Alle spam verwijderen (%s)"
 
 msgid "Not spam"
 msgstr "Geen spam"
@@ -148,9 +158,6 @@ msgstr "%1$s werkt: spambericht herkend in %2$s seconden."
 
 msgid "Access denied. Reload the page."
 msgstr "Geen toegang. Laad de pagina opnieuw."
-
-msgid "Settings"
-msgstr "Instellingen"
 
 msgid "What is checked"
 msgstr "Wat wordt gecontroleerd"
@@ -291,6 +298,12 @@ msgstr "AI-controles per dag"
 msgid "Beyond this number, entries are simply let through."
 msgstr "Daarboven worden inzendingen gewoon doorgelaten."
 
+msgid "Settings"
+msgstr "Instellingen"
+
+msgid "Verdicts"
+msgstr "Beoordelingen"
+
 msgid "Access denied."
 msgstr "Geen toegang."
 
@@ -305,6 +318,12 @@ msgstr "Vrijgegeven. Vastgehouden mails zijn verstuurd, een reactie wacht op je 
 
 msgid "Release failed. The entry may have been deleted or changed."
 msgstr "Vrijgeven is niet gelukt. Mogelijk is de inzending al verwijderd of aangepast."
+
+#. translators: %s: number of verdicts
+msgid "%s verdict deleted."
+msgid_plural "%s verdicts deleted."
+msgstr[0] "%s beoordeling verwijderd."
+msgstr[1] "%s beoordelingen verwijderd."
 
 msgid "Only the fixed rules work now. The AI check starts once you save the settings; from then on, submitted text is sent to the provider you choose."
 msgstr "Nu werken alleen de vaste regels. De AI-controle begint zodra je de instellingen opslaat; vanaf dan gaat ingezonden tekst naar de provider die je kiest."

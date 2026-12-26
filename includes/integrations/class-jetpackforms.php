@@ -76,4 +76,9 @@ class JetpackForms extends Integration
     {
         return admin_url('admin.php?page=jetpack-forms-admin');
     }
+
+    public static function delete_spam(object $row): void
+    {
+        self::delete_post($row, 'feedback', 'spam');
+    }
 }

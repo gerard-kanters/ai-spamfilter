@@ -85,4 +85,11 @@ class Forminator extends Integration
     {
         return admin_url('admin.php?page=forminator-entries&form_type=forminator_forms&form_id=' . (int) $row->form_id);
     }
+
+    public static function delete_spam(object $row): void
+    {
+        if (class_exists('\Forminator_Form_Entry_Model') && (new \Forminator_Form_Entry_Model((int) $row->object_id))->status === 'spam') {
+            \Forminator_API::delete_entry((int) $row->form_id, (int) $row->object_id);
+        }
+    }
 }

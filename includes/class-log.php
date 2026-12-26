@@ -94,6 +94,18 @@ class Log
         return $wpdb->get_row($wpdb->prepare('SELECT * FROM %i WHERE id = %d', self::table(), $id)) ?: null;
     }
 
+    public static function delete(int $id): void
+    {
+        global $wpdb;
+        $wpdb->delete(self::table(), ['id' => $id]);
+    }
+
+    public static function count(string $verdict): int
+    {
+        global $wpdb;
+        return (int) $wpdb->get_var($wpdb->prepare('SELECT COUNT(*) FROM %i WHERE verdict = %s', self::table(), $verdict));
+    }
+
     /** @return object[] */
     public static function latest(string $verdict, int $limit = 100): array
     {

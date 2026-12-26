@@ -6,13 +6,12 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-/** Het menu in de zijbalk en wat beide beheerpagina's delen. */
+/** De beheerpagina in de zijbalk, met twee tabbladen, en wat die delen. */
 class Admin
 {
-    public const LOG_PAGE = 'ai-spamfilter';
-    public const SETTINGS_PAGE = 'ai-spamfilter-settings';
-
-    private static string $settingsHook = '';
+    private const PAGE = 'ai-spamfilter';
+    public const SETTINGS_TAB = 'settings';
+    public const LOG_TAB = 'verdicts';
 
     public static function register(): void
     {
@@ -20,6 +19,7 @@ class Admin
         add_action('admin_enqueue_scripts', [self::class, 'enqueue']);
         add_filter('plugin_action_links_' . plugin_basename(dirname(__DIR__) . '/ai-spamfilter.php'), [self::class, 'add_action_link']);
         add_action('admin_post_ai_spamfilter_release', [AdminLog::class, 'release']);
+        add_action('admin_post_ai_spamfilter_delete', [AdminLog::class, 'delete']);
         add_action('admin_post_ai_spamfilter_save', [AdminSettings::class, 'save']);
         add_action('wp_ajax_ai_spamfilter_models', [AdminModels::class, 'fetch']);
         add_action('wp_ajax_ai_spamfilter_test', [AdminModels::class, 'test']);
@@ -28,42 +28,58 @@ class Admin
     public static function add_menu(): void
     {
         $name = __('AI Spamfilter', 'ai-spamfilter');
-        $log = __('Verdicts', 'ai-spamfilter');
-        $settings = __('Settings', 'ai-spamfilter');
-        add_menu_page($name, $name, 'manage_options', self::LOG_PAGE, [AdminLog::class, 'render'], 'dashicons-shield', 101);
-        add_submenu_page(self::LOG_PAGE, $name . ': ' . $log, $log, 'manage_options', self::LOG_PAGE, [AdminLog::class, 'render']);
-        self::$settingsHook = (string) add_submenu_page(
-            self::LOG_PAGE,
-            $name . ': ' . $settings,
-            $settings,
-            'manage_options',
-            self::SETTINGS_PAGE,
-            [AdminSettings::class, 'render']
-        );
+        add_menu_page($name, $name, 'manage_options', self::PAGE, [self::class, 'render'], 'dashicons-shield', 101);
+    }
+
+    private static function current_tab(): string
+    {
+        $tab = sanitize_key($_GET['tab'] ?? ''); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- alleen weergave.
+        return $tab === self::LOG_TAB ? self::LOG_TAB : self::SETTINGS_TAB;
+    }
+
+    public static function render(): void
+    {
+        $current = self::current_tab();
+        $tabs = [
+            self::SETTINGS_TAB => __('Settings', 'ai-spamfilter'),
+            self::LOG_TAB      => __('Verdicts', 'ai-spamfilter'),
+        ];
+        ?>
+        <div class="wrap">
+            <h1><?php esc_html_e('AI Spamfilter', 'ai-spamfilter'); ?></h1>
+            <nav class="nav-tab-wrapper">
+                <?php foreach ($tabs as $tab => $label) : ?>
+                    <a class="nav-tab<?php echo $tab === $current ? ' nav-tab-active' : ''; ?>" href="<?php echo esc_url(self::url($tab)); ?>"<?php echo $tab === $current ? ' aria-current="page"' : ''; ?>><?php echo esc_html($label); ?></a>
+                <?php endforeach; ?>
+            </nav>
+            <?php self::notices(); ?>
+            <?php $current === self::LOG_TAB ? AdminLog::render() : AdminSettings::render(); ?>
+        </div>
+        <?php
     }
 
     public static function enqueue(string $hook): void
     {
-        if ($hook === self::$settingsHook) {
+        if ($hook === 'toplevel_page_' . self::PAGE && self::current_tab() === self::SETTINGS_TAB) {
             AdminModels::enqueue();
         }
     }
 
     public static function add_action_link(array $links): array
     {
-        array_unshift($links, '<a href="' . esc_url(self::url(self::SETTINGS_PAGE)) . '">' . esc_html__('Settings', 'ai-spamfilter') . '</a>');
+        array_unshift($links, '<a href="' . esc_url(self::url(self::SETTINGS_TAB)) . '">' . esc_html__('Settings', 'ai-spamfilter') . '</a>');
         return $links;
     }
 
-    public static function url(string $page, array $args = []): string
+    public static function url(string $tab, array $args = []): string
     {
-        return add_query_arg(['page' => $page] + $args, admin_url('admin.php'));
+        return add_query_arg(['page' => self::PAGE, 'tab' => $tab] + $args, admin_url('admin.php'));
     }
 
-    /** Terug naar de pagina, met een melding uit notices(). */
-    public static function redirect(string $page, string $notice): never
+    /** Terug naar het tabblad, met een melding uit notices(). */
+    public static function redirect(string $tab, string $notice, array $args = []): never
     {
-        wp_safe_redirect(self::url($page, ['melding' => $notice]));
+        wp_safe_redirect(self::url($tab, ['melding' => $notice] + $args));
         exit;
     }
 
@@ -77,15 +93,20 @@ class Admin
     }
 
     /** Resultaat van de vorige handeling, en een waarschuwing als de AI nog niet werkt. */
-    public static function notices(): void
+    private static function notices(): void
     {
+        // phpcs:disable WordPress.Security.NonceVerification.Recommended -- alleen weergave.
+        $notice = sanitize_key($_GET['melding'] ?? '');
+        $count = absint($_GET['aantal'] ?? 0);
+        // phpcs:enable
         $messages = [
             'opgeslagen'  => ['success', __('Settings saved.', 'ai-spamfilter')],
             'adres'       => ['error', __('Not saved: enter a valid https address for the API.', 'ai-spamfilter')],
             'vrijgegeven' => ['success', __('Released. Emails that were held back have been sent; a comment is waiting for your approval, and a refused visitor can register again.', 'ai-spamfilter')],
             'mislukt'     => ['error', __('Release failed. The entry may have been deleted or changed.', 'ai-spamfilter')],
+            /* translators: %s: number of verdicts */
+            'verwijderd'  => ['success', sprintf(_n('%s verdict deleted.', '%s verdicts deleted.', $count, 'ai-spamfilter'), number_format_i18n($count))],
         ];
-        $notice = sanitize_key($_GET['melding'] ?? ''); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- alleen weergave.
         if (isset($messages[$notice])) {
             self::notice(...$messages[$notice]);
         }

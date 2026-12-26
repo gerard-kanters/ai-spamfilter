@@ -154,4 +154,11 @@ class Comments
     {
         return admin_url('comment.php?action=editcomment&c=' . (int) $row->object_id);
     }
+
+    public static function delete_spam(object $row): void
+    {
+        if (wp_get_comment_status((int) $row->object_id) === 'spam') {
+            wp_delete_comment((int) $row->object_id, true);
+        }
+    }
 }

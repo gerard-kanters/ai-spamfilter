@@ -82,4 +82,9 @@ class NinjaForms extends Integration
     {
         return admin_url('admin.php?page=nf-submissions');
     }
+
+    public static function delete_spam(object $row): void
+    {
+        self::delete_post($row, 'nf_sub', 'trash');
+    }
 }

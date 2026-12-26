@@ -79,4 +79,12 @@ class GravityForms extends Integration
     {
         return admin_url('admin.php?page=gf_entries&view=entry&id=' . (int) $row->form_id . '&lid=' . (int) $row->object_id);
     }
+
+    public static function delete_spam(object $row): void
+    {
+        $entry = self::active() ? \GFAPI::get_entry((int) $row->object_id) : null;
+        if (is_array($entry) && ($entry['status'] ?? '') === 'spam') {
+            \GFAPI::delete_entry((int) $row->object_id);
+        }
+    }
 }

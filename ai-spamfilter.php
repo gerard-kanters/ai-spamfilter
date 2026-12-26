@@ -2,7 +2,7 @@
 /**
  * Plugin Name: AI Spamfilter
  * Description: Checks contact forms (Contact Form 7, WPForms, Fluent Forms and others), comments, registrations and newsletter sign-ups with fixed rules, known spam addresses and AI. Keeps bots off the login page. Spam from forms is set aside instead of refused.
- * Version: 1.6.1
+ * Version: 1.7.0
  * Plugin URI: https://github.com/gerard-kanters/ai-spamfilter
  * Author: NetCare
  * Author URI: https://netcare.nl/
@@ -20,7 +20,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-const VERSION = '1.6.1';
+const VERSION = '1.7.0';
 
 require_once __DIR__ . '/includes/settings.php';
 require_once __DIR__ . '/includes/setup.php';

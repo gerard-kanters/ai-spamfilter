@@ -42,6 +42,18 @@ abstract class Integration
         return true;
     }
 
+    /** Verwijder de inzending bij de plugin zelf, maar alleen als die daar nog als spam staat. */
+    public static function delete_spam(object $row): void
+    {
+    }
+
+    protected static function delete_post(object $row, string $type, string $status): void
+    {
+        if (get_post_type((int) $row->object_id) === $type && get_post_status((int) $row->object_id) === $status) {
+            wp_delete_post((int) $row->object_id, true);
+        }
+    }
+
     public static function entry_url(object $row): string
     {
         return '';
