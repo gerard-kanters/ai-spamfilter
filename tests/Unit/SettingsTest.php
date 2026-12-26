@@ -6,7 +6,7 @@ use function AiSpamfilter\with_defaults;
 
 final class SettingsTest extends TestCase
 {
-    private const DEFAULTS = ['forms' => true, 'reputation' => true, 'login' => true, 'xmlrpc' => true, 'ai_registrations' => true];
+    private const DEFAULTS = ['forms' => true, 'reputation' => true, 'login' => true, 'xmlrpc' => true];
 
     public function test_new_site_has_everything_on(): void
     {
@@ -18,7 +18,7 @@ final class SettingsTest extends TestCase
         $settings = with_defaults(['threshold' => 70], self::DEFAULTS);
         $this->assertTrue($settings['forms']);
         $this->assertSame(70, $settings['threshold']);
-        foreach (['reputation', 'login', 'xmlrpc', 'ai_registrations'] as $name) {
+        foreach (['reputation', 'login', 'xmlrpc'] as $name) {
             $this->assertFalse($settings[$name], $name);
         }
     }

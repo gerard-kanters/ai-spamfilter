@@ -9,7 +9,7 @@ if (!defined('ABSPATH')) {
 const OPTION = 'ai_spamfilter';
 
 /** Kwamen later bij en stonden toen standaard uit. */
-const LATER_ADDED = ['reputation', 'login', 'xmlrpc', 'ai_registrations'];
+const LATER_ADDED = ['reputation', 'login', 'xmlrpc'];
 
 /** Of de beheerder de instellingen heeft opgeslagen. Tot dat moment gaat er niets naar buiten. */
 function is_configured(): bool
@@ -18,7 +18,7 @@ function is_configured(): bool
 }
 
 /**
- * Alles staat standaard aan. Alleen een site die al eerder is ingesteld, krijgt er bij een update niet ongevraagd iets
+ * Bijna alles staat standaard aan. Alleen een site die al eerder is ingesteld, krijgt er bij een update niet ongevraagd iets
  * bij dat gegevens verstuurt of iemand buitensluit.
  */
 function with_defaults(mixed $saved, array $defaults): array
@@ -42,7 +42,8 @@ function settings(): array
         'trusted_ips'      => '',
         'login'            => true,
         'xmlrpc'           => true,
-        'ai_registrations' => true,
+        // Voegt weinig toe: de AI krijgt alleen een gebruikersnaam en een e-mailadres.
+        'ai_registrations' => false,
         'skip_forms'       => [],
         'ai_forms'         => true,
         'ai_comments'      => true,

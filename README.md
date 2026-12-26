@@ -6,7 +6,7 @@
 - Requires at least: 6.2
 - Tested up to: 7.2
 - Requires PHP: 8.1
-- Stable tag: 1.8.0
+- Stable tag: 1.8.1
 - License: GPLv2 or later
 - License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -79,7 +79,7 @@ If [AI Translate](https://wordpress.org/plugins/ai-translate/) is installed, its
 
 ### AI provider
 
-This plugin sends text to the AI provider that you choose on the settings page, to judge whether it is spam. Nothing is sent until you have saved the settings of this plugin and an API key is available: one you enter, one from Settings > Connectors, or one from the AI Translate plugin. You can switch off the AI check separately for forms, comments, the newsletter and registrations.
+This plugin sends text to the AI provider that you choose on the settings page, to judge whether it is spam. Nothing is sent until you have saved the settings of this plugin and an API key is available: one you enter, one from Settings > Connectors, or one from the AI Translate plugin. You can switch off the AI check separately for forms, comments and the newsletter. For registrations it is off by default, because a username and an email address give the AI little to go on.
 
 What is sent, each time a visitor submits something:
 
@@ -143,6 +143,10 @@ From [disposable-email-domains](https://github.com/disposable-email-domains/disp
 The settings and the log are removed, including emails that are still held back.
 
 ## Changelog
+
+### 1.8.1
+
+* Leaves the AI check of registrations off by default. The other checks of registrations stay on.
 
 ### 1.8.0
 
