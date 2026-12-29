@@ -124,7 +124,7 @@ Mention the processing by both services in your privacy statement.
 1. Download [ai-spamfilter.zip](https://github.com/gerard-kanters/ai-spamfilter/releases/latest/download/ai-spamfilter.zip) (the latest release).
 2. Upload the zip file under Plugins > Add New > Upload Plugin and activate the plugin.
 3. Go to AI Spamfilter in the sidebar.
-4. Choose an API provider. With WordPress 7.0 or later you can use the keys under Settings > Connectors; for other providers, enter an API key.
+4. Choose an API provider. With WordPress 7.0 or later you can use the keys under Settings > Connectors; for other providers, enter an API key. The link next to the key field takes you to the page where you request one.
 5. Fetch the models, pick one and test it.
 6. Save. The AI check and the check for known spammers start only after you have saved.
 
@@ -158,6 +158,7 @@ The settings, the examples and the log are removed, including emails that are st
 * Adds a "This is spam" button for spam that came through.
 * Adds a list of trusted senders that are always let through.
 * Can send a weekly overview by email, and a message when the AI check stops working. Off by default.
+* Shows a link to request an API key next to the key field, unless AI Translate already has a key for that provider.
 * Adds translations in French, Spanish, German, Simplified Chinese, Hindi and Japanese.
 
 ### 1.8.1

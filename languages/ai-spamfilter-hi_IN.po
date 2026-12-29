@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: AI Spamfilter 1.8.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ai-spamfilter\n"
-"POT-Creation-Date: 2026-12-26T14:01:21+00:00\n"
+"POT-Creation-Date: 2026-12-29T12:54:22+00:00\n"
 "Language: hi_IN\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -240,6 +240,9 @@ msgstr "ध्यान दें: यहाँ यह सुनिश्चि�
 
 msgid "API key"
 msgstr "API कुंजी"
+
+msgid "Request key"
+msgstr "कुंजी प्राप्त करें"
 
 msgid "Delete saved key"
 msgstr "सहेजी गई कुंजी हटाएँ"

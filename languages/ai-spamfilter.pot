@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-26T14:01:21+00:00\n"
+"POT-Creation-Date: 2026-12-29T12:54:22+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: ai-spamfilter\n"
@@ -119,18 +119,18 @@ msgstr ""
 
 #. translators: %s: model name
 #: includes/class-admin-models.php:25
-#: includes/class-admin-settings.php:230
+#: includes/class-admin-settings.php:232
 msgid "Automatic: %s"
 msgstr ""
 
 #. translators: %s: model name
 #: includes/class-admin-models.php:26
-#: includes/class-admin-settings.php:230
+#: includes/class-admin-settings.php:232
 msgid "— Select a model —"
 msgstr ""
 
 #: includes/class-admin-models.php:27
-#: includes/class-admin-settings.php:232
+#: includes/class-admin-settings.php:234
 msgid "Enter manually…"
 msgstr ""
 
@@ -328,74 +328,78 @@ msgstr ""
 msgid "API key"
 msgstr ""
 
-#: includes/class-admin-settings.php:216
+#: includes/class-admin-settings.php:217
+msgid "Request key"
+msgstr ""
+
+#: includes/class-admin-settings.php:218
 msgid "Delete saved key"
 msgstr ""
 
-#: includes/class-admin-settings.php:217
+#: includes/class-admin-settings.php:219
 msgid "Empty: the key saved earlier for this provider, or else the one from AI Translate."
 msgstr ""
 
-#: includes/class-admin-settings.php:228
+#: includes/class-admin-settings.php:230
 msgid "Model"
 msgstr ""
 
-#: includes/class-admin-settings.php:234
+#: includes/class-admin-settings.php:236
 msgid "Fetch models"
 msgstr ""
 
-#: includes/class-admin-settings.php:235
+#: includes/class-admin-settings.php:237
 msgid "Test model"
 msgstr ""
 
-#: includes/class-admin-settings.php:236
+#: includes/class-admin-settings.php:238
 msgid "Model name"
 msgstr ""
 
-#: includes/class-admin-settings.php:238
+#: includes/class-admin-settings.php:240
 msgid "Automatic follows the model AI Translate uses for this provider. Prices are per million tokens."
 msgstr ""
 
-#: includes/class-admin-settings.php:246
+#: includes/class-admin-settings.php:248
 msgid "About this site"
 msgstr ""
 
-#: includes/class-admin-settings.php:248
+#: includes/class-admin-settings.php:250
 msgid "Helps the AI tell customer questions from advertising. Empty: the website context of AI Translate."
 msgstr ""
 
-#: includes/class-admin-settings.php:250
+#: includes/class-admin-settings.php:252
 msgid "Your corrections"
 msgstr ""
 
 #. translators: %s: number of examples
-#: includes/class-admin-settings.php:254
+#: includes/class-admin-settings.php:256
 msgid "%s example"
 msgid_plural "%s examples"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-admin-settings.php:256
+#: includes/class-admin-settings.php:258
 msgid "Forget all examples"
 msgstr ""
 
-#: includes/class-admin-settings.php:257
+#: includes/class-admin-settings.php:259
 msgid "When you choose \"Not spam\" or \"This is spam\" under Verdicts, that message goes to the AI as an example with later checks, without email addresses and phone numbers. The most recent ones are kept."
 msgstr ""
 
-#: includes/class-admin-settings.php:265
+#: includes/class-admin-settings.php:267
 msgid "Threshold"
 msgstr ""
 
-#: includes/class-admin-settings.php:267
+#: includes/class-admin-settings.php:269
 msgid "How certain the AI must be at minimum. For the newsletter this is always at least 90%."
 msgstr ""
 
-#: includes/class-admin-settings.php:269
+#: includes/class-admin-settings.php:271
 msgid "AI checks per day"
 msgstr ""
 
-#: includes/class-admin-settings.php:271
+#: includes/class-admin-settings.php:273
 msgid "Beyond this number, entries are simply let through."
 msgstr ""
 
@@ -582,30 +586,30 @@ msgstr ""
 msgid "Custom API"
 msgstr ""
 
-#: includes/class-providers.php:167
+#: includes/class-providers.php:173
 msgid "Enter a valid https address for the API first."
 msgstr ""
 
-#: includes/class-providers.php:170
+#: includes/class-providers.php:176
 msgid "There is no key for this provider."
 msgstr ""
 
 #. translators: %d: HTTP status code
-#: includes/class-providers.php:179
+#: includes/class-providers.php:185
 msgid "The provider rejects the key (HTTP %d)."
 msgstr ""
 
 #. translators: %d: HTTP status code
-#: includes/class-providers.php:184
+#: includes/class-providers.php:190
 msgid "This provider does not return a list of models (HTTP %d). Enter the model manually."
 msgstr ""
 
-#: includes/class-providers.php:225
+#: includes/class-providers.php:231
 msgid "No AI provider is connected yet. Add a key under Settings > Connectors."
 msgstr ""
 
 #. translators: 1: input price, 2: output price, in dollars per million tokens
-#: includes/class-providers.php:257
+#: includes/class-providers.php:263
 msgid "($%1$s in / $%2$s out)"
 msgstr ""
 

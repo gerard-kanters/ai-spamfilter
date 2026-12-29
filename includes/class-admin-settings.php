@@ -202,7 +202,7 @@ class AdminSettings
         <tr><th><label for="ais-provider"><?php esc_html_e('API provider', 'ai-spamfilter'); ?></label></th><td>
             <select id="ais-provider" name="provider">
                 <?php foreach (Providers::available() as $id) : ?>
-                    <option value="<?php echo esc_attr($id); ?>" <?php selected($config['provider'], $id); ?>><?php echo esc_html(Providers::name($id)); ?></option>
+                    <option value="<?php echo esc_attr($id); ?>" data-key-page="<?php echo esc_url(Providers::key_page($id)); ?>" <?php selected($config['provider'], $id); ?>><?php echo esc_html(Providers::name($id)); ?></option>
                 <?php endforeach; ?>
             </select>
             <p id="ais-url-row" <?php echo $config['provider'] === 'custom' ? '' : 'hidden'; ?>>
@@ -213,6 +213,8 @@ class AdminSettings
         </td></tr>
         <tr id="ais-key-row" <?php echo $config['provider'] === 'wordpress' ? 'hidden' : ''; ?>><th><label for="ais-key"><?php esc_html_e('API key', 'ai-spamfilter'); ?></label></th><td>
             <input id="ais-key" type="password" name="api_key" class="regular-text" autocomplete="new-password">
+            <?php $keyPage = Providers::key_page($config['provider']); ?>
+            <a id="ais-key-page" href="<?php echo esc_url($keyPage); ?>" target="_blank" rel="noopener" <?php echo $keyPage === '' ? 'hidden' : ''; ?>><?php esc_html_e('Request key', 'ai-spamfilter'); ?></a>
             <?php if (!empty($s['api_keys'][$slot])) : ?><label><input id="ais-clear" type="checkbox" name="clear_key" value="1"> <?php esc_html_e('Delete saved key', 'ai-spamfilter'); ?></label><?php endif; ?>
             <p class="description"><?php esc_html_e('Empty: the key saved earlier for this provider, or else the one from AI Translate.', 'ai-spamfilter'); ?></p>
         </td></tr>

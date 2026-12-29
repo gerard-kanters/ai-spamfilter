@@ -4,7 +4,7 @@
     const $ = (id) => document.getElementById(id);
     const provider = $('ais-provider'), url = $('ais-url'), key = $('ais-key'), model = $('ais-model');
     const own = $('ais-model-own'), status = $('ais-status'), fetchButton = $('ais-fetch'), testButton = $('ais-test');
-    const text = cfg.i18n;
+    const keyPage = $('ais-key-page'), text = cfg.i18n;
     let request = 0;
 
     function show(message, ok) {
@@ -39,6 +39,8 @@
     function toggle() {
         $('ais-url-row').hidden = provider.value !== 'custom';
         $('ais-key-row').hidden = provider.value === 'wordpress';
+        keyPage.href = provider.selectedOptions[0].dataset.keyPage;
+        keyPage.hidden = !provider.selectedOptions[0].dataset.keyPage;
         own.hidden = model.value !== '__own';
         $('ais-zdr').hidden = provider.value !== 'openrouter';
         $('ais-no-zdr').hidden = provider.value === 'openrouter';

@@ -16,11 +16,11 @@ class Providers
     // phpcs:disable PluginCheck.CodeAnalysis.AIProvider.DirectIntegration -- De AI Client van WordPress is de eerste keus; deze providers zijn er voor oudere versies en voor providers zonder connector.
     public const LIST = [
         'wordpress'  => ['name' => 'WordPress', 'url' => ''],
-        'openrouter' => ['name' => 'OpenRouter', 'url' => 'https://openrouter.ai/api/v1'],
-        'openai'     => ['name' => 'OpenAI/ChatGPT', 'url' => 'https://api.openai.com/v1'],
-        'deepseek'   => ['name' => 'DeepSeek', 'url' => 'https://api.deepseek.com/v1'],
-        'groq'       => ['name' => 'Groq', 'url' => 'https://api.groq.com/openai/v1'],
-        'deepinfra'  => ['name' => 'DeepInfra', 'url' => 'https://api.deepinfra.com/v1/openai'],
+        'openrouter' => ['name' => 'OpenRouter', 'url' => 'https://openrouter.ai/api/v1', 'key_page' => 'https://openrouter.ai/settings/keys'],
+        'openai'     => ['name' => 'OpenAI/ChatGPT', 'url' => 'https://api.openai.com/v1', 'key_page' => 'https://platform.openai.com/api-keys'],
+        'deepseek'   => ['name' => 'DeepSeek', 'url' => 'https://api.deepseek.com/v1', 'key_page' => 'https://platform.deepseek.com/api_keys'],
+        'groq'       => ['name' => 'Groq', 'url' => 'https://api.groq.com/openai/v1', 'key_page' => 'https://console.groq.com/keys'],
+        'deepinfra'  => ['name' => 'DeepInfra', 'url' => 'https://api.deepinfra.com/v1/openai', 'key_page' => 'https://deepinfra.com/dash/keys'],
         'custom'     => ['name' => 'Custom API', 'url' => ''],
     ];
     // phpcs:enable PluginCheck.CodeAnalysis.AIProvider.DirectIntegration
@@ -103,6 +103,12 @@ class Providers
     public static function shared_key(string $slot): string
     {
         return (string) (Ai::ai_translate()['api_keys'][$slot] ?? '');
+    }
+
+    /** Waar je bij deze provider een sleutel aanvraagt; leeg als dat niet kan of als AI Translate er al een heeft. */
+    public static function key_page(string $provider): string
+    {
+        return self::shared_key($provider) === '' ? (self::LIST[$provider]['key_page'] ?? '') : '';
     }
 
     public static function shared_model(string $provider, string $slot): string
