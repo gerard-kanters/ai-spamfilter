@@ -56,12 +56,12 @@ class Report
     private static function send_alert(object $row): bool
     {
         return self::send(
-            __('The AI check does not work', 'ai-spamfilter'),
+            __('The AI check does not work', 'no-more-spam'),
             [
-                __('The last AI checks failed. Messages are now only checked with the fixed rules, so more spam may come through.', 'ai-spamfilter'),
+                __('The last AI checks failed. Messages are now only checked with the fixed rules, so more spam may come through.', 'no-more-spam'),
                 /* translators: %s: error message */
-                sprintf(__('Error: %s', 'ai-spamfilter'), Log::reason_label($row->reason)),
-                __('Check the key, the credit and the model:', 'ai-spamfilter') . "\n" . self::url('settings'),
+                sprintf(__('Error: %s', 'no-more-spam'), Log::reason_label($row->reason)),
+                __('Check the key, the credit and the model:', 'no-more-spam') . "\n" . self::url('settings'),
             ]
         );
     }
@@ -73,16 +73,16 @@ class Report
         foreach (Log::verdict_labels() as $verdict => $label) {
             $lines[] = $label . ': ' . number_format_i18n($counts[$verdict] ?? 0);
         }
-        $body = [__('The past 7 days:', 'ai-spamfilter') . "\n" . implode("\n", $lines)];
+        $body = [__('The past 7 days:', 'no-more-spam') . "\n" . implode("\n", $lines)];
         $doubtful = array_map(
             fn($row) => '- ' . Integrations::label($row) . ' (' . (int) $row->confidence . '%): ' . Log::reason_label($row->reason),
             Log::week_doubtful(10)
         );
         if ($doubtful) {
-            $body[] = __('Marked as spam with the least certainty. Is there a real message among them?', 'ai-spamfilter') . "\n" . implode("\n", $doubtful);
+            $body[] = __('Marked as spam with the least certainty. Is there a real message among them?', 'no-more-spam') . "\n" . implode("\n", $doubtful);
         }
-        $body[] = __('View and correct:', 'ai-spamfilter') . "\n" . self::url('verdicts');
-        return self::send(__('Spam overview of the past week', 'ai-spamfilter'), $body);
+        $body[] = __('View and correct:', 'no-more-spam') . "\n" . self::url('verdicts');
+        return self::send(__('Spam overview of the past week', 'no-more-spam'), $body);
     }
 
     /** @param string[] $paragraphs */

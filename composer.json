@@ -1,6 +1,6 @@
 {
     "name": "gerard-kanters/ai-spamfilter",
-    "description": "AI Spamfilter WordPress plugin - development dependencies",
+    "description": "No More Spam WordPress plugin - development dependencies",
     "type": "wordpress-plugin",
     "license": "GPL-2.0-or-later",
     "require-dev": {

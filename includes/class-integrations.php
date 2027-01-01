@@ -88,12 +88,12 @@ class Integrations
     {
         return match ($row->source) {
             /* translators: %s: email address */
-            'newsletter' => sprintf(__('Newsletter: %s', 'ai-spamfilter'), $row->email),
+            'newsletter' => sprintf(__('Newsletter: %s', 'no-more-spam'), $row->email),
             /* translators: %s: email address */
-            'account'    => sprintf(__('Registration: %s', 'ai-spamfilter'), $row->email),
-            'login'      => __('Login page', 'ai-spamfilter'),
+            'account'    => sprintf(__('Registration: %s', 'no-more-spam'), $row->email),
+            'login'      => __('Login page', 'no-more-spam'),
             /* translators: %d: comment number */
-            'comment'    => $row->object_id ? sprintf(__('Comment %d', 'ai-spamfilter'), $row->object_id) : __('Comment', 'ai-spamfilter'),
+            'comment'    => $row->object_id ? sprintf(__('Comment %d', 'no-more-spam'), $row->object_id) : __('Comment', 'no-more-spam'),
             default      => self::form_label($row),
         };
     }
@@ -104,9 +104,9 @@ class Integrations
         $name = $class ? $class::NAME : $row->source;
         if ($row->object_id) {
             /* translators: %d: entry number */
-            return $name . ': ' . sprintf(__('Entry %d', 'ai-spamfilter'), $row->object_id);
+            return $name . ': ' . sprintf(__('Entry %d', 'no-more-spam'), $row->object_id);
         }
         /* translators: %d: form number */
-        return $row->form_id ? $name . ': ' . sprintf(__('Form %d', 'ai-spamfilter'), $row->form_id) : $name;
+        return $row->form_id ? $name . ': ' . sprintf(__('Form %d', 'no-more-spam'), $row->form_id) : $name;
     }
 }

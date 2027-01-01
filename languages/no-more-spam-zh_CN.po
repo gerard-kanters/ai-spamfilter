@@ -1,659 +1,491 @@
-# Copyright (C) 2026 NetCare
-# This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: AI Spamfilter 1.8.2\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ai-spamfilter\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
+"Project-Id-Version: No More Spam 1.8.2\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/no-more-spam\n"
+"POT-Creation-Date: 2027-01-01T12:26:25+00:00\n"
+"Language: zh_CN\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T12:54:22+00:00\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.11.0\n"
-"X-Domain: ai-spamfilter\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Domain: no-more-spam\n"
 
 #. Plugin Name of the plugin
-#: ai-spamfilter.php
-#: includes/class-admin.php:31
-#: includes/class-admin.php:50
-msgid "AI Spamfilter"
+msgid "No More Spam"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: ai-spamfilter.php
 msgid "https://github.com/gerard-kanters/ai-spamfilter"
 msgstr ""
 
 #. Description of the plugin
-#: ai-spamfilter.php
 msgid "Checks contact forms (Contact Form 7, WPForms, Fluent Forms and others), comments, registrations and newsletter sign-ups with fixed rules, known spam addresses and AI. Keeps bots off the login page. Spam from forms is set aside instead of refused."
-msgstr ""
+msgstr "使用固定规则、已知垃圾信息地址和 AI 检查联系表单（Contact Form 7、WPForms、Fluent Forms 等）、评论、注册和新闻简报订阅。阻止机器人访问登录页面。来自表单的垃圾信息会被单独存放，而不是被拒绝。"
 
 #. Author of the plugin
-#: ai-spamfilter.php
 msgid "NetCare"
 msgstr ""
 
 #. Author URI of the plugin
-#: ai-spamfilter.php
 msgid "https://netcare.nl/"
 msgstr ""
 
-#: includes/class-admin-log.php:71
 msgid "All"
-msgstr ""
+msgstr "全部"
 
-#: includes/class-admin-log.php:78
 msgid "Select all"
-msgstr ""
+msgstr "全选"
 
-#: includes/class-admin-log.php:79
 msgid "Date"
-msgstr ""
+msgstr "日期"
 
-#: includes/class-admin-log.php:79
 msgid "Source"
-msgstr ""
+msgstr "来源"
 
-#: includes/class-admin-log.php:79
 msgid "Verdict"
-msgstr ""
+msgstr "判定"
 
-#: includes/class-admin-log.php:79
 msgid "By"
-msgstr ""
+msgstr "判定方式"
 
-#: includes/class-admin-log.php:79
 msgid "Confidence"
-msgstr ""
+msgstr "置信度"
 
-#: includes/class-admin-log.php:79
 msgid "Reason"
-msgstr ""
+msgstr "原因"
 
-#: includes/class-admin-log.php:82
 msgid "Nothing yet."
-msgstr ""
+msgstr "暂无内容。"
 
-#: includes/class-admin-log.php:96
 msgid "This cannot be undone. Spam is also permanently deleted from the form plugin or the comments."
-msgstr ""
+msgstr "此操作无法撤销。垃圾信息也会从表单插件或评论中永久删除。"
 
-#: includes/class-admin-log.php:103
 msgid "Delete selected"
-msgstr ""
+msgstr "删除所选"
 
 #. translators: %s: number of entries
-#: includes/class-admin-log.php:107
 msgid "Delete all spam (%s)"
-msgstr ""
+msgstr "删除所有垃圾信息（%s）"
 
-#: includes/class-admin-log.php:136
-#: includes/class-admin-log.php:138
 msgid "Not spam"
-msgstr ""
+msgstr "不是垃圾信息"
 
-#: includes/class-admin-log.php:140
 msgid "This is spam"
-msgstr ""
+msgstr "这是垃圾信息"
 
-#: includes/class-admin-log.php:163
-#: includes/class-admin-settings.php:90
 msgid "AI"
-msgstr ""
+msgstr "AI"
 
-#: includes/class-admin-log.php:165
 msgid "Bot check"
-msgstr ""
+msgstr "机器人检查"
 
-#: includes/class-admin-log.php:166
 msgid "Fixed rule"
-msgstr ""
+msgstr "固定规则"
 
 #. translators: %s: HTTP status code
-#: includes/class-admin-models.php:23
 msgid "Request failed (HTTP %s)."
-msgstr ""
+msgstr "请求失败（HTTP %s）。"
 
 #. translators: %s: model name
-#: includes/class-admin-models.php:25
-#: includes/class-admin-settings.php:232
 msgid "Automatic: %s"
-msgstr ""
+msgstr "自动：%s"
 
 #. translators: %s: model name
-#: includes/class-admin-models.php:26
-#: includes/class-admin-settings.php:232
 msgid "— Select a model —"
-msgstr ""
+msgstr "— 选择模型 —"
 
-#: includes/class-admin-models.php:27
-#: includes/class-admin-settings.php:234
 msgid "Enter manually…"
-msgstr ""
+msgstr "手动输入…"
 
-#: includes/class-admin-models.php:28
 msgid "Fetching models…"
-msgstr ""
+msgstr "正在获取模型…"
 
 #. translators: %s: number of models
-#: includes/class-admin-models.php:30
 msgid "%s models fetched."
-msgstr ""
+msgstr "已获取 %s 个模型。"
 
-#: includes/class-admin-models.php:31
 msgid "Testing model…"
-msgstr ""
+msgstr "正在测试模型…"
 
-#: includes/class-admin-models.php:53
 msgid "Provider, key or model is missing."
-msgstr ""
+msgstr "缺少提供商、密钥或模型。"
 
-#: includes/class-admin-models.php:58
 msgid "Test failed."
-msgstr ""
+msgstr "测试失败。"
 
-#: includes/class-admin-models.php:61
 msgid "The model responds, but does not recognize an obvious spam message. Choose another model."
-msgstr ""
+msgstr "模型有响应，但未能识别明显的垃圾信息。请选择其他模型。"
 
 #. translators: 1: model name, 2: number of seconds
-#: includes/class-admin-models.php:65
 msgid "%1$s works: spam message recognized in %2$s seconds."
-msgstr ""
+msgstr "%1$s 工作正常：在 %2$s 秒内识别出垃圾信息。"
 
-#: includes/class-admin-models.php:75
 msgid "Access denied. Reload the page."
-msgstr ""
+msgstr "访问被拒绝。请重新加载页面。"
 
-#: includes/class-admin-settings.php:96
 msgid "What is checked"
-msgstr ""
+msgstr "检查内容"
 
-#: includes/class-admin-settings.php:102
 msgid "Limits and log"
-msgstr ""
+msgstr "限制与日志"
 
-#: includes/class-admin-settings.php:105
 msgid "Overview by email"
-msgstr ""
+msgstr "电子邮件概览"
 
-#: includes/class-admin-settings.php:106
 msgid "Send a weekly overview, and a message when the AI check stops working"
-msgstr ""
+msgstr "每周发送概览，并在 AI 检查停止工作时发送通知"
 
-#: includes/class-admin-settings.php:107
 msgid "Email address for the overview"
-msgstr ""
+msgstr "接收概览的电子邮件地址"
 
-#: includes/class-admin-settings.php:108
 msgid "The first overview comes within about an hour, after that every Monday morning. Empty: the email address of the site administrator."
-msgstr ""
+msgstr "首份概览将在大约一小时内发送，之后每周一早上发送。留空：使用站点管理员的电子邮件地址。"
 
-#: includes/class-admin-settings.php:110
 msgid "Keep log"
-msgstr ""
+msgstr "日志保留时间"
 
-#: includes/class-admin-settings.php:111
 msgid "days"
-msgstr ""
+msgstr "天"
 
-#: includes/class-admin-settings.php:114
 msgid "Save"
-msgstr ""
+msgstr "保存"
 
-#: includes/class-admin-settings.php:134
 msgid "Contact forms"
-msgstr ""
+msgstr "联系表单"
 
-#: includes/class-admin-settings.php:135
-#: includes/class-admin-settings.php:159
-#: includes/class-admin-settings.php:164
-#: includes/class-admin-settings.php:169
 msgid "Check"
-msgstr ""
+msgstr "检查"
 
-#: includes/class-admin-settings.php:136
 msgid "Also with AI (subject and message, without name and email address)"
-msgstr ""
+msgstr "同时使用 AI（主题和消息，不含姓名和电子邮件地址）"
 
-#: includes/class-admin-settings.php:147
 msgid "Only forms with a message field are checked."
-msgstr ""
+msgstr "仅检查包含消息字段的表单。"
 
 #. translators: %s: list of plugins
-#: includes/class-admin-settings.php:149
 msgid "No supported form plugin is active. Supported: %s."
-msgstr ""
+msgstr "没有启用受支持的表单插件。支持的插件：%s。"
 
-#: includes/class-admin-settings.php:158
 msgid "Comments"
-msgstr ""
+msgstr "评论"
 
-#: includes/class-admin-settings.php:160
 msgid "Also with AI (comment and website, without name and email address)"
-msgstr ""
+msgstr "同时使用 AI（评论和网站，不含姓名和电子邮件地址）"
 
-#: includes/class-admin-settings.php:161
 msgid "WordPress comments and product reviews. Comments by users who can write posts are not checked."
-msgstr ""
+msgstr "WordPress 评论和产品评价。有权撰写文章的用户的评论不会被检查。"
 
-#: includes/class-admin-settings.php:163
 msgid "Registrations"
-msgstr ""
+msgstr "注册"
 
-#: includes/class-admin-settings.php:165
 msgid "Also with AI (this sends the username and email address to the model)"
-msgstr ""
+msgstr "同时使用 AI（用户名和电子邮件地址会发送给模型）"
 
-#: includes/class-admin-settings.php:166
 msgid "New accounts in WordPress and on the account page of WooCommerce. Accounts created at the checkout are not checked."
-msgstr ""
+msgstr "WordPress 和 WooCommerce 账户页面上的新账户。结账时创建的账户不会被检查。"
 
-#: includes/class-admin-settings.php:168
 msgid "Newsletter"
-msgstr ""
+msgstr "新闻简报"
 
-#: includes/class-admin-settings.php:170
 msgid "Also with AI (this sends the email address to the model)"
-msgstr ""
+msgstr "同时使用 AI（电子邮件地址会发送给模型）"
 
-#: includes/class-admin-settings.php:171
 msgid "Subscribe2 is not active on this site."
-msgstr ""
+msgstr "此站点未启用 Subscribe2。"
 
-#: includes/class-admin-settings.php:179
 msgid "Trusted senders"
-msgstr ""
+msgstr "可信发件人"
 
-#: includes/class-admin-settings.php:181
 msgid "Email addresses or whole domains that are always let through, one per line. Do not enter general providers such as gmail.com."
-msgstr ""
+msgstr "始终放行的电子邮件地址或整个域名，每行一个。请勿填写 gmail.com 等公共邮箱服务商。"
 
-#: includes/class-admin-settings.php:183
 msgid "Known spammers"
-msgstr ""
+msgstr "已知的垃圾信息发送者"
 
-#: includes/class-admin-settings.php:184
 msgid "Refuse addresses that are known at Stop Forum Spam"
-msgstr ""
+msgstr "拒绝 Stop Forum Spam 收录的地址"
 
-#: includes/class-admin-settings.php:185
 msgid "Saves AI checks. When a visitor sends something, the IP address goes to stopforumspam.com, and for registrations also a hash of the email address. Ordinary visits are not checked."
-msgstr ""
+msgstr "可节省 AI 检查次数。访客提交内容时，其 IP 地址会发送到 stopforumspam.com；注册时还会发送电子邮件地址的哈希值。普通访问不会被检查。"
 
-#: includes/class-admin-settings.php:186
 msgid "IP addresses that are never refused, one per line"
-msgstr ""
+msgstr "永不拒绝的 IP 地址，每行一个"
 
-#: includes/class-admin-settings.php:189
 msgid "Bots"
-msgstr ""
+msgstr "机器人"
 
-#: includes/class-admin-settings.php:190
 msgid "Invisible check on the comment and registration forms"
-msgstr ""
+msgstr "在评论和注册表单上进行隐形检查"
 
-#: includes/class-admin-settings.php:191
 msgid "Refuse bots and known spammers on the login page"
-msgstr ""
+msgstr "在登录页面拒绝机器人和已知的垃圾信息发送者"
 
-#: includes/class-admin-settings.php:192
 msgid "Block XML-RPC, which bots use to guess passwords"
-msgstr ""
+msgstr "阻止 XML-RPC（机器人会利用它猜测密码）"
 
-#: includes/class-admin-settings.php:193
 msgid "Visitors notice nothing, but need JavaScript. Empty your page cache after turning this on. Without XML-RPC, Jetpack keeps working, but the WordPress app and some other services may not."
-msgstr ""
+msgstr "访客不会察觉，但需要启用 JavaScript。启用后请清空页面缓存。禁用 XML-RPC 后，Jetpack 仍可正常工作，但 WordPress 应用和其他一些服务可能无法使用。"
 
-#: includes/class-admin-settings.php:202
 msgid "API provider"
-msgstr ""
+msgstr "API 提供商"
 
-#: includes/class-admin-settings.php:209
 msgid "API address"
-msgstr ""
+msgstr "API 地址"
 
-#: includes/class-admin-settings.php:211
 msgid "Requests only go to providers that do not retain any data (ZDR)."
-msgstr ""
+msgstr "请求只会发送给不保留任何数据的提供商（ZDR）。"
 
-#: includes/class-admin-settings.php:212
 msgid "Note: zero data retention is not enforced here. Check the terms; messages and newsletter addresses are sent to this provider."
-msgstr ""
+msgstr "注意：此处不强制要求提供商不保留数据。请查看其条款；消息和新闻简报地址会发送给该提供商。"
 
-#: includes/class-admin-settings.php:214
 msgid "API key"
-msgstr ""
+msgstr "API 密钥"
 
-#: includes/class-admin-settings.php:217
 msgid "Request key"
-msgstr ""
+msgstr "申请密钥"
 
-#: includes/class-admin-settings.php:218
 msgid "Delete saved key"
-msgstr ""
+msgstr "删除已保存的密钥"
 
-#: includes/class-admin-settings.php:219
 msgid "Empty: the key saved earlier for this provider, or else the one from AI Translate."
-msgstr ""
+msgstr "留空：使用之前为该提供商保存的密钥，若没有则使用 AI Translate 的密钥。"
 
-#: includes/class-admin-settings.php:230
 msgid "Model"
-msgstr ""
+msgstr "模型"
 
-#: includes/class-admin-settings.php:236
 msgid "Fetch models"
-msgstr ""
+msgstr "获取模型"
 
-#: includes/class-admin-settings.php:237
 msgid "Test model"
-msgstr ""
+msgstr "测试模型"
 
-#: includes/class-admin-settings.php:238
 msgid "Model name"
-msgstr ""
+msgstr "模型名称"
 
-#: includes/class-admin-settings.php:240
 msgid "Automatic follows the model AI Translate uses for this provider. Prices are per million tokens."
-msgstr ""
+msgstr "“自动”使用 AI Translate 为该提供商所用的模型。价格按每百万 token 计算。"
 
-#: includes/class-admin-settings.php:248
 msgid "About this site"
-msgstr ""
+msgstr "关于此站点"
 
-#: includes/class-admin-settings.php:250
 msgid "Helps the AI tell customer questions from advertising. Empty: the website context of AI Translate."
-msgstr ""
+msgstr "帮助 AI 区分客户咨询和广告。留空：使用 AI Translate 的网站背景信息。"
 
-#: includes/class-admin-settings.php:252
 msgid "Your corrections"
-msgstr ""
+msgstr "您的更正"
 
 #. translators: %s: number of examples
-#: includes/class-admin-settings.php:256
 msgid "%s example"
 msgid_plural "%s examples"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%s 个示例"
 
-#: includes/class-admin-settings.php:258
 msgid "Forget all examples"
-msgstr ""
+msgstr "清除所有示例"
 
-#: includes/class-admin-settings.php:259
 msgid "When you choose \"Not spam\" or \"This is spam\" under Verdicts, that message goes to the AI as an example with later checks, without email addresses and phone numbers. The most recent ones are kept."
-msgstr ""
+msgstr "当您在“判定”中选择“不是垃圾信息”或“这是垃圾信息”时，该消息会在之后的检查中作为示例发送给 AI，其中不含电子邮件地址和电话号码。系统会保留最近的示例。"
 
-#: includes/class-admin-settings.php:267
 msgid "Threshold"
-msgstr ""
+msgstr "阈值"
 
-#: includes/class-admin-settings.php:269
 msgid "How certain the AI must be at minimum. For the newsletter this is always at least 90%."
-msgstr ""
+msgstr "AI 判定所需的最低置信度。对于新闻简报，始终至少为 90%。"
 
-#: includes/class-admin-settings.php:271
 msgid "AI checks per day"
-msgstr ""
+msgstr "每日 AI 检查次数"
 
-#: includes/class-admin-settings.php:273
 msgid "Beyond this number, entries are simply let through."
-msgstr ""
+msgstr "超过此次数后，提交内容将直接放行。"
 
-#: includes/class-admin.php:45
-#: includes/class-admin.php:71
 msgid "Settings"
-msgstr ""
+msgstr "设置"
 
-#: includes/class-admin.php:46
 msgid "Verdicts"
-msgstr ""
+msgstr "判定"
 
-#: includes/class-admin.php:91
 msgid "Access denied."
-msgstr ""
+msgstr "访问被拒绝。"
 
-#: includes/class-admin.php:104
 msgid "Settings saved."
-msgstr ""
+msgstr "设置已保存。"
 
-#: includes/class-admin.php:105
 msgid "Not saved: enter a valid https address for the API."
-msgstr ""
+msgstr "未保存：请输入有效的 API https 地址。"
 
-#: includes/class-admin.php:106
 msgid "Released. Emails that were held back have been sent; a comment is waiting for your approval, and a refused visitor can register again."
-msgstr ""
+msgstr "已放行。被扣留的电子邮件已发送；评论正等待您审核，被拒绝的访客可以重新注册。"
 
-#: includes/class-admin.php:107
 msgid "Release failed. The entry may have been deleted or changed."
-msgstr ""
+msgstr "放行失败。该提交内容可能已被删除或更改。"
 
-#: includes/class-admin.php:108
 msgid "Marked as spam. The AI uses this message as an example from now on. An email about it may already have been sent."
-msgstr ""
+msgstr "已标记为垃圾信息。AI 从现在起会将此消息用作示例。相关的电子邮件可能已经发送。"
 
-#: includes/class-admin.php:109
 msgid "No longer marked as spam."
-msgstr ""
+msgstr "已取消垃圾信息标记。"
 
 #. translators: %s: number of verdicts
-#: includes/class-admin.php:111
 msgid "%s verdict deleted."
 msgid_plural "%s verdicts deleted."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "已删除 %s 条判定。"
 
-#: includes/class-admin.php:118
 msgid "The AI check and the check for known spammers start once you save the settings. From then on, submitted text goes to the provider you choose, and the IP address of the sender to Stop Forum Spam."
-msgstr ""
+msgstr "保存设置后，AI 检查和已知垃圾信息发送者检查才会开始。从那时起，提交的文本会发送给您选择的提供商，发送者的 IP 地址会发送给 Stop Forum Spam。"
 
 #. translators: %s: API provider
-#: includes/class-admin.php:121
 msgid "There is no key or model for %s. Only the fixed rules work now."
-msgstr ""
+msgstr "%s 没有密钥或模型。目前只有固定规则生效。"
 
-#: includes/class-guard.php:58
 msgid "Leave this field empty"
-msgstr ""
+msgstr "请将此字段留空"
 
 #. translators: %s: email address
-#: includes/class-integrations.php:91
 msgid "Newsletter: %s"
-msgstr ""
+msgstr "新闻简报：%s"
 
 #. translators: %s: email address
-#: includes/class-integrations.php:93
 msgid "Registration: %s"
-msgstr ""
+msgstr "注册：%s"
 
-#: includes/class-integrations.php:94
 msgid "Login page"
-msgstr ""
+msgstr "登录页面"
 
 #. translators: %d: comment number
-#: includes/class-integrations.php:96
 msgid "Comment %d"
-msgstr ""
+msgstr "评论 %d"
 
 #. translators: %d: comment number
-#: includes/class-integrations.php:96
 msgid "Comment"
-msgstr ""
+msgstr "评论"
 
 #. translators: %d: entry number
-#: includes/class-integrations.php:107
 msgid "Entry %d"
-msgstr ""
+msgstr "提交 %d"
 
 #. translators: %d: form number
-#: includes/class-integrations.php:110
 msgid "Form %d"
-msgstr ""
+msgstr "表单 %d"
 
-#: includes/class-log.php:71
 msgid "Gmail address full of dots"
-msgstr ""
+msgstr "包含大量点号的 Gmail 地址"
 
-#: includes/class-log.php:72
 msgid "Disposable email address"
-msgstr ""
+msgstr "一次性电子邮件地址"
 
-#: includes/class-log.php:73
 msgid "IP address known for spam"
-msgstr ""
+msgstr "已知发送垃圾信息的 IP 地址"
 
-#: includes/class-log.php:74
 msgid "Email address known for spam"
-msgstr ""
+msgstr "已知发送垃圾信息的电子邮件地址"
 
-#: includes/class-log.php:75
 msgid "Hidden field filled in"
-msgstr ""
+msgstr "填写了隐藏字段"
 
-#: includes/class-log.php:76
 msgid "Sent without JavaScript"
-msgstr ""
+msgstr "未启用 JavaScript 即提交"
 
-#: includes/class-log.php:77
 msgid "Trusted sender"
-msgstr ""
+msgstr "可信发件人"
 
-#: includes/class-log.php:78
 msgid "Random characters"
-msgstr ""
+msgstr "随机字符"
 
-#: includes/class-log.php:79
 msgid "Provider, key or model is missing"
-msgstr ""
+msgstr "缺少提供商、密钥或模型"
 
-#: includes/class-log.php:80
 msgid "AI is off until the settings have been saved"
-msgstr ""
+msgstr "保存设置之前 AI 处于关闭状态"
 
-#: includes/class-log.php:81
 msgid "Daily limit for AI checks reached"
-msgstr ""
+msgstr "已达到每日 AI 检查上限"
 
-#: includes/class-log.php:82
 msgid "Unreadable answer from the model"
-msgstr ""
+msgstr "模型的回答无法读取"
 
-#: includes/class-log.php:83
 msgid "Several unconfirmed sign-ups from the same domain"
-msgstr ""
+msgstr "来自同一域名的多个未确认订阅"
 
-#: includes/class-log.php:92
 msgid "Spam"
-msgstr ""
+msgstr "垃圾信息"
 
-#: includes/class-log.php:93
 msgid "Good"
-msgstr ""
+msgstr "正常"
 
-#: includes/class-log.php:94
 msgid "Not checked"
-msgstr ""
+msgstr "未检查"
 
-#: includes/class-log.php:95
 msgid "Released"
-msgstr ""
+msgstr "已放行"
 
-#: includes/class-log.php:96
 msgid "Missed spam"
-msgstr ""
+msgstr "漏掉的垃圾信息"
 
-#: includes/class-log.php:97
 msgid "Refused"
-msgstr ""
+msgstr "已拒绝"
 
-#: includes/class-login.php:46
 msgid "Login refused. Turn on JavaScript, reload this page and try again."
-msgstr ""
+msgstr "登录被拒绝。请启用 JavaScript，重新加载此页面后再试。"
 
-#: includes/class-login.php:61
 msgid "Refused: your internet address is known for spam. Try another network or contact the owner of this site."
-msgstr ""
+msgstr "已拒绝：您的网络地址有发送垃圾信息的记录。请尝试其他网络或联系本站所有者。"
 
-#: includes/class-providers.php:35
 msgid "WordPress (Settings > Connectors)"
-msgstr ""
+msgstr "WordPress（设置 > 连接）"
 
-#: includes/class-providers.php:36
 msgid "Custom API"
-msgstr ""
+msgstr "自定义 API"
 
-#: includes/class-providers.php:173
 msgid "Enter a valid https address for the API first."
-msgstr ""
+msgstr "请先输入有效的 API https 地址。"
 
-#: includes/class-providers.php:176
 msgid "There is no key for this provider."
-msgstr ""
+msgstr "该提供商没有密钥。"
 
 #. translators: %d: HTTP status code
-#: includes/class-providers.php:185
 msgid "The provider rejects the key (HTTP %d)."
-msgstr ""
+msgstr "提供商拒绝了该密钥（HTTP %d）。"
 
 #. translators: %d: HTTP status code
-#: includes/class-providers.php:190
 msgid "This provider does not return a list of models (HTTP %d). Enter the model manually."
-msgstr ""
+msgstr "该提供商未返回模型列表（HTTP %d）。请手动输入模型。"
 
-#: includes/class-providers.php:231
 msgid "No AI provider is connected yet. Add a key under Settings > Connectors."
-msgstr ""
+msgstr "尚未连接 AI 提供商。请在“设置 > 连接”中添加密钥。"
 
 #. translators: 1: input price, 2: output price, in dollars per million tokens
-#: includes/class-providers.php:263
 msgid "($%1$s in / $%2$s out)"
-msgstr ""
+msgstr "（输入 $%1$s / 输出 $%2$s）"
 
-#: includes/class-report.php:59
 msgid "The AI check does not work"
-msgstr ""
+msgstr "AI 检查无法工作"
 
-#: includes/class-report.php:61
 msgid "The last AI checks failed. Messages are now only checked with the fixed rules, so more spam may come through."
-msgstr ""
+msgstr "最近的 AI 检查失败。目前仅使用固定规则检查消息，因此可能会有更多垃圾信息通过。"
 
 #. translators: %s: error message
-#: includes/class-report.php:63
 msgid "Error: %s"
-msgstr ""
+msgstr "错误：%s"
 
-#: includes/class-report.php:64
 msgid "Check the key, the credit and the model:"
-msgstr ""
+msgstr "请检查密钥、余额和模型："
 
-#: includes/class-report.php:76
 msgid "The past 7 days:"
-msgstr ""
+msgstr "过去 7 天："
 
-#: includes/class-report.php:82
 msgid "Marked as spam with the least certainty. Is there a real message among them?"
-msgstr ""
+msgstr "以下是置信度最低的垃圾信息。其中有正常消息吗？"
 
-#: includes/class-report.php:84
 msgid "View and correct:"
-msgstr ""
+msgstr "查看并更正："
 
-#: includes/class-report.php:85
 msgid "Spam overview of the past week"
-msgstr ""
+msgstr "过去一周的垃圾信息概览"
 
-#: includes/integrations/class-formidable.php:44
 msgid "Spam filter"
-msgstr ""
+msgstr "垃圾信息过滤器"
 
-#: includes/integrations/class-registrations.php:44
 msgid "Registration refused. Turn on JavaScript, reload this page and try again."
-msgstr ""
+msgstr "注册被拒绝。请启用 JavaScript，重新加载此页面后再试。"
 
-#: includes/integrations/class-registrations.php:45
 msgid "Registration refused: this looks like spam. If that is wrong, contact the owner of this site."
-msgstr ""
+msgstr "注册被拒绝：这看起来像垃圾信息。如果判断有误，请联系本站所有者。"

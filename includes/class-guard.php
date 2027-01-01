@@ -55,7 +55,7 @@ class Guard
     {
         printf(
             '<p style="position:absolute;left:-9999px" aria-hidden="true"><label>%s <input type="text" name="%s" value="" tabindex="-1" autocomplete="off"></label></p>',
-            esc_html__('Leave this field empty', 'ai-spamfilter'),
+            esc_html__('Leave this field empty', 'no-more-spam'),
             esc_attr(self::TRAP)
         );
     }

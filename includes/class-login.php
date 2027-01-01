@@ -43,7 +43,7 @@ class Login
             Log::add('login', ['verdict' => 'refused'] + $verdict);
         }
         self::$error = new \WP_Error('ai_spamfilter', $verdict['method'] === 'bot'
-            ? __('Login refused. Turn on JavaScript, reload this page and try again.', 'ai-spamfilter')
+            ? __('Login refused. Turn on JavaScript, reload this page and try again.', 'no-more-spam')
             : self::refusal());
         // Het wachtwoord hoeft niet meer gecontroleerd te worden.
         remove_filter('authenticate', 'wp_authenticate_username_password', 20);
@@ -58,7 +58,7 @@ class Login
 
     public static function refusal(): string
     {
-        return __('Refused: your internet address is known for spam. Try another network or contact the owner of this site.', 'ai-spamfilter');
+        return __('Refused: your internet address is known for spam. Try another network or contact the owner of this site.', 'no-more-spam');
     }
 
     /** Jetpack gebruikt xmlrpc.php?for=jetpack en laat daar alleen eigen, ondertekende opdrachten toe. */

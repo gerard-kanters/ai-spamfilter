@@ -32,8 +32,8 @@ class Providers
     public static function name(string $provider): string
     {
         return match ($provider) {
-            'wordpress' => __('WordPress (Settings > Connectors)', 'ai-spamfilter'),
-            'custom'    => __('Custom API', 'ai-spamfilter'),
+            'wordpress' => __('WordPress (Settings > Connectors)', 'no-more-spam'),
+            'custom'    => __('Custom API', 'no-more-spam'),
             default     => self::LIST[$provider]['name'],
         };
     }
@@ -170,10 +170,10 @@ class Providers
             return self::connector_models();
         }
         if ($config['url'] === '') {
-            return new \WP_Error('ais', __('Enter a valid https address for the API first.', 'ai-spamfilter'));
+            return new \WP_Error('ais', __('Enter a valid https address for the API first.', 'no-more-spam'));
         }
         if ($config['key'] === '') {
-            return new \WP_Error('ais', __('There is no key for this provider.', 'ai-spamfilter'));
+            return new \WP_Error('ais', __('There is no key for this provider.', 'no-more-spam'));
         }
         $response = wp_remote_get($config['url'] . '/models', ['timeout' => 20, 'headers' => self::headers($config)]);
         if (is_wp_error($response)) {
@@ -182,12 +182,12 @@ class Providers
         $code = (int) wp_remote_retrieve_response_code($response);
         $data = json_decode(wp_remote_retrieve_body($response), true);
         if ($code === 401 || $code === 403) {
-            return new \WP_Error('ais', sprintf(/* translators: %d: HTTP status code */ __('The provider rejects the key (HTTP %d).', 'ai-spamfilter'), $code));
+            return new \WP_Error('ais', sprintf(/* translators: %d: HTTP status code */ __('The provider rejects the key (HTTP %d).', 'no-more-spam'), $code));
         }
         // De meeste providers zetten de lijst in 'data', een enkele geeft hem kaal terug.
         $rows = is_array($data) ? ($data['data'] ?? $data) : null;
         if ($code !== 200 || !is_array($rows) || array_values($rows) !== $rows) {
-            return new \WP_Error('ais', sprintf(/* translators: %d: HTTP status code */ __('This provider does not return a list of models (HTTP %d). Enter the model manually.', 'ai-spamfilter'), $code));
+            return new \WP_Error('ais', sprintf(/* translators: %d: HTTP status code */ __('This provider does not return a list of models (HTTP %d). Enter the model manually.', 'no-more-spam'), $code));
         }
         $models = [];
         foreach ($rows as $row) {
@@ -228,7 +228,7 @@ class Providers
             }
         }
         if (!$models) {
-            return new \WP_Error('ais', $error ?: __('No AI provider is connected yet. Add a key under Settings > Connectors.', 'ai-spamfilter'));
+            return new \WP_Error('ais', $error ?: __('No AI provider is connected yet. Add a key under Settings > Connectors.', 'no-more-spam'));
         }
         ksort($models, SORT_NATURAL | SORT_FLAG_CASE);
         return array_values($models);
@@ -260,6 +260,6 @@ class Providers
         }
         $format = fn($n) => preg_replace('/[.,]?0+$/', '', number_format_i18n((float) $n, 3));
         /* translators: 1: input price, 2: output price, in dollars per million tokens */
-        return ' ' . sprintf(__('($%1$s in / $%2$s out)', 'ai-spamfilter'), $format($in), $format($out));
+        return ' ' . sprintf(__('($%1$s in / $%2$s out)', 'no-more-spam'), $format($in), $format($out));
     }
 }

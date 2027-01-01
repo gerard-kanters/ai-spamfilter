@@ -68,19 +68,19 @@ class Log
     public static function reason_label(string $reason): string
     {
         $labels = [
-            'Gmail address full of dots' => __('Gmail address full of dots', 'ai-spamfilter'),
-            'Disposable email address' => __('Disposable email address', 'ai-spamfilter'),
-            'IP address known for spam' => __('IP address known for spam', 'ai-spamfilter'),
-            'Email address known for spam' => __('Email address known for spam', 'ai-spamfilter'),
-            'Hidden field filled in' => __('Hidden field filled in', 'ai-spamfilter'),
-            'Sent without JavaScript' => __('Sent without JavaScript', 'ai-spamfilter'),
-            'Trusted sender' => __('Trusted sender', 'ai-spamfilter'),
-            'Random characters' => __('Random characters', 'ai-spamfilter'),
-            'Provider, key or model is missing' => __('Provider, key or model is missing', 'ai-spamfilter'),
-            'AI is off until the settings have been saved' => __('AI is off until the settings have been saved', 'ai-spamfilter'),
-            'Daily limit for AI checks reached' => __('Daily limit for AI checks reached', 'ai-spamfilter'),
-            'Unreadable answer from the model' => __('Unreadable answer from the model', 'ai-spamfilter'),
-            'Several unconfirmed sign-ups from the same domain' => __('Several unconfirmed sign-ups from the same domain', 'ai-spamfilter'),
+            'Gmail address full of dots' => __('Gmail address full of dots', 'no-more-spam'),
+            'Disposable email address' => __('Disposable email address', 'no-more-spam'),
+            'IP address known for spam' => __('IP address known for spam', 'no-more-spam'),
+            'Email address known for spam' => __('Email address known for spam', 'no-more-spam'),
+            'Hidden field filled in' => __('Hidden field filled in', 'no-more-spam'),
+            'Sent without JavaScript' => __('Sent without JavaScript', 'no-more-spam'),
+            'Trusted sender' => __('Trusted sender', 'no-more-spam'),
+            'Random characters' => __('Random characters', 'no-more-spam'),
+            'Provider, key or model is missing' => __('Provider, key or model is missing', 'no-more-spam'),
+            'AI is off until the settings have been saved' => __('AI is off until the settings have been saved', 'no-more-spam'),
+            'Daily limit for AI checks reached' => __('Daily limit for AI checks reached', 'no-more-spam'),
+            'Unreadable answer from the model' => __('Unreadable answer from the model', 'no-more-spam'),
+            'Several unconfirmed sign-ups from the same domain' => __('Several unconfirmed sign-ups from the same domain', 'no-more-spam'),
         ];
         return $labels[$reason] ?? $reason;
     }
@@ -89,12 +89,12 @@ class Log
     public static function verdict_labels(): array
     {
         return [
-            'spam'     => __('Spam', 'ai-spamfilter'),
-            'ham'      => __('Good', 'ai-spamfilter'),
-            'error'    => __('Not checked', 'ai-spamfilter'),
-            'released' => __('Released', 'ai-spamfilter'),
-            'missed'   => __('Missed spam', 'ai-spamfilter'),
-            'refused'  => __('Refused', 'ai-spamfilter'),
+            'spam'     => __('Spam', 'no-more-spam'),
+            'ham'      => __('Good', 'no-more-spam'),
+            'error'    => __('Not checked', 'no-more-spam'),
+            'released' => __('Released', 'no-more-spam'),
+            'missed'   => __('Missed spam', 'no-more-spam'),
+            'refused'  => __('Refused', 'no-more-spam'),
         ];
     }
 

@@ -87,31 +87,31 @@ class AdminSettings
         <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
             <input type="hidden" name="action" value="ai_spamfilter_save">
             <?php wp_nonce_field('ai_spamfilter_save'); ?>
-            <h2><?php esc_html_e('AI', 'ai-spamfilter'); ?></h2>
+            <h2><?php esc_html_e('AI', 'no-more-spam'); ?></h2>
             <table class="form-table" role="presentation">
                 <?php self::render_provider($s, Providers::config()); ?>
                 <?php self::render_model($s, Providers::config()); ?>
                 <?php self::render_context($s); ?>
             </table>
-            <h2><?php esc_html_e('What is checked', 'ai-spamfilter'); ?></h2>
+            <h2><?php esc_html_e('What is checked', 'no-more-spam'); ?></h2>
             <table class="form-table" role="presentation">
                 <?php self::render_forms($s); ?>
                 <?php self::render_sources($s); ?>
                 <?php self::render_visitors($s); ?>
             </table>
-            <h2><?php esc_html_e('Limits and log', 'ai-spamfilter'); ?></h2>
+            <h2><?php esc_html_e('Limits and log', 'no-more-spam'); ?></h2>
             <table class="form-table" role="presentation">
                 <?php self::render_limits($s); ?>
-                <tr><th><?php esc_html_e('Overview by email', 'ai-spamfilter'); ?></th><td>
-            <?php self::checkbox($s, 'report', __('Send a weekly overview, and a message when the AI check stops working', 'ai-spamfilter')); ?>
-            <p><input type="email" name="report_email" class="regular-text" value="<?php echo esc_attr($s['report_email']); ?>" placeholder="<?php echo esc_attr(get_option('admin_email')); ?>" aria-label="<?php esc_attr_e('Email address for the overview', 'ai-spamfilter'); ?>"></p>
-            <p class="description"><?php esc_html_e('The first overview comes within about an hour, after that every Monday morning. Empty: the email address of the site administrator.', 'ai-spamfilter'); ?></p>
+                <tr><th><?php esc_html_e('Overview by email', 'no-more-spam'); ?></th><td>
+            <?php self::checkbox($s, 'report', __('Send a weekly overview, and a message when the AI check stops working', 'no-more-spam')); ?>
+            <p><input type="email" name="report_email" class="regular-text" value="<?php echo esc_attr($s['report_email']); ?>" placeholder="<?php echo esc_attr(get_option('admin_email')); ?>" aria-label="<?php esc_attr_e('Email address for the overview', 'no-more-spam'); ?>"></p>
+            <p class="description"><?php esc_html_e('The first overview comes within about an hour, after that every Monday morning. Empty: the email address of the site administrator.', 'no-more-spam'); ?></p>
         </td></tr>
-        <tr><th><label for="ais-days"><?php esc_html_e('Keep log', 'ai-spamfilter'); ?></label></th><td>
-                    <input id="ais-days" type="number" name="retention_days" min="1" value="<?php echo (int) $s['retention_days']; ?>"> <?php esc_html_e('days', 'ai-spamfilter'); ?>
+        <tr><th><label for="ais-days"><?php esc_html_e('Keep log', 'no-more-spam'); ?></label></th><td>
+                    <input id="ais-days" type="number" name="retention_days" min="1" value="<?php echo (int) $s['retention_days']; ?>"> <?php esc_html_e('days', 'no-more-spam'); ?>
                 </td></tr>
             </table>
-            <?php submit_button(__('Save', 'ai-spamfilter')); ?>
+            <?php submit_button(__('Save', 'no-more-spam')); ?>
         </form>
         <?php
     }
@@ -131,9 +131,9 @@ class AdminSettings
         $plugins = Integrations::active_forms();
         $supported = implode(', ', array_map(fn($class) => $class::NAME, Integrations::FORMS));
         ?>
-        <tr><th><?php esc_html_e('Contact forms', 'ai-spamfilter'); ?></th><td>
-            <?php self::checkbox($s, 'forms', __('Check', 'ai-spamfilter')); ?>
-            <?php self::checkbox($s, 'ai_forms', __('Also with AI (subject and message, without name and email address)', 'ai-spamfilter')); ?>
+        <tr><th><?php esc_html_e('Contact forms', 'no-more-spam'); ?></th><td>
+            <?php self::checkbox($s, 'forms', __('Check', 'no-more-spam')); ?>
+            <?php self::checkbox($s, 'ai_forms', __('Also with AI (subject and message, without name and email address)', 'no-more-spam')); ?>
             <?php foreach ($plugins as $source => $class) : ?>
                 <p style="margin-left:24px"><strong><?php echo esc_html($class::NAME); ?></strong></p>
                 <?php foreach ($class::forms() as $formId => $title) : ?>
@@ -144,9 +144,9 @@ class AdminSettings
             <?php endforeach; ?>
             <p class="description"><?php
                 echo esc_html($plugins
-                    ? __('Only forms with a message field are checked.', 'ai-spamfilter')
+                    ? __('Only forms with a message field are checked.', 'no-more-spam')
                     /* translators: %s: list of plugins */
-                    : sprintf(__('No supported form plugin is active. Supported: %s.', 'ai-spamfilter'), $supported));
+                    : sprintf(__('No supported form plugin is active. Supported: %s.', 'no-more-spam'), $supported));
             ?></p>
         </td></tr>
         <?php
@@ -155,20 +155,20 @@ class AdminSettings
     private static function render_sources(array $s): void
     {
         ?>
-        <tr><th><?php esc_html_e('Comments', 'ai-spamfilter'); ?></th><td>
-            <?php self::checkbox($s, 'comments', __('Check', 'ai-spamfilter')); ?>
-            <?php self::checkbox($s, 'ai_comments', __('Also with AI (comment and website, without name and email address)', 'ai-spamfilter')); ?>
-            <p class="description"><?php esc_html_e('WordPress comments and product reviews. Comments by users who can write posts are not checked.', 'ai-spamfilter'); ?></p>
+        <tr><th><?php esc_html_e('Comments', 'no-more-spam'); ?></th><td>
+            <?php self::checkbox($s, 'comments', __('Check', 'no-more-spam')); ?>
+            <?php self::checkbox($s, 'ai_comments', __('Also with AI (comment and website, without name and email address)', 'no-more-spam')); ?>
+            <p class="description"><?php esc_html_e('WordPress comments and product reviews. Comments by users who can write posts are not checked.', 'no-more-spam'); ?></p>
         </td></tr>
-        <tr><th><?php esc_html_e('Registrations', 'ai-spamfilter'); ?></th><td>
-            <?php self::checkbox($s, 'registrations', __('Check', 'ai-spamfilter')); ?>
-            <?php self::checkbox($s, 'ai_registrations', __('Also with AI (this sends the username and email address to the model)', 'ai-spamfilter')); ?>
-            <p class="description"><?php esc_html_e('New accounts in WordPress and on the account page of WooCommerce. Accounts created at the checkout are not checked.', 'ai-spamfilter'); ?></p>
+        <tr><th><?php esc_html_e('Registrations', 'no-more-spam'); ?></th><td>
+            <?php self::checkbox($s, 'registrations', __('Check', 'no-more-spam')); ?>
+            <?php self::checkbox($s, 'ai_registrations', __('Also with AI (this sends the username and email address to the model)', 'no-more-spam')); ?>
+            <p class="description"><?php esc_html_e('New accounts in WordPress and on the account page of WooCommerce. Accounts created at the checkout are not checked.', 'no-more-spam'); ?></p>
         </td></tr>
-        <tr><th><?php esc_html_e('Newsletter', 'ai-spamfilter'); ?></th><td>
-            <?php self::checkbox($s, 'newsletter', __('Check', 'ai-spamfilter')); ?>
-            <?php self::checkbox($s, 'ai_newsletter', __('Also with AI (this sends the email address to the model)', 'ai-spamfilter')); ?>
-            <?php if (!defined('S2VERSION')) : ?><p class="description"><?php esc_html_e('Subscribe2 is not active on this site.', 'ai-spamfilter'); ?></p><?php endif; ?>
+        <tr><th><?php esc_html_e('Newsletter', 'no-more-spam'); ?></th><td>
+            <?php self::checkbox($s, 'newsletter', __('Check', 'no-more-spam')); ?>
+            <?php self::checkbox($s, 'ai_newsletter', __('Also with AI (this sends the email address to the model)', 'no-more-spam')); ?>
+            <?php if (!defined('S2VERSION')) : ?><p class="description"><?php esc_html_e('Subscribe2 is not active on this site.', 'no-more-spam'); ?></p><?php endif; ?>
         </td></tr>
         <?php
     }
@@ -176,21 +176,21 @@ class AdminSettings
     private static function render_visitors(array $s): void
     {
         ?>
-        <tr><th><label for="ais-senders"><?php esc_html_e('Trusted senders', 'ai-spamfilter'); ?></label></th><td>
+        <tr><th><label for="ais-senders"><?php esc_html_e('Trusted senders', 'no-more-spam'); ?></label></th><td>
             <textarea id="ais-senders" name="trusted_senders" rows="3" class="regular-text code" placeholder="jan@example.com&#10;example.org"><?php echo esc_textarea($s['trusted_senders']); ?></textarea>
-            <p class="description"><?php esc_html_e('Email addresses or whole domains that are always let through, one per line. Do not enter general providers such as gmail.com.', 'ai-spamfilter'); ?></p>
+            <p class="description"><?php esc_html_e('Email addresses or whole domains that are always let through, one per line. Do not enter general providers such as gmail.com.', 'no-more-spam'); ?></p>
         </td></tr>
-        <tr><th><?php esc_html_e('Known spammers', 'ai-spamfilter'); ?></th><td>
-            <?php self::checkbox($s, 'reputation', __('Refuse addresses that are known at Stop Forum Spam', 'ai-spamfilter')); ?>
-            <p class="description"><?php esc_html_e('Saves AI checks. When a visitor sends something, the IP address goes to stopforumspam.com, and for registrations also a hash of the email address. Ordinary visits are not checked.', 'ai-spamfilter'); ?></p>
-            <p><label for="ais-trusted"><?php esc_html_e('IP addresses that are never refused, one per line', 'ai-spamfilter'); ?></label><br>
+        <tr><th><?php esc_html_e('Known spammers', 'no-more-spam'); ?></th><td>
+            <?php self::checkbox($s, 'reputation', __('Refuse addresses that are known at Stop Forum Spam', 'no-more-spam')); ?>
+            <p class="description"><?php esc_html_e('Saves AI checks. When a visitor sends something, the IP address goes to stopforumspam.com, and for registrations also a hash of the email address. Ordinary visits are not checked.', 'no-more-spam'); ?></p>
+            <p><label for="ais-trusted"><?php esc_html_e('IP addresses that are never refused, one per line', 'no-more-spam'); ?></label><br>
             <textarea id="ais-trusted" name="trusted_ips" rows="3" class="regular-text code" placeholder="192.0.2.10&#10;192.0.2.0/24"><?php echo esc_textarea($s['trusted_ips']); ?></textarea></p>
         </td></tr>
-        <tr><th><?php esc_html_e('Bots', 'ai-spamfilter'); ?></th><td>
-            <?php self::checkbox($s, 'bot_check', __('Invisible check on the comment and registration forms', 'ai-spamfilter')); ?>
-            <?php self::checkbox($s, 'login', __('Refuse bots and known spammers on the login page', 'ai-spamfilter')); ?>
-            <?php self::checkbox($s, 'xmlrpc', __('Block XML-RPC, which bots use to guess passwords', 'ai-spamfilter')); ?>
-            <p class="description"><?php esc_html_e('Visitors notice nothing, but need JavaScript. Empty your page cache after turning this on. Without XML-RPC, Jetpack keeps working, but the WordPress app and some other services may not.', 'ai-spamfilter'); ?></p>
+        <tr><th><?php esc_html_e('Bots', 'no-more-spam'); ?></th><td>
+            <?php self::checkbox($s, 'bot_check', __('Invisible check on the comment and registration forms', 'no-more-spam')); ?>
+            <?php self::checkbox($s, 'login', __('Refuse bots and known spammers on the login page', 'no-more-spam')); ?>
+            <?php self::checkbox($s, 'xmlrpc', __('Block XML-RPC, which bots use to guess passwords', 'no-more-spam')); ?>
+            <p class="description"><?php esc_html_e('Visitors notice nothing, but need JavaScript. Empty your page cache after turning this on. Without XML-RPC, Jetpack keeps working, but the WordPress app and some other services may not.', 'no-more-spam'); ?></p>
         </td></tr>
         <?php
     }
@@ -199,24 +199,24 @@ class AdminSettings
     {
         $slot = Providers::slot($config['provider'], $config['url']);
         ?>
-        <tr><th><label for="ais-provider"><?php esc_html_e('API provider', 'ai-spamfilter'); ?></label></th><td>
+        <tr><th><label for="ais-provider"><?php esc_html_e('API provider', 'no-more-spam'); ?></label></th><td>
             <select id="ais-provider" name="provider">
                 <?php foreach (Providers::available() as $id) : ?>
                     <option value="<?php echo esc_attr($id); ?>" data-key-page="<?php echo esc_url(Providers::key_page($id)); ?>" <?php selected($config['provider'], $id); ?>><?php echo esc_html(Providers::name($id)); ?></option>
                 <?php endforeach; ?>
             </select>
             <p id="ais-url-row" <?php echo $config['provider'] === 'custom' ? '' : 'hidden'; ?>>
-                <input id="ais-url" type="url" name="custom_url" class="regular-text" value="<?php echo esc_attr($s['custom_url']); ?>" placeholder="https://api.mistral.ai/v1" aria-label="<?php esc_attr_e('API address', 'ai-spamfilter'); ?>">
+                <input id="ais-url" type="url" name="custom_url" class="regular-text" value="<?php echo esc_attr($s['custom_url']); ?>" placeholder="https://api.mistral.ai/v1" aria-label="<?php esc_attr_e('API address', 'no-more-spam'); ?>">
             </p>
-            <p class="description" id="ais-zdr" <?php echo $config['provider'] === 'openrouter' ? '' : 'hidden'; ?>><?php esc_html_e('Requests only go to providers that do not retain any data (ZDR).', 'ai-spamfilter'); ?></p>
-            <p class="description" id="ais-no-zdr" <?php echo $config['provider'] === 'openrouter' ? 'hidden' : ''; ?>><?php esc_html_e('Note: zero data retention is not enforced here. Check the terms; messages and newsletter addresses are sent to this provider.', 'ai-spamfilter'); ?></p>
+            <p class="description" id="ais-zdr" <?php echo $config['provider'] === 'openrouter' ? '' : 'hidden'; ?>><?php esc_html_e('Requests only go to providers that do not retain any data (ZDR).', 'no-more-spam'); ?></p>
+            <p class="description" id="ais-no-zdr" <?php echo $config['provider'] === 'openrouter' ? 'hidden' : ''; ?>><?php esc_html_e('Note: zero data retention is not enforced here. Check the terms; messages and newsletter addresses are sent to this provider.', 'no-more-spam'); ?></p>
         </td></tr>
-        <tr id="ais-key-row" <?php echo $config['provider'] === 'wordpress' ? 'hidden' : ''; ?>><th><label for="ais-key"><?php esc_html_e('API key', 'ai-spamfilter'); ?></label></th><td>
+        <tr id="ais-key-row" <?php echo $config['provider'] === 'wordpress' ? 'hidden' : ''; ?>><th><label for="ais-key"><?php esc_html_e('API key', 'no-more-spam'); ?></label></th><td>
             <input id="ais-key" type="password" name="api_key" class="regular-text" autocomplete="new-password">
             <?php $keyPage = Providers::key_page($config['provider']); ?>
-            <a id="ais-key-page" href="<?php echo esc_url($keyPage); ?>" target="_blank" rel="noopener" <?php echo $keyPage === '' ? 'hidden' : ''; ?>><?php esc_html_e('Request key', 'ai-spamfilter'); ?></a>
-            <?php if (!empty($s['api_keys'][$slot])) : ?><label><input id="ais-clear" type="checkbox" name="clear_key" value="1"> <?php esc_html_e('Delete saved key', 'ai-spamfilter'); ?></label><?php endif; ?>
-            <p class="description"><?php esc_html_e('Empty: the key saved earlier for this provider, or else the one from AI Translate.', 'ai-spamfilter'); ?></p>
+            <a id="ais-key-page" href="<?php echo esc_url($keyPage); ?>" target="_blank" rel="noopener" <?php echo $keyPage === '' ? 'hidden' : ''; ?>><?php esc_html_e('Request key', 'no-more-spam'); ?></a>
+            <?php if (!empty($s['api_keys'][$slot])) : ?><label><input id="ais-clear" type="checkbox" name="clear_key" value="1"> <?php esc_html_e('Delete saved key', 'no-more-spam'); ?></label><?php endif; ?>
+            <p class="description"><?php esc_html_e('Empty: the key saved earlier for this provider, or else the one from AI Translate.', 'no-more-spam'); ?></p>
         </td></tr>
         <?php
     }
@@ -227,17 +227,17 @@ class AdminSettings
         $own = (string) ($s['models'][$slot] ?? '');
         $shared = Providers::shared_model($config['provider'], $slot);
         ?>
-        <tr><th><label for="ais-model"><?php esc_html_e('Model', 'ai-spamfilter'); ?></label></th><td>
+        <tr><th><label for="ais-model"><?php esc_html_e('Model', 'no-more-spam'); ?></label></th><td>
             <select id="ais-model" name="model" style="max-width:100%">
-                <option value=""><?php echo esc_html($shared !== '' ? sprintf(/* translators: %s: model name */ __('Automatic: %s', 'ai-spamfilter'), $shared) : __('— Select a model —', 'ai-spamfilter')); ?></option>
+                <option value=""><?php echo esc_html($shared !== '' ? sprintf(/* translators: %s: model name */ __('Automatic: %s', 'no-more-spam'), $shared) : __('— Select a model —', 'no-more-spam')); ?></option>
                 <?php if ($own !== '') : ?><option value="<?php echo esc_attr($own); ?>" selected><?php echo esc_html($own); ?></option><?php endif; ?>
-                <option value="__own"><?php esc_html_e('Enter manually…', 'ai-spamfilter'); ?></option>
+                <option value="__own"><?php esc_html_e('Enter manually…', 'no-more-spam'); ?></option>
             </select>
-            <button type="button" class="button" id="ais-fetch"><?php esc_html_e('Fetch models', 'ai-spamfilter'); ?></button>
-            <button type="button" class="button" id="ais-test"><?php esc_html_e('Test model', 'ai-spamfilter'); ?></button>
-            <p><input id="ais-model-own" type="text" name="model_own" class="regular-text" placeholder="<?php esc_attr_e('Model name', 'ai-spamfilter'); ?>" aria-label="<?php esc_attr_e('Model name', 'ai-spamfilter'); ?>" hidden></p>
+            <button type="button" class="button" id="ais-fetch"><?php esc_html_e('Fetch models', 'no-more-spam'); ?></button>
+            <button type="button" class="button" id="ais-test"><?php esc_html_e('Test model', 'no-more-spam'); ?></button>
+            <p><input id="ais-model-own" type="text" name="model_own" class="regular-text" placeholder="<?php esc_attr_e('Model name', 'no-more-spam'); ?>" aria-label="<?php esc_attr_e('Model name', 'no-more-spam'); ?>" hidden></p>
             <p id="ais-status" role="status"></p>
-            <p class="description"><?php esc_html_e('Automatic follows the model AI Translate uses for this provider. Prices are per million tokens.', 'ai-spamfilter'); ?></p>
+            <p class="description"><?php esc_html_e('Automatic follows the model AI Translate uses for this provider. Prices are per million tokens.', 'no-more-spam'); ?></p>
         </td></tr>
         <?php
     }
@@ -245,18 +245,18 @@ class AdminSettings
     private static function render_context(array $s): void
     {
         ?>
-        <tr><th><label for="ais-context"><?php esc_html_e('About this site', 'ai-spamfilter'); ?></label></th><td>
+        <tr><th><label for="ais-context"><?php esc_html_e('About this site', 'no-more-spam'); ?></label></th><td>
             <textarea id="ais-context" name="context" rows="5" class="large-text" placeholder="<?php echo esc_attr(Ai::context()); ?>"><?php echo esc_textarea($s['context']); ?></textarea>
-            <p class="description"><?php esc_html_e('Helps the AI tell customer questions from advertising. Empty: the website context of AI Translate.', 'ai-spamfilter'); ?></p>
+            <p class="description"><?php esc_html_e('Helps the AI tell customer questions from advertising. Empty: the website context of AI Translate.', 'no-more-spam'); ?></p>
         </td></tr>
-        <tr><th><?php esc_html_e('Your corrections', 'ai-spamfilter'); ?></th><td>
+        <tr><th><?php esc_html_e('Your corrections', 'no-more-spam'); ?></th><td>
             <?php $count = count(Corrections::all()); ?>
             <?php
             /* translators: %s: number of examples */
-            echo esc_html(sprintf(_n('%s example', '%s examples', $count, 'ai-spamfilter'), number_format_i18n($count)));
+            echo esc_html(sprintf(_n('%s example', '%s examples', $count, 'no-more-spam'), number_format_i18n($count)));
             ?>
-            <?php if ($count) : ?><label><input type="checkbox" name="forget_examples" value="1"> <?php esc_html_e('Forget all examples', 'ai-spamfilter'); ?></label><?php endif; ?>
-            <p class="description"><?php esc_html_e('When you choose "Not spam" or "This is spam" under Verdicts, that message goes to the AI as an example with later checks, without email addresses and phone numbers. The most recent ones are kept.', 'ai-spamfilter'); ?></p>
+            <?php if ($count) : ?><label><input type="checkbox" name="forget_examples" value="1"> <?php esc_html_e('Forget all examples', 'no-more-spam'); ?></label><?php endif; ?>
+            <p class="description"><?php esc_html_e('When you choose "Not spam" or "This is spam" under Verdicts, that message goes to the AI as an example with later checks, without email addresses and phone numbers. The most recent ones are kept.', 'no-more-spam'); ?></p>
         </td></tr>
         <?php
     }
@@ -264,13 +264,13 @@ class AdminSettings
     private static function render_limits(array $s): void
     {
         ?>
-        <tr><th><label for="ais-threshold"><?php esc_html_e('Threshold', 'ai-spamfilter'); ?></label></th><td>
+        <tr><th><label for="ais-threshold"><?php esc_html_e('Threshold', 'no-more-spam'); ?></label></th><td>
             <input id="ais-threshold" type="number" name="threshold" min="50" max="100" value="<?php echo (int) $s['threshold']; ?>"> %
-            <p class="description"><?php esc_html_e('How certain the AI must be at minimum. For the newsletter this is always at least 90%.', 'ai-spamfilter'); ?></p>
+            <p class="description"><?php esc_html_e('How certain the AI must be at minimum. For the newsletter this is always at least 90%.', 'no-more-spam'); ?></p>
         </td></tr>
-        <tr><th><label for="ais-limit"><?php esc_html_e('AI checks per day', 'ai-spamfilter'); ?></label></th><td>
+        <tr><th><label for="ais-limit"><?php esc_html_e('AI checks per day', 'no-more-spam'); ?></label></th><td>
             <input id="ais-limit" type="number" name="daily_limit" min="0" value="<?php echo (int) $s['daily_limit']; ?>">
-            <p class="description"><?php esc_html_e('Beyond this number, entries are simply let through.', 'ai-spamfilter'); ?></p>
+            <p class="description"><?php esc_html_e('Beyond this number, entries are simply let through.', 'no-more-spam'); ?></p>
         </td></tr>
         <?php
     }

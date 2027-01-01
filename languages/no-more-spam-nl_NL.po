@@ -1,17 +1,17 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: AI Spamfilter 1.8.2\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ai-spamfilter\n"
-"POT-Creation-Date: 2026-12-29T12:54:22+00:00\n"
-"Language: zh_CN\n"
+"Project-Id-Version: No More Spam 1.8.2\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/no-more-spam\n"
+"POT-Creation-Date: 2027-01-01T12:26:25+00:00\n"
+"Language: nl_NL\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
-"X-Domain: ai-spamfilter\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: no-more-spam\n"
 
 #. Plugin Name of the plugin
-msgid "AI Spamfilter"
+msgid "No More Spam"
 msgstr ""
 
 #. Plugin URI of the plugin
@@ -20,7 +20,7 @@ msgstr ""
 
 #. Description of the plugin
 msgid "Checks contact forms (Contact Form 7, WPForms, Fluent Forms and others), comments, registrations and newsletter sign-ups with fixed rules, known spam addresses and AI. Keeps bots off the login page. Spam from forms is set aside instead of refused."
-msgstr "使用固定规则、已知垃圾信息地址和 AI 检查联系表单（Contact Form 7、WPForms、Fluent Forms 等）、评论、注册和新闻简报订阅。阻止机器人访问登录页面。来自表单的垃圾信息会被单独存放，而不是被拒绝。"
+msgstr "Beoordeelt contactformulieren (Contact Form 7, WPForms, Fluent Forms en andere), reacties, registraties en nieuwsbriefaanmeldingen met vaste regels, bekende spamadressen en AI. Houdt bots weg van de inlogpagina. Spam van formulieren wordt apart gezet in plaats van geweigerd."
 
 #. Author of the plugin
 msgid "NetCare"
@@ -31,461 +31,463 @@ msgid "https://netcare.nl/"
 msgstr ""
 
 msgid "All"
-msgstr "全部"
+msgstr "Alles"
 
 msgid "Select all"
-msgstr "全选"
+msgstr "Alles selecteren"
 
 msgid "Date"
-msgstr "日期"
+msgstr "Datum"
 
 msgid "Source"
-msgstr "来源"
+msgstr "Bron"
 
 msgid "Verdict"
-msgstr "判定"
+msgstr "Oordeel"
 
 msgid "By"
-msgstr "判定方式"
+msgstr "Door"
 
 msgid "Confidence"
-msgstr "置信度"
+msgstr "Zekerheid"
 
 msgid "Reason"
-msgstr "原因"
+msgstr "Reden"
 
 msgid "Nothing yet."
-msgstr "暂无内容。"
+msgstr "Nog niets."
 
 msgid "This cannot be undone. Spam is also permanently deleted from the form plugin or the comments."
-msgstr "此操作无法撤销。垃圾信息也会从表单插件或评论中永久删除。"
+msgstr "Dit kan niet ongedaan worden gemaakt. Spam wordt ook definitief verwijderd uit de formulierplugin of de reacties."
 
 msgid "Delete selected"
-msgstr "删除所选"
+msgstr "Selectie verwijderen"
 
 #. translators: %s: number of entries
 msgid "Delete all spam (%s)"
-msgstr "删除所有垃圾信息（%s）"
+msgstr "Alle spam verwijderen (%s)"
 
 msgid "Not spam"
-msgstr "不是垃圾信息"
+msgstr "Geen spam"
 
 msgid "This is spam"
-msgstr "这是垃圾信息"
+msgstr "Dit is spam"
 
 msgid "AI"
 msgstr "AI"
 
 msgid "Bot check"
-msgstr "机器人检查"
+msgstr "Botcontrole"
 
 msgid "Fixed rule"
-msgstr "固定规则"
+msgstr "Vaste regel"
 
 #. translators: %s: HTTP status code
 msgid "Request failed (HTTP %s)."
-msgstr "请求失败（HTTP %s）。"
+msgstr "Verzoek mislukt (HTTP %s)."
 
 #. translators: %s: model name
 msgid "Automatic: %s"
-msgstr "自动：%s"
+msgstr "Automatisch: %s"
 
 #. translators: %s: model name
 msgid "— Select a model —"
-msgstr "— 选择模型 —"
+msgstr "— Kies een model —"
 
 msgid "Enter manually…"
-msgstr "手动输入…"
+msgstr "Zelf invullen…"
 
 msgid "Fetching models…"
-msgstr "正在获取模型…"
+msgstr "Modellen ophalen…"
 
 #. translators: %s: number of models
 msgid "%s models fetched."
-msgstr "已获取 %s 个模型。"
+msgstr "%s modellen opgehaald."
 
 msgid "Testing model…"
-msgstr "正在测试模型…"
+msgstr "Model testen…"
 
 msgid "Provider, key or model is missing."
-msgstr "缺少提供商、密钥或模型。"
+msgstr "Provider, sleutel of model ontbreekt."
 
 msgid "Test failed."
-msgstr "测试失败。"
+msgstr "Test mislukt."
 
 msgid "The model responds, but does not recognize an obvious spam message. Choose another model."
-msgstr "模型有响应，但未能识别明显的垃圾信息。请选择其他模型。"
+msgstr "Het model antwoordt, maar herkent een duidelijk spambericht niet. Kies een ander model."
 
 #. translators: 1: model name, 2: number of seconds
 msgid "%1$s works: spam message recognized in %2$s seconds."
-msgstr "%1$s 工作正常：在 %2$s 秒内识别出垃圾信息。"
+msgstr "%1$s werkt: spambericht herkend in %2$s seconden."
 
 msgid "Access denied. Reload the page."
-msgstr "访问被拒绝。请重新加载页面。"
+msgstr "Geen toegang. Laad de pagina opnieuw."
 
 msgid "What is checked"
-msgstr "检查内容"
+msgstr "Wat wordt gecontroleerd"
 
 msgid "Limits and log"
-msgstr "限制与日志"
+msgstr "Grenzen en logboek"
 
 msgid "Overview by email"
-msgstr "电子邮件概览"
+msgstr "Overzicht per e-mail"
 
 msgid "Send a weekly overview, and a message when the AI check stops working"
-msgstr "每周发送概览，并在 AI 检查停止工作时发送通知"
+msgstr "Stuur elke week een overzicht, en een bericht als de AI-controle niet meer werkt"
 
 msgid "Email address for the overview"
-msgstr "接收概览的电子邮件地址"
+msgstr "E-mailadres voor het overzicht"
 
 msgid "The first overview comes within about an hour, after that every Monday morning. Empty: the email address of the site administrator."
-msgstr "首份概览将在大约一小时内发送，之后每周一早上发送。留空：使用站点管理员的电子邮件地址。"
+msgstr "Het eerste overzicht komt binnen ongeveer een uur, daarna elke maandagochtend. Leeg: het e-mailadres van de sitebeheerder."
 
 msgid "Keep log"
-msgstr "日志保留时间"
+msgstr "Logboek bewaren"
 
 msgid "days"
-msgstr "天"
+msgstr "dagen"
 
 msgid "Save"
-msgstr "保存"
+msgstr "Opslaan"
 
 msgid "Contact forms"
-msgstr "联系表单"
+msgstr "Contactformulieren"
 
 msgid "Check"
-msgstr "检查"
+msgstr "Controleren"
 
 msgid "Also with AI (subject and message, without name and email address)"
-msgstr "同时使用 AI（主题和消息，不含姓名和电子邮件地址）"
+msgstr "Ook met AI (onderwerp en bericht, zonder naam en e-mailadres)"
 
 msgid "Only forms with a message field are checked."
-msgstr "仅检查包含消息字段的表单。"
+msgstr "Alleen formulieren met een berichtveld worden beoordeeld."
 
 #. translators: %s: list of plugins
 msgid "No supported form plugin is active. Supported: %s."
-msgstr "没有启用受支持的表单插件。支持的插件：%s。"
+msgstr "Er is geen ondersteunde formulierplugin actief. Ondersteund: %s."
 
 msgid "Comments"
-msgstr "评论"
+msgstr "Reacties"
 
 msgid "Also with AI (comment and website, without name and email address)"
-msgstr "同时使用 AI（评论和网站，不含姓名和电子邮件地址）"
+msgstr "Ook met AI (reactie en website, zonder naam en e-mailadres)"
 
 msgid "WordPress comments and product reviews. Comments by users who can write posts are not checked."
-msgstr "WordPress 评论和产品评价。有权撰写文章的用户的评论不会被检查。"
+msgstr "Reacties en productbeoordelingen van WordPress. Reacties van gebruikers die berichten mogen schrijven worden niet gecontroleerd."
 
 msgid "Registrations"
-msgstr "注册"
+msgstr "Registraties"
 
 msgid "Also with AI (this sends the username and email address to the model)"
-msgstr "同时使用 AI（用户名和电子邮件地址会发送给模型）"
+msgstr "Ook met AI (dan gaan de gebruikersnaam en het e-mailadres naar het model)"
 
 msgid "New accounts in WordPress and on the account page of WooCommerce. Accounts created at the checkout are not checked."
-msgstr "WordPress 和 WooCommerce 账户页面上的新账户。结账时创建的账户不会被检查。"
+msgstr "Nieuwe accounts in WordPress en op de accountpagina van WooCommerce. Accounts die bij het afrekenen ontstaan, worden niet gecontroleerd."
 
 msgid "Newsletter"
-msgstr "新闻简报"
+msgstr "Nieuwsbrief"
 
 msgid "Also with AI (this sends the email address to the model)"
-msgstr "同时使用 AI（电子邮件地址会发送给模型）"
+msgstr "Ook met AI (hierbij gaat het e-mailadres naar het model)"
 
 msgid "Subscribe2 is not active on this site."
-msgstr "此站点未启用 Subscribe2。"
+msgstr "Subscribe2 is niet actief op deze site."
 
 msgid "Trusted senders"
-msgstr "可信发件人"
+msgstr "Vertrouwde afzenders"
 
 msgid "Email addresses or whole domains that are always let through, one per line. Do not enter general providers such as gmail.com."
-msgstr "始终放行的电子邮件地址或整个域名，每行一个。请勿填写 gmail.com 等公共邮箱服务商。"
+msgstr "E-mailadressen of hele domeinen die altijd worden doorgelaten, één per regel. Vul geen algemene providers in, zoals gmail.com."
 
 msgid "Known spammers"
-msgstr "已知的垃圾信息发送者"
+msgstr "Bekende spammers"
 
 msgid "Refuse addresses that are known at Stop Forum Spam"
-msgstr "拒绝 Stop Forum Spam 收录的地址"
+msgstr "Weiger adressen die bekendstaan bij Stop Forum Spam"
 
 msgid "Saves AI checks. When a visitor sends something, the IP address goes to stopforumspam.com, and for registrations also a hash of the email address. Ordinary visits are not checked."
-msgstr "可节省 AI 检查次数。访客提交内容时，其 IP 地址会发送到 stopforumspam.com；注册时还会发送电子邮件地址的哈希值。普通访问不会被检查。"
+msgstr "Bespaart AI-controles. Als een bezoeker iets verstuurt, gaat het IP-adres naar stopforumspam.com, en bij registraties ook een hash van het e-mailadres. Gewone bezoeken worden niet gecontroleerd."
 
 msgid "IP addresses that are never refused, one per line"
-msgstr "永不拒绝的 IP 地址，每行一个"
+msgstr "IP-adressen die nooit worden geweigerd, één per regel"
 
 msgid "Bots"
-msgstr "机器人"
+msgstr "Bots"
 
 msgid "Invisible check on the comment and registration forms"
-msgstr "在评论和注册表单上进行隐形检查"
+msgstr "Onzichtbare controle op de reactie- en registratieformulieren"
 
 msgid "Refuse bots and known spammers on the login page"
-msgstr "在登录页面拒绝机器人和已知的垃圾信息发送者"
+msgstr "Weiger bots en bekende spammers op de inlogpagina"
 
 msgid "Block XML-RPC, which bots use to guess passwords"
-msgstr "阻止 XML-RPC（机器人会利用它猜测密码）"
+msgstr "Blokkeer XML-RPC, waarmee bots wachtwoorden raden"
 
 msgid "Visitors notice nothing, but need JavaScript. Empty your page cache after turning this on. Without XML-RPC, Jetpack keeps working, but the WordPress app and some other services may not."
-msgstr "访客不会察觉，但需要启用 JavaScript。启用后请清空页面缓存。禁用 XML-RPC 后，Jetpack 仍可正常工作，但 WordPress 应用和其他一些服务可能无法使用。"
+msgstr "Bezoekers merken er niets van, maar hebben wel JavaScript nodig. Leeg je paginacache nadat je dit aanzet. Zonder XML-RPC blijft Jetpack werken, maar de WordPress-app en sommige andere diensten misschien niet."
 
 msgid "API provider"
-msgstr "API 提供商"
+msgstr "API-provider"
 
 msgid "API address"
-msgstr "API 地址"
+msgstr "Adres van de API"
 
 msgid "Requests only go to providers that do not retain any data (ZDR)."
-msgstr "请求只会发送给不保留任何数据的提供商（ZDR）。"
+msgstr "Verzoeken gaan alleen naar aanbieders die niets bewaren (ZDR)."
 
 msgid "Note: zero data retention is not enforced here. Check the terms; messages and newsletter addresses are sent to this provider."
-msgstr "注意：此处不强制要求提供商不保留数据。请查看其条款；消息和新闻简报地址会发送给该提供商。"
+msgstr "Let op: hier is niet afgedwongen dat de provider niets bewaart. Controleer de voorwaarden; berichten en nieuwsbriefadressen gaan naar deze provider."
 
 msgid "API key"
-msgstr "API 密钥"
+msgstr "API-sleutel"
 
 msgid "Request key"
-msgstr "申请密钥"
+msgstr "Sleutel aanvragen"
 
 msgid "Delete saved key"
-msgstr "删除已保存的密钥"
+msgstr "Opgeslagen sleutel verwijderen"
 
 msgid "Empty: the key saved earlier for this provider, or else the one from AI Translate."
-msgstr "留空：使用之前为该提供商保存的密钥，若没有则使用 AI Translate 的密钥。"
+msgstr "Leeg: de eerder opgeslagen sleutel van deze provider, en anders die van AI Translate."
 
 msgid "Model"
-msgstr "模型"
+msgstr "Model"
 
 msgid "Fetch models"
-msgstr "获取模型"
+msgstr "Modellen ophalen"
 
 msgid "Test model"
-msgstr "测试模型"
+msgstr "Model testen"
 
 msgid "Model name"
-msgstr "模型名称"
+msgstr "Naam van het model"
 
 msgid "Automatic follows the model AI Translate uses for this provider. Prices are per million tokens."
-msgstr "“自动”使用 AI Translate 为该提供商所用的模型。价格按每百万 token 计算。"
+msgstr "Automatisch volgt het model dat AI Translate voor deze provider gebruikt. Prijzen zijn per miljoen tokens."
 
 msgid "About this site"
-msgstr "关于此站点"
+msgstr "Over deze site"
 
 msgid "Helps the AI tell customer questions from advertising. Empty: the website context of AI Translate."
-msgstr "帮助 AI 区分客户咨询和广告。留空：使用 AI Translate 的网站背景信息。"
+msgstr "Helpt de AI om klantvragen van reclame te onderscheiden. Leeg: de websitecontext van AI Translate."
 
 msgid "Your corrections"
-msgstr "您的更正"
+msgstr "Jouw correcties"
 
 #. translators: %s: number of examples
 msgid "%s example"
 msgid_plural "%s examples"
-msgstr[0] "%s 个示例"
+msgstr[0] "%s voorbeeld"
+msgstr[1] "%s voorbeelden"
 
 msgid "Forget all examples"
-msgstr "清除所有示例"
+msgstr "Alle voorbeelden vergeten"
 
 msgid "When you choose \"Not spam\" or \"This is spam\" under Verdicts, that message goes to the AI as an example with later checks, without email addresses and phone numbers. The most recent ones are kept."
-msgstr "当您在“判定”中选择“不是垃圾信息”或“这是垃圾信息”时，该消息会在之后的检查中作为示例发送给 AI，其中不含电子邮件地址和电话号码。系统会保留最近的示例。"
+msgstr "Kies je bij Beoordelingen voor \"Geen spam\" of \"Dit is spam\", dan gaat dat bericht bij volgende controles als voorbeeld mee naar de AI, zonder e-mailadressen en telefoonnummers. De nieuwste blijven bewaard."
 
 msgid "Threshold"
-msgstr "阈值"
+msgstr "Drempel"
 
 msgid "How certain the AI must be at minimum. For the newsletter this is always at least 90%."
-msgstr "AI 判定所需的最低置信度。对于新闻简报，始终至少为 90%。"
+msgstr "Zo zeker moet de AI minimaal zijn. Voor de nieuwsbrief geldt altijd minstens 90%."
 
 msgid "AI checks per day"
-msgstr "每日 AI 检查次数"
+msgstr "AI-controles per dag"
 
 msgid "Beyond this number, entries are simply let through."
-msgstr "超过此次数后，提交内容将直接放行。"
+msgstr "Daarboven worden inzendingen gewoon doorgelaten."
 
 msgid "Settings"
-msgstr "设置"
+msgstr "Instellingen"
 
 msgid "Verdicts"
-msgstr "判定"
+msgstr "Beoordelingen"
 
 msgid "Access denied."
-msgstr "访问被拒绝。"
+msgstr "Geen toegang."
 
 msgid "Settings saved."
-msgstr "设置已保存。"
+msgstr "Instellingen opgeslagen."
 
 msgid "Not saved: enter a valid https address for the API."
-msgstr "未保存：请输入有效的 API https 地址。"
+msgstr "Niet opgeslagen: vul een geldig https-adres van de API in."
 
 msgid "Released. Emails that were held back have been sent; a comment is waiting for your approval, and a refused visitor can register again."
-msgstr "已放行。被扣留的电子邮件已发送；评论正等待您审核，被拒绝的访客可以重新注册。"
+msgstr "Vrijgegeven. Vastgehouden mails zijn verstuurd, een reactie wacht op je goedkeuring en een geweigerde bezoeker kan zich opnieuw registreren."
 
 msgid "Release failed. The entry may have been deleted or changed."
-msgstr "放行失败。该提交内容可能已被删除或更改。"
+msgstr "Vrijgeven is niet gelukt. Mogelijk is de inzending al verwijderd of aangepast."
 
 msgid "Marked as spam. The AI uses this message as an example from now on. An email about it may already have been sent."
-msgstr "已标记为垃圾信息。AI 从现在起会将此消息用作示例。相关的电子邮件可能已经发送。"
+msgstr "Als spam gemarkeerd. De AI gebruikt dit bericht voortaan als voorbeeld. Er kan al een e-mail over verstuurd zijn."
 
 msgid "No longer marked as spam."
-msgstr "已取消垃圾信息标记。"
+msgstr "Niet meer als spam gemarkeerd."
 
 #. translators: %s: number of verdicts
 msgid "%s verdict deleted."
 msgid_plural "%s verdicts deleted."
-msgstr[0] "已删除 %s 条判定。"
+msgstr[0] "%s beoordeling verwijderd."
+msgstr[1] "%s beoordelingen verwijderd."
 
 msgid "The AI check and the check for known spammers start once you save the settings. From then on, submitted text goes to the provider you choose, and the IP address of the sender to Stop Forum Spam."
-msgstr "保存设置后，AI 检查和已知垃圾信息发送者检查才会开始。从那时起，提交的文本会发送给您选择的提供商，发送者的 IP 地址会发送给 Stop Forum Spam。"
+msgstr "De AI-controle en de controle op bekende spammers beginnen zodra je de instellingen opslaat. Vanaf dan gaat ingezonden tekst naar de provider die je kiest, en het IP-adres van de afzender naar Stop Forum Spam."
 
 #. translators: %s: API provider
 msgid "There is no key or model for %s. Only the fixed rules work now."
-msgstr "%s 没有密钥或模型。目前只有固定规则生效。"
+msgstr "Er is geen sleutel of model voor %s. Alleen de vaste regels werken nu."
 
 msgid "Leave this field empty"
-msgstr "请将此字段留空"
+msgstr "Laat dit veld leeg"
 
 #. translators: %s: email address
 msgid "Newsletter: %s"
-msgstr "新闻简报：%s"
+msgstr "Nieuwsbrief: %s"
 
 #. translators: %s: email address
 msgid "Registration: %s"
-msgstr "注册：%s"
+msgstr "Registratie: %s"
 
 msgid "Login page"
-msgstr "登录页面"
+msgstr "Inlogpagina"
 
 #. translators: %d: comment number
 msgid "Comment %d"
-msgstr "评论 %d"
+msgstr "Reactie %d"
 
 #. translators: %d: comment number
 msgid "Comment"
-msgstr "评论"
+msgstr "Reactie"
 
 #. translators: %d: entry number
 msgid "Entry %d"
-msgstr "提交 %d"
+msgstr "Inzending %d"
 
 #. translators: %d: form number
 msgid "Form %d"
-msgstr "表单 %d"
+msgstr "Formulier %d"
 
 msgid "Gmail address full of dots"
-msgstr "包含大量点号的 Gmail 地址"
+msgstr "Gmail-adres vol puntjes"
 
 msgid "Disposable email address"
-msgstr "一次性电子邮件地址"
+msgstr "Wegwerpadres"
 
 msgid "IP address known for spam"
-msgstr "已知发送垃圾信息的 IP 地址"
+msgstr "IP-adres staat bekend om spam"
 
 msgid "Email address known for spam"
-msgstr "已知发送垃圾信息的电子邮件地址"
+msgstr "E-mailadres staat bekend om spam"
 
 msgid "Hidden field filled in"
-msgstr "填写了隐藏字段"
+msgstr "Verborgen veld ingevuld"
 
 msgid "Sent without JavaScript"
-msgstr "未启用 JavaScript 即提交"
+msgstr "Verstuurd zonder JavaScript"
 
 msgid "Trusted sender"
-msgstr "可信发件人"
+msgstr "Vertrouwde afzender"
 
 msgid "Random characters"
-msgstr "随机字符"
+msgstr "Willekeurige tekens"
 
 msgid "Provider, key or model is missing"
-msgstr "缺少提供商、密钥或模型"
+msgstr "Provider, sleutel of model ontbreekt"
 
 msgid "AI is off until the settings have been saved"
-msgstr "保存设置之前 AI 处于关闭状态"
+msgstr "AI staat uit tot de instellingen zijn opgeslagen"
 
 msgid "Daily limit for AI checks reached"
-msgstr "已达到每日 AI 检查上限"
+msgstr "Daglimiet voor AI-controles bereikt"
 
 msgid "Unreadable answer from the model"
-msgstr "模型的回答无法读取"
+msgstr "Onleesbaar antwoord van het model"
 
 msgid "Several unconfirmed sign-ups from the same domain"
-msgstr "来自同一域名的多个未确认订阅"
+msgstr "Meerdere onbevestigde aanmeldingen van hetzelfde domein"
 
 msgid "Spam"
-msgstr "垃圾信息"
+msgstr "Spam"
 
 msgid "Good"
-msgstr "正常"
+msgstr "Goed"
 
 msgid "Not checked"
-msgstr "未检查"
+msgstr "Niet gecontroleerd"
 
 msgid "Released"
-msgstr "已放行"
+msgstr "Vrijgegeven"
 
 msgid "Missed spam"
-msgstr "漏掉的垃圾信息"
+msgstr "Gemiste spam"
 
 msgid "Refused"
-msgstr "已拒绝"
+msgstr "Geweigerd"
 
 msgid "Login refused. Turn on JavaScript, reload this page and try again."
-msgstr "登录被拒绝。请启用 JavaScript，重新加载此页面后再试。"
+msgstr "Inloggen geweigerd. Zet JavaScript aan, laad deze pagina opnieuw en probeer het nog eens."
 
 msgid "Refused: your internet address is known for spam. Try another network or contact the owner of this site."
-msgstr "已拒绝：您的网络地址有发送垃圾信息的记录。请尝试其他网络或联系本站所有者。"
+msgstr "Geweigerd: je internetadres staat bekend om spam. Probeer een ander netwerk of neem contact op met de eigenaar van deze site."
 
 msgid "WordPress (Settings > Connectors)"
-msgstr "WordPress（设置 > 连接）"
+msgstr "WordPress (Instellingen > Connectors)"
 
 msgid "Custom API"
-msgstr "自定义 API"
+msgstr "Eigen API"
 
 msgid "Enter a valid https address for the API first."
-msgstr "请先输入有效的 API https 地址。"
+msgstr "Vul eerst een geldig https-adres van de API in."
 
 msgid "There is no key for this provider."
-msgstr "该提供商没有密钥。"
+msgstr "Er is geen sleutel voor deze provider."
 
 #. translators: %d: HTTP status code
 msgid "The provider rejects the key (HTTP %d)."
-msgstr "提供商拒绝了该密钥（HTTP %d）。"
+msgstr "De provider weigert de sleutel (HTTP %d)."
 
 #. translators: %d: HTTP status code
 msgid "This provider does not return a list of models (HTTP %d). Enter the model manually."
-msgstr "该提供商未返回模型列表（HTTP %d）。请手动输入模型。"
+msgstr "Deze provider geeft geen modellenlijst (HTTP %d). Vul het model zelf in."
 
 msgid "No AI provider is connected yet. Add a key under Settings > Connectors."
-msgstr "尚未连接 AI 提供商。请在“设置 > 连接”中添加密钥。"
+msgstr "Er is nog geen AI-provider gekoppeld. Vul een sleutel in onder Instellingen > Connectors."
 
 #. translators: 1: input price, 2: output price, in dollars per million tokens
 msgid "($%1$s in / $%2$s out)"
-msgstr "（输入 $%1$s / 输出 $%2$s）"
+msgstr "($%1$s in / $%2$s uit)"
 
 msgid "The AI check does not work"
-msgstr "AI 检查无法工作"
+msgstr "De AI-controle werkt niet"
 
 msgid "The last AI checks failed. Messages are now only checked with the fixed rules, so more spam may come through."
-msgstr "最近的 AI 检查失败。目前仅使用固定规则检查消息，因此可能会有更多垃圾信息通过。"
+msgstr "De laatste AI-controles zijn mislukt. Berichten worden nu alleen met de vaste regels gecontroleerd, dus er kan meer spam doorkomen."
 
 #. translators: %s: error message
 msgid "Error: %s"
-msgstr "错误：%s"
+msgstr "Fout: %s"
 
 msgid "Check the key, the credit and the model:"
-msgstr "请检查密钥、余额和模型："
+msgstr "Controleer de sleutel, het tegoed en het model:"
 
 msgid "The past 7 days:"
-msgstr "过去 7 天："
+msgstr "De afgelopen 7 dagen:"
 
 msgid "Marked as spam with the least certainty. Is there a real message among them?"
-msgstr "以下是置信度最低的垃圾信息。其中有正常消息吗？"
+msgstr "Met de minste zekerheid als spam gemarkeerd. Zit er een echt bericht tussen?"
 
 msgid "View and correct:"
-msgstr "查看并更正："
+msgstr "Bekijken en corrigeren:"
 
 msgid "Spam overview of the past week"
-msgstr "过去一周的垃圾信息概览"
+msgstr "Spamoverzicht van de afgelopen week"
 
 msgid "Spam filter"
-msgstr "垃圾信息过滤器"
+msgstr "Spamfilter"
 
 msgid "Registration refused. Turn on JavaScript, reload this page and try again."
-msgstr "注册被拒绝。请启用 JavaScript，重新加载此页面后再试。"
+msgstr "Registratie geweigerd. Zet JavaScript aan, laad deze pagina opnieuw en probeer het nog eens."
 
 msgid "Registration refused: this looks like spam. If that is wrong, contact the owner of this site."
-msgstr "注册被拒绝：这看起来像垃圾信息。如果判断有误，请联系本站所有者。"
+msgstr "Registratie geweigerd: dit lijkt op spam. Klopt dat niet? Neem dan contact op met de eigenaar van deze site."

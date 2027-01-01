@@ -1,493 +1,659 @@
+# Copyright (C) 2027 NetCare
+# This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: AI Spamfilter 1.8.2\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ai-spamfilter\n"
-"POT-Creation-Date: 2026-12-29T12:54:22+00:00\n"
-"Language: nl_NL\n"
+"Project-Id-Version: No More Spam 1.8.2\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/no-more-spam\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Domain: ai-spamfilter\n"
+"POT-Creation-Date: 2027-01-01T12:26:25+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.11.0\n"
+"X-Domain: no-more-spam\n"
 
 #. Plugin Name of the plugin
-msgid "AI Spamfilter"
+#: no-more-spam.php
+#: includes/class-admin.php:31
+#: includes/class-admin.php:50
+msgid "No More Spam"
 msgstr ""
 
 #. Plugin URI of the plugin
+#: no-more-spam.php
 msgid "https://github.com/gerard-kanters/ai-spamfilter"
 msgstr ""
 
 #. Description of the plugin
+#: no-more-spam.php
 msgid "Checks contact forms (Contact Form 7, WPForms, Fluent Forms and others), comments, registrations and newsletter sign-ups with fixed rules, known spam addresses and AI. Keeps bots off the login page. Spam from forms is set aside instead of refused."
-msgstr "Beoordeelt contactformulieren (Contact Form 7, WPForms, Fluent Forms en andere), reacties, registraties en nieuwsbriefaanmeldingen met vaste regels, bekende spamadressen en AI. Houdt bots weg van de inlogpagina. Spam van formulieren wordt apart gezet in plaats van geweigerd."
+msgstr ""
 
 #. Author of the plugin
+#: no-more-spam.php
 msgid "NetCare"
 msgstr ""
 
 #. Author URI of the plugin
+#: no-more-spam.php
 msgid "https://netcare.nl/"
 msgstr ""
 
+#: includes/class-admin-log.php:71
 msgid "All"
-msgstr "Alles"
+msgstr ""
 
+#: includes/class-admin-log.php:78
 msgid "Select all"
-msgstr "Alles selecteren"
+msgstr ""
 
+#: includes/class-admin-log.php:79
 msgid "Date"
-msgstr "Datum"
+msgstr ""
 
+#: includes/class-admin-log.php:79
 msgid "Source"
-msgstr "Bron"
+msgstr ""
 
+#: includes/class-admin-log.php:79
 msgid "Verdict"
-msgstr "Oordeel"
+msgstr ""
 
+#: includes/class-admin-log.php:79
 msgid "By"
-msgstr "Door"
+msgstr ""
 
+#: includes/class-admin-log.php:79
 msgid "Confidence"
-msgstr "Zekerheid"
+msgstr ""
 
+#: includes/class-admin-log.php:79
 msgid "Reason"
-msgstr "Reden"
+msgstr ""
 
+#: includes/class-admin-log.php:82
 msgid "Nothing yet."
-msgstr "Nog niets."
+msgstr ""
 
+#: includes/class-admin-log.php:96
 msgid "This cannot be undone. Spam is also permanently deleted from the form plugin or the comments."
-msgstr "Dit kan niet ongedaan worden gemaakt. Spam wordt ook definitief verwijderd uit de formulierplugin of de reacties."
+msgstr ""
 
+#: includes/class-admin-log.php:103
 msgid "Delete selected"
-msgstr "Selectie verwijderen"
+msgstr ""
 
 #. translators: %s: number of entries
+#: includes/class-admin-log.php:107
 msgid "Delete all spam (%s)"
-msgstr "Alle spam verwijderen (%s)"
+msgstr ""
 
+#: includes/class-admin-log.php:136
+#: includes/class-admin-log.php:138
 msgid "Not spam"
-msgstr "Geen spam"
+msgstr ""
 
+#: includes/class-admin-log.php:140
 msgid "This is spam"
-msgstr "Dit is spam"
+msgstr ""
 
+#: includes/class-admin-log.php:163
+#: includes/class-admin-settings.php:90
 msgid "AI"
-msgstr "AI"
+msgstr ""
 
+#: includes/class-admin-log.php:165
 msgid "Bot check"
-msgstr "Botcontrole"
+msgstr ""
 
+#: includes/class-admin-log.php:166
 msgid "Fixed rule"
-msgstr "Vaste regel"
+msgstr ""
 
 #. translators: %s: HTTP status code
+#: includes/class-admin-models.php:23
 msgid "Request failed (HTTP %s)."
-msgstr "Verzoek mislukt (HTTP %s)."
+msgstr ""
 
 #. translators: %s: model name
+#: includes/class-admin-models.php:25
+#: includes/class-admin-settings.php:232
 msgid "Automatic: %s"
-msgstr "Automatisch: %s"
+msgstr ""
 
 #. translators: %s: model name
+#: includes/class-admin-models.php:26
+#: includes/class-admin-settings.php:232
 msgid "— Select a model —"
-msgstr "— Kies een model —"
+msgstr ""
 
+#: includes/class-admin-models.php:27
+#: includes/class-admin-settings.php:234
 msgid "Enter manually…"
-msgstr "Zelf invullen…"
+msgstr ""
 
+#: includes/class-admin-models.php:28
 msgid "Fetching models…"
-msgstr "Modellen ophalen…"
+msgstr ""
 
 #. translators: %s: number of models
+#: includes/class-admin-models.php:30
 msgid "%s models fetched."
-msgstr "%s modellen opgehaald."
+msgstr ""
 
+#: includes/class-admin-models.php:31
 msgid "Testing model…"
-msgstr "Model testen…"
+msgstr ""
 
+#: includes/class-admin-models.php:53
 msgid "Provider, key or model is missing."
-msgstr "Provider, sleutel of model ontbreekt."
+msgstr ""
 
+#: includes/class-admin-models.php:58
 msgid "Test failed."
-msgstr "Test mislukt."
+msgstr ""
 
+#: includes/class-admin-models.php:61
 msgid "The model responds, but does not recognize an obvious spam message. Choose another model."
-msgstr "Het model antwoordt, maar herkent een duidelijk spambericht niet. Kies een ander model."
+msgstr ""
 
 #. translators: 1: model name, 2: number of seconds
+#: includes/class-admin-models.php:65
 msgid "%1$s works: spam message recognized in %2$s seconds."
-msgstr "%1$s werkt: spambericht herkend in %2$s seconden."
+msgstr ""
 
+#: includes/class-admin-models.php:75
 msgid "Access denied. Reload the page."
-msgstr "Geen toegang. Laad de pagina opnieuw."
+msgstr ""
 
+#: includes/class-admin-settings.php:96
 msgid "What is checked"
-msgstr "Wat wordt gecontroleerd"
+msgstr ""
 
+#: includes/class-admin-settings.php:102
 msgid "Limits and log"
-msgstr "Grenzen en logboek"
+msgstr ""
 
+#: includes/class-admin-settings.php:105
 msgid "Overview by email"
-msgstr "Overzicht per e-mail"
+msgstr ""
 
+#: includes/class-admin-settings.php:106
 msgid "Send a weekly overview, and a message when the AI check stops working"
-msgstr "Stuur elke week een overzicht, en een bericht als de AI-controle niet meer werkt"
+msgstr ""
 
+#: includes/class-admin-settings.php:107
 msgid "Email address for the overview"
-msgstr "E-mailadres voor het overzicht"
+msgstr ""
 
+#: includes/class-admin-settings.php:108
 msgid "The first overview comes within about an hour, after that every Monday morning. Empty: the email address of the site administrator."
-msgstr "Het eerste overzicht komt binnen ongeveer een uur, daarna elke maandagochtend. Leeg: het e-mailadres van de sitebeheerder."
+msgstr ""
 
+#: includes/class-admin-settings.php:110
 msgid "Keep log"
-msgstr "Logboek bewaren"
+msgstr ""
 
+#: includes/class-admin-settings.php:111
 msgid "days"
-msgstr "dagen"
+msgstr ""
 
+#: includes/class-admin-settings.php:114
 msgid "Save"
-msgstr "Opslaan"
+msgstr ""
 
+#: includes/class-admin-settings.php:134
 msgid "Contact forms"
-msgstr "Contactformulieren"
+msgstr ""
 
+#: includes/class-admin-settings.php:135
+#: includes/class-admin-settings.php:159
+#: includes/class-admin-settings.php:164
+#: includes/class-admin-settings.php:169
 msgid "Check"
-msgstr "Controleren"
+msgstr ""
 
+#: includes/class-admin-settings.php:136
 msgid "Also with AI (subject and message, without name and email address)"
-msgstr "Ook met AI (onderwerp en bericht, zonder naam en e-mailadres)"
+msgstr ""
 
+#: includes/class-admin-settings.php:147
 msgid "Only forms with a message field are checked."
-msgstr "Alleen formulieren met een berichtveld worden beoordeeld."
+msgstr ""
 
 #. translators: %s: list of plugins
+#: includes/class-admin-settings.php:149
 msgid "No supported form plugin is active. Supported: %s."
-msgstr "Er is geen ondersteunde formulierplugin actief. Ondersteund: %s."
+msgstr ""
 
+#: includes/class-admin-settings.php:158
 msgid "Comments"
-msgstr "Reacties"
+msgstr ""
 
+#: includes/class-admin-settings.php:160
 msgid "Also with AI (comment and website, without name and email address)"
-msgstr "Ook met AI (reactie en website, zonder naam en e-mailadres)"
+msgstr ""
 
+#: includes/class-admin-settings.php:161
 msgid "WordPress comments and product reviews. Comments by users who can write posts are not checked."
-msgstr "Reacties en productbeoordelingen van WordPress. Reacties van gebruikers die berichten mogen schrijven worden niet gecontroleerd."
+msgstr ""
 
+#: includes/class-admin-settings.php:163
 msgid "Registrations"
-msgstr "Registraties"
+msgstr ""
 
+#: includes/class-admin-settings.php:165
 msgid "Also with AI (this sends the username and email address to the model)"
-msgstr "Ook met AI (dan gaan de gebruikersnaam en het e-mailadres naar het model)"
+msgstr ""
 
+#: includes/class-admin-settings.php:166
 msgid "New accounts in WordPress and on the account page of WooCommerce. Accounts created at the checkout are not checked."
-msgstr "Nieuwe accounts in WordPress en op de accountpagina van WooCommerce. Accounts die bij het afrekenen ontstaan, worden niet gecontroleerd."
+msgstr ""
 
+#: includes/class-admin-settings.php:168
 msgid "Newsletter"
-msgstr "Nieuwsbrief"
+msgstr ""
 
+#: includes/class-admin-settings.php:170
 msgid "Also with AI (this sends the email address to the model)"
-msgstr "Ook met AI (hierbij gaat het e-mailadres naar het model)"
+msgstr ""
 
+#: includes/class-admin-settings.php:171
 msgid "Subscribe2 is not active on this site."
-msgstr "Subscribe2 is niet actief op deze site."
+msgstr ""
 
+#: includes/class-admin-settings.php:179
 msgid "Trusted senders"
-msgstr "Vertrouwde afzenders"
+msgstr ""
 
+#: includes/class-admin-settings.php:181
 msgid "Email addresses or whole domains that are always let through, one per line. Do not enter general providers such as gmail.com."
-msgstr "E-mailadressen of hele domeinen die altijd worden doorgelaten, één per regel. Vul geen algemene providers in, zoals gmail.com."
+msgstr ""
 
+#: includes/class-admin-settings.php:183
 msgid "Known spammers"
-msgstr "Bekende spammers"
+msgstr ""
 
+#: includes/class-admin-settings.php:184
 msgid "Refuse addresses that are known at Stop Forum Spam"
-msgstr "Weiger adressen die bekendstaan bij Stop Forum Spam"
+msgstr ""
 
+#: includes/class-admin-settings.php:185
 msgid "Saves AI checks. When a visitor sends something, the IP address goes to stopforumspam.com, and for registrations also a hash of the email address. Ordinary visits are not checked."
-msgstr "Bespaart AI-controles. Als een bezoeker iets verstuurt, gaat het IP-adres naar stopforumspam.com, en bij registraties ook een hash van het e-mailadres. Gewone bezoeken worden niet gecontroleerd."
+msgstr ""
 
+#: includes/class-admin-settings.php:186
 msgid "IP addresses that are never refused, one per line"
-msgstr "IP-adressen die nooit worden geweigerd, één per regel"
+msgstr ""
 
+#: includes/class-admin-settings.php:189
 msgid "Bots"
-msgstr "Bots"
+msgstr ""
 
+#: includes/class-admin-settings.php:190
 msgid "Invisible check on the comment and registration forms"
-msgstr "Onzichtbare controle op de reactie- en registratieformulieren"
+msgstr ""
 
+#: includes/class-admin-settings.php:191
 msgid "Refuse bots and known spammers on the login page"
-msgstr "Weiger bots en bekende spammers op de inlogpagina"
+msgstr ""
 
+#: includes/class-admin-settings.php:192
 msgid "Block XML-RPC, which bots use to guess passwords"
-msgstr "Blokkeer XML-RPC, waarmee bots wachtwoorden raden"
+msgstr ""
 
+#: includes/class-admin-settings.php:193
 msgid "Visitors notice nothing, but need JavaScript. Empty your page cache after turning this on. Without XML-RPC, Jetpack keeps working, but the WordPress app and some other services may not."
-msgstr "Bezoekers merken er niets van, maar hebben wel JavaScript nodig. Leeg je paginacache nadat je dit aanzet. Zonder XML-RPC blijft Jetpack werken, maar de WordPress-app en sommige andere diensten misschien niet."
+msgstr ""
 
+#: includes/class-admin-settings.php:202
 msgid "API provider"
-msgstr "API-provider"
+msgstr ""
 
+#: includes/class-admin-settings.php:209
 msgid "API address"
-msgstr "Adres van de API"
+msgstr ""
 
+#: includes/class-admin-settings.php:211
 msgid "Requests only go to providers that do not retain any data (ZDR)."
-msgstr "Verzoeken gaan alleen naar aanbieders die niets bewaren (ZDR)."
+msgstr ""
 
+#: includes/class-admin-settings.php:212
 msgid "Note: zero data retention is not enforced here. Check the terms; messages and newsletter addresses are sent to this provider."
-msgstr "Let op: hier is niet afgedwongen dat de provider niets bewaart. Controleer de voorwaarden; berichten en nieuwsbriefadressen gaan naar deze provider."
+msgstr ""
 
+#: includes/class-admin-settings.php:214
 msgid "API key"
-msgstr "API-sleutel"
+msgstr ""
 
+#: includes/class-admin-settings.php:217
 msgid "Request key"
-msgstr "Sleutel aanvragen"
+msgstr ""
 
+#: includes/class-admin-settings.php:218
 msgid "Delete saved key"
-msgstr "Opgeslagen sleutel verwijderen"
+msgstr ""
 
+#: includes/class-admin-settings.php:219
 msgid "Empty: the key saved earlier for this provider, or else the one from AI Translate."
-msgstr "Leeg: de eerder opgeslagen sleutel van deze provider, en anders die van AI Translate."
+msgstr ""
 
+#: includes/class-admin-settings.php:230
 msgid "Model"
-msgstr "Model"
+msgstr ""
 
+#: includes/class-admin-settings.php:236
 msgid "Fetch models"
-msgstr "Modellen ophalen"
+msgstr ""
 
+#: includes/class-admin-settings.php:237
 msgid "Test model"
-msgstr "Model testen"
+msgstr ""
 
+#: includes/class-admin-settings.php:238
 msgid "Model name"
-msgstr "Naam van het model"
+msgstr ""
 
+#: includes/class-admin-settings.php:240
 msgid "Automatic follows the model AI Translate uses for this provider. Prices are per million tokens."
-msgstr "Automatisch volgt het model dat AI Translate voor deze provider gebruikt. Prijzen zijn per miljoen tokens."
+msgstr ""
 
+#: includes/class-admin-settings.php:248
 msgid "About this site"
-msgstr "Over deze site"
+msgstr ""
 
+#: includes/class-admin-settings.php:250
 msgid "Helps the AI tell customer questions from advertising. Empty: the website context of AI Translate."
-msgstr "Helpt de AI om klantvragen van reclame te onderscheiden. Leeg: de websitecontext van AI Translate."
+msgstr ""
 
+#: includes/class-admin-settings.php:252
 msgid "Your corrections"
-msgstr "Jouw correcties"
+msgstr ""
 
 #. translators: %s: number of examples
+#: includes/class-admin-settings.php:256
 msgid "%s example"
 msgid_plural "%s examples"
-msgstr[0] "%s voorbeeld"
-msgstr[1] "%s voorbeelden"
+msgstr[0] ""
+msgstr[1] ""
 
+#: includes/class-admin-settings.php:258
 msgid "Forget all examples"
-msgstr "Alle voorbeelden vergeten"
+msgstr ""
 
+#: includes/class-admin-settings.php:259
 msgid "When you choose \"Not spam\" or \"This is spam\" under Verdicts, that message goes to the AI as an example with later checks, without email addresses and phone numbers. The most recent ones are kept."
-msgstr "Kies je bij Beoordelingen voor \"Geen spam\" of \"Dit is spam\", dan gaat dat bericht bij volgende controles als voorbeeld mee naar de AI, zonder e-mailadressen en telefoonnummers. De nieuwste blijven bewaard."
+msgstr ""
 
+#: includes/class-admin-settings.php:267
 msgid "Threshold"
-msgstr "Drempel"
+msgstr ""
 
+#: includes/class-admin-settings.php:269
 msgid "How certain the AI must be at minimum. For the newsletter this is always at least 90%."
-msgstr "Zo zeker moet de AI minimaal zijn. Voor de nieuwsbrief geldt altijd minstens 90%."
+msgstr ""
 
+#: includes/class-admin-settings.php:271
 msgid "AI checks per day"
-msgstr "AI-controles per dag"
+msgstr ""
 
+#: includes/class-admin-settings.php:273
 msgid "Beyond this number, entries are simply let through."
-msgstr "Daarboven worden inzendingen gewoon doorgelaten."
+msgstr ""
 
+#: includes/class-admin.php:45
+#: includes/class-admin.php:71
 msgid "Settings"
-msgstr "Instellingen"
+msgstr ""
 
+#: includes/class-admin.php:46
 msgid "Verdicts"
-msgstr "Beoordelingen"
+msgstr ""
 
+#: includes/class-admin.php:91
 msgid "Access denied."
-msgstr "Geen toegang."
+msgstr ""
 
+#: includes/class-admin.php:104
 msgid "Settings saved."
-msgstr "Instellingen opgeslagen."
+msgstr ""
 
+#: includes/class-admin.php:105
 msgid "Not saved: enter a valid https address for the API."
-msgstr "Niet opgeslagen: vul een geldig https-adres van de API in."
+msgstr ""
 
+#: includes/class-admin.php:106
 msgid "Released. Emails that were held back have been sent; a comment is waiting for your approval, and a refused visitor can register again."
-msgstr "Vrijgegeven. Vastgehouden mails zijn verstuurd, een reactie wacht op je goedkeuring en een geweigerde bezoeker kan zich opnieuw registreren."
+msgstr ""
 
+#: includes/class-admin.php:107
 msgid "Release failed. The entry may have been deleted or changed."
-msgstr "Vrijgeven is niet gelukt. Mogelijk is de inzending al verwijderd of aangepast."
+msgstr ""
 
+#: includes/class-admin.php:108
 msgid "Marked as spam. The AI uses this message as an example from now on. An email about it may already have been sent."
-msgstr "Als spam gemarkeerd. De AI gebruikt dit bericht voortaan als voorbeeld. Er kan al een e-mail over verstuurd zijn."
+msgstr ""
 
+#: includes/class-admin.php:109
 msgid "No longer marked as spam."
-msgstr "Niet meer als spam gemarkeerd."
+msgstr ""
 
 #. translators: %s: number of verdicts
+#: includes/class-admin.php:111
 msgid "%s verdict deleted."
 msgid_plural "%s verdicts deleted."
-msgstr[0] "%s beoordeling verwijderd."
-msgstr[1] "%s beoordelingen verwijderd."
+msgstr[0] ""
+msgstr[1] ""
 
+#: includes/class-admin.php:118
 msgid "The AI check and the check for known spammers start once you save the settings. From then on, submitted text goes to the provider you choose, and the IP address of the sender to Stop Forum Spam."
-msgstr "De AI-controle en de controle op bekende spammers beginnen zodra je de instellingen opslaat. Vanaf dan gaat ingezonden tekst naar de provider die je kiest, en het IP-adres van de afzender naar Stop Forum Spam."
+msgstr ""
 
 #. translators: %s: API provider
+#: includes/class-admin.php:121
 msgid "There is no key or model for %s. Only the fixed rules work now."
-msgstr "Er is geen sleutel of model voor %s. Alleen de vaste regels werken nu."
+msgstr ""
 
+#: includes/class-guard.php:58
 msgid "Leave this field empty"
-msgstr "Laat dit veld leeg"
+msgstr ""
 
 #. translators: %s: email address
+#: includes/class-integrations.php:91
 msgid "Newsletter: %s"
-msgstr "Nieuwsbrief: %s"
+msgstr ""
 
 #. translators: %s: email address
+#: includes/class-integrations.php:93
 msgid "Registration: %s"
-msgstr "Registratie: %s"
+msgstr ""
 
+#: includes/class-integrations.php:94
 msgid "Login page"
-msgstr "Inlogpagina"
+msgstr ""
 
 #. translators: %d: comment number
+#: includes/class-integrations.php:96
 msgid "Comment %d"
-msgstr "Reactie %d"
+msgstr ""
 
 #. translators: %d: comment number
+#: includes/class-integrations.php:96
 msgid "Comment"
-msgstr "Reactie"
+msgstr ""
 
 #. translators: %d: entry number
+#: includes/class-integrations.php:107
 msgid "Entry %d"
-msgstr "Inzending %d"
+msgstr ""
 
 #. translators: %d: form number
+#: includes/class-integrations.php:110
 msgid "Form %d"
-msgstr "Formulier %d"
+msgstr ""
 
+#: includes/class-log.php:71
 msgid "Gmail address full of dots"
-msgstr "Gmail-adres vol puntjes"
+msgstr ""
 
+#: includes/class-log.php:72
 msgid "Disposable email address"
-msgstr "Wegwerpadres"
+msgstr ""
 
+#: includes/class-log.php:73
 msgid "IP address known for spam"
-msgstr "IP-adres staat bekend om spam"
+msgstr ""
 
+#: includes/class-log.php:74
 msgid "Email address known for spam"
-msgstr "E-mailadres staat bekend om spam"
+msgstr ""
 
+#: includes/class-log.php:75
 msgid "Hidden field filled in"
-msgstr "Verborgen veld ingevuld"
+msgstr ""
 
+#: includes/class-log.php:76
 msgid "Sent without JavaScript"
-msgstr "Verstuurd zonder JavaScript"
+msgstr ""
 
+#: includes/class-log.php:77
 msgid "Trusted sender"
-msgstr "Vertrouwde afzender"
+msgstr ""
 
+#: includes/class-log.php:78
 msgid "Random characters"
-msgstr "Willekeurige tekens"
+msgstr ""
 
+#: includes/class-log.php:79
 msgid "Provider, key or model is missing"
-msgstr "Provider, sleutel of model ontbreekt"
+msgstr ""
 
+#: includes/class-log.php:80
 msgid "AI is off until the settings have been saved"
-msgstr "AI staat uit tot de instellingen zijn opgeslagen"
+msgstr ""
 
+#: includes/class-log.php:81
 msgid "Daily limit for AI checks reached"
-msgstr "Daglimiet voor AI-controles bereikt"
+msgstr ""
 
+#: includes/class-log.php:82
 msgid "Unreadable answer from the model"
-msgstr "Onleesbaar antwoord van het model"
+msgstr ""
 
+#: includes/class-log.php:83
 msgid "Several unconfirmed sign-ups from the same domain"
-msgstr "Meerdere onbevestigde aanmeldingen van hetzelfde domein"
+msgstr ""
 
+#: includes/class-log.php:92
 msgid "Spam"
-msgstr "Spam"
+msgstr ""
 
+#: includes/class-log.php:93
 msgid "Good"
-msgstr "Goed"
+msgstr ""
 
+#: includes/class-log.php:94
 msgid "Not checked"
-msgstr "Niet gecontroleerd"
+msgstr ""
 
+#: includes/class-log.php:95
 msgid "Released"
-msgstr "Vrijgegeven"
+msgstr ""
 
+#: includes/class-log.php:96
 msgid "Missed spam"
-msgstr "Gemiste spam"
+msgstr ""
 
+#: includes/class-log.php:97
 msgid "Refused"
-msgstr "Geweigerd"
+msgstr ""
 
+#: includes/class-login.php:46
 msgid "Login refused. Turn on JavaScript, reload this page and try again."
-msgstr "Inloggen geweigerd. Zet JavaScript aan, laad deze pagina opnieuw en probeer het nog eens."
+msgstr ""
 
+#: includes/class-login.php:61
 msgid "Refused: your internet address is known for spam. Try another network or contact the owner of this site."
-msgstr "Geweigerd: je internetadres staat bekend om spam. Probeer een ander netwerk of neem contact op met de eigenaar van deze site."
+msgstr ""
 
+#: includes/class-providers.php:35
 msgid "WordPress (Settings > Connectors)"
-msgstr "WordPress (Instellingen > Connectors)"
+msgstr ""
 
+#: includes/class-providers.php:36
 msgid "Custom API"
-msgstr "Eigen API"
+msgstr ""
 
+#: includes/class-providers.php:173
 msgid "Enter a valid https address for the API first."
-msgstr "Vul eerst een geldig https-adres van de API in."
+msgstr ""
 
+#: includes/class-providers.php:176
 msgid "There is no key for this provider."
-msgstr "Er is geen sleutel voor deze provider."
+msgstr ""
 
 #. translators: %d: HTTP status code
+#: includes/class-providers.php:185
 msgid "The provider rejects the key (HTTP %d)."
-msgstr "De provider weigert de sleutel (HTTP %d)."
+msgstr ""
 
 #. translators: %d: HTTP status code
+#: includes/class-providers.php:190
 msgid "This provider does not return a list of models (HTTP %d). Enter the model manually."
-msgstr "Deze provider geeft geen modellenlijst (HTTP %d). Vul het model zelf in."
+msgstr ""
 
+#: includes/class-providers.php:231
 msgid "No AI provider is connected yet. Add a key under Settings > Connectors."
-msgstr "Er is nog geen AI-provider gekoppeld. Vul een sleutel in onder Instellingen > Connectors."
+msgstr ""
 
 #. translators: 1: input price, 2: output price, in dollars per million tokens
+#: includes/class-providers.php:263
 msgid "($%1$s in / $%2$s out)"
-msgstr "($%1$s in / $%2$s uit)"
+msgstr ""
 
+#: includes/class-report.php:59
 msgid "The AI check does not work"
-msgstr "De AI-controle werkt niet"
+msgstr ""
 
+#: includes/class-report.php:61
 msgid "The last AI checks failed. Messages are now only checked with the fixed rules, so more spam may come through."
-msgstr "De laatste AI-controles zijn mislukt. Berichten worden nu alleen met de vaste regels gecontroleerd, dus er kan meer spam doorkomen."
+msgstr ""
 
 #. translators: %s: error message
+#: includes/class-report.php:63
 msgid "Error: %s"
-msgstr "Fout: %s"
+msgstr ""
 
+#: includes/class-report.php:64
 msgid "Check the key, the credit and the model:"
-msgstr "Controleer de sleutel, het tegoed en het model:"
+msgstr ""
 
+#: includes/class-report.php:76
 msgid "The past 7 days:"
-msgstr "De afgelopen 7 dagen:"
+msgstr ""
 
+#: includes/class-report.php:82
 msgid "Marked as spam with the least certainty. Is there a real message among them?"
-msgstr "Met de minste zekerheid als spam gemarkeerd. Zit er een echt bericht tussen?"
+msgstr ""
 
+#: includes/class-report.php:84
 msgid "View and correct:"
-msgstr "Bekijken en corrigeren:"
+msgstr ""
 
+#: includes/class-report.php:85
 msgid "Spam overview of the past week"
-msgstr "Spamoverzicht van de afgelopen week"
+msgstr ""
 
+#: includes/integrations/class-formidable.php:44
 msgid "Spam filter"
-msgstr "Spamfilter"
+msgstr ""
 
+#: includes/integrations/class-registrations.php:44
 msgid "Registration refused. Turn on JavaScript, reload this page and try again."
-msgstr "Registratie geweigerd. Zet JavaScript aan, laad deze pagina opnieuw en probeer het nog eens."
+msgstr ""
 
+#: includes/integrations/class-registrations.php:45
 msgid "Registration refused: this looks like spam. If that is wrong, contact the owner of this site."
-msgstr "Registratie geweigerd: dit lijkt op spam. Klopt dat niet? Neem dan contact op met de eigenaar van deze site."
+msgstr ""

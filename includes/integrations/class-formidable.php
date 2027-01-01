@@ -41,7 +41,7 @@ class Formidable extends Integration
 
     public static function add_source($sources)
     {
-        $sources[self::SOURCE] = ['label' => __('Spam filter', 'ai-spamfilter'), 'default' => 'save'];
+        $sources[self::SOURCE] = ['label' => __('Spam filter', 'no-more-spam'), 'default' => 'save'];
         return $sources;
     }
 

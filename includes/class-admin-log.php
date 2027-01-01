@@ -68,18 +68,18 @@ class AdminLog
         $rows = Log::latest($filter);
         ?>
         <p>
-            <?php foreach ($verdicts + ['alles' => __('All', 'ai-spamfilter')] as $key => $label) : ?>
+            <?php foreach ($verdicts + ['alles' => __('All', 'no-more-spam')] as $key => $label) : ?>
                 <a class="button<?php echo ($filter ?: 'alles') === $key ? ' button-primary' : ''; ?>" href="<?php echo esc_url(Admin::url(Admin::LOG_TAB, ['oordeel' => $key])); ?>"><?php echo esc_html($label); ?></a>
             <?php endforeach; ?>
         </p>
         <?php self::render_delete($filter, (bool) $rows); ?>
         <table class="widefat striped">
             <thead><tr>
-                <td class="check-column"><input type="checkbox" aria-label="<?php esc_attr_e('Select all', 'ai-spamfilter'); ?>"></td>
-                <th><?php esc_html_e('Date', 'ai-spamfilter'); ?></th><th><?php esc_html_e('Source', 'ai-spamfilter'); ?></th><th><?php esc_html_e('Verdict', 'ai-spamfilter'); ?></th><th><?php esc_html_e('By', 'ai-spamfilter'); ?></th><th><?php esc_html_e('Confidence', 'ai-spamfilter'); ?></th><th><?php esc_html_e('Reason', 'ai-spamfilter'); ?></th><th></th>
+                <td class="check-column"><input type="checkbox" aria-label="<?php esc_attr_e('Select all', 'no-more-spam'); ?>"></td>
+                <th><?php esc_html_e('Date', 'no-more-spam'); ?></th><th><?php esc_html_e('Source', 'no-more-spam'); ?></th><th><?php esc_html_e('Verdict', 'no-more-spam'); ?></th><th><?php esc_html_e('By', 'no-more-spam'); ?></th><th><?php esc_html_e('Confidence', 'no-more-spam'); ?></th><th><?php esc_html_e('Reason', 'no-more-spam'); ?></th><th></th>
             </tr></thead>
             <tbody>
-            <?php if (!$rows) : ?><tr><td colspan="8"><?php esc_html_e('Nothing yet.', 'ai-spamfilter'); ?></td></tr><?php endif; ?>
+            <?php if (!$rows) : ?><tr><td colspan="8"><?php esc_html_e('Nothing yet.', 'no-more-spam'); ?></td></tr><?php endif; ?>
             <?php array_map([self::class, 'render_row'], $rows); ?>
             </tbody>
         </table>
@@ -93,18 +93,18 @@ class AdminLog
             return;
         }
         $spam = $filter === 'spam' ? Log::count('spam') : 0;
-        $warning = __('This cannot be undone. Spam is also permanently deleted from the form plugin or the comments.', 'ai-spamfilter');
+        $warning = __('This cannot be undone. Spam is also permanently deleted from the form plugin or the comments.', 'no-more-spam');
         ?>
         <form id="ais-delete" method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" onsubmit="return confirm(<?php echo esc_attr(wp_json_encode($warning)); ?>)">
             <input type="hidden" name="action" value="ai_spamfilter_delete">
             <input type="hidden" name="oordeel" value="<?php echo esc_attr($filter ?: 'alles'); ?>">
             <?php wp_nonce_field('ai_spamfilter_delete'); ?>
             <p>
-                <button class="button"><?php esc_html_e('Delete selected', 'ai-spamfilter'); ?></button>
+                <button class="button"><?php esc_html_e('Delete selected', 'no-more-spam'); ?></button>
                 <?php if ($spam) : ?>
                     <button class="button" name="all_spam" value="1"><?php
                         /* translators: %s: number of entries */
-                        echo esc_html(sprintf(__('Delete all spam (%s)', 'ai-spamfilter'), number_format_i18n($spam)));
+                        echo esc_html(sprintf(__('Delete all spam (%s)', 'no-more-spam'), number_format_i18n($spam)));
                     ?></button>
                 <?php endif; ?>
             </p>
@@ -133,11 +133,11 @@ class AdminLog
             <td>
                 <?php
                 if ($row->verdict === 'spam') {
-                    self::render_button('ai_spamfilter_release', (int) $row->id, __('Not spam', 'ai-spamfilter'));
+                    self::render_button('ai_spamfilter_release', (int) $row->id, __('Not spam', 'no-more-spam'));
                 } elseif ($row->verdict === 'missed') {
-                    self::render_button('ai_spamfilter_mark', (int) $row->id, __('Not spam', 'ai-spamfilter'));
+                    self::render_button('ai_spamfilter_mark', (int) $row->id, __('Not spam', 'no-more-spam'));
                 } elseif (self::can_be_missed($row)) {
-                    self::render_button('ai_spamfilter_mark', (int) $row->id, __('This is spam', 'ai-spamfilter'));
+                    self::render_button('ai_spamfilter_mark', (int) $row->id, __('This is spam', 'no-more-spam'));
                 }
                 ?>
             </td>
@@ -160,10 +160,10 @@ class AdminLog
     private static function method_label(string $method): string
     {
         return match ($method) {
-            'ai'    => __('AI', 'ai-spamfilter'),
+            'ai'    => __('AI', 'no-more-spam'),
             'sfs'   => 'Stop Forum Spam',
-            'bot'   => __('Bot check', 'ai-spamfilter'),
-            default => __('Fixed rule', 'ai-spamfilter'),
+            'bot'   => __('Bot check', 'no-more-spam'),
+            default => __('Fixed rule', 'no-more-spam'),
         };
     }
 }

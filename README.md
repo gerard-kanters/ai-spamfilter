@@ -1,4 +1,4 @@
-# AI Spamfilter
+# No More Spam
 
 - Author: [Gerard Kanters](https://github.com/gerard-kanters)
 - Contributors: gkanters
@@ -14,7 +14,7 @@ Judges form entries, comments, registrations and newsletter sign-ups with fixed 
 
 ## Description
 
-AI Spamfilter catches the spam that gets past reCAPTCHA and keyword lists, such as sales pitches written by people. What is certain without AI, such as a known spam address, is stopped first and costs nothing.
+No More Spam catches the spam that gets past reCAPTCHA and keyword lists, such as sales pitches written by people. What is certain without AI, such as a known spam address, is stopped first and costs nothing.
 
 1. The checks of the form plugin itself (reCAPTCHA, keywords, honeypot) run first.
 2. Fixed rules catch random characters, Gmail addresses full of dots and, for the newsletter, series of unconfirmed sign-ups from one domain. For registrations and the newsletter, they also catch disposable email addresses.
@@ -121,9 +121,9 @@ Mention the processing by both services in your privacy statement.
 
 ## Installation
 
-1. Download [ai-spamfilter.zip](https://github.com/gerard-kanters/ai-spamfilter/releases/latest/download/ai-spamfilter.zip) (the latest release).
+1. Download the zip file of the [latest release](https://github.com/gerard-kanters/ai-spamfilter/releases/latest).
 2. Upload the zip file under Plugins > Add New > Upload Plugin and activate the plugin.
-3. Go to AI Spamfilter in the sidebar.
+3. Go to No More Spam in the sidebar.
 4. Choose an API provider. With WordPress 7.0 or later you can use the keys under Settings > Connectors; for other providers, enter an API key. The link next to the key field takes you to the page where you request one.
 5. Fetch the models, pick one and test it.
 6. Save. The AI check and the check for known spammers start only after you have saved.
@@ -154,6 +154,7 @@ The settings, the examples and the log are removed, including emails that are st
 
 ### 1.8.2
 
+* Changes the plugin name from AI Spamfilter to No More Spam. Settings and log are kept if you replace the folder `ai-spamfilter` by hand; deleting the old plugin in WordPress erases them.
 * Learns from your corrections: messages you mark as "Not spam" or "This is spam" go to the AI as examples.
 * Adds a "This is spam" button for spam that came through.
 * Adds a list of trusted senders that are always let through.

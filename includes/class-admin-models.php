@@ -20,15 +20,15 @@ class AdminModels
             'nonce'   => wp_create_nonce(self::NONCE),
             'i18n'    => [
                 /* translators: %s: HTTP status code */
-                'failed'    => __('Request failed (HTTP %s).', 'ai-spamfilter'),
+                'failed'    => __('Request failed (HTTP %s).', 'no-more-spam'),
                 /* translators: %s: model name */
-                'automatic' => __('Automatic: %s', 'ai-spamfilter'),
-                'choose'    => __('— Select a model —', 'ai-spamfilter'),
-                'own'       => __('Enter manually…', 'ai-spamfilter'),
-                'fetching'  => __('Fetching models…', 'ai-spamfilter'),
+                'automatic' => __('Automatic: %s', 'no-more-spam'),
+                'choose'    => __('— Select a model —', 'no-more-spam'),
+                'own'       => __('Enter manually…', 'no-more-spam'),
+                'fetching'  => __('Fetching models…', 'no-more-spam'),
                 /* translators: %s: number of models */
-                'fetched'   => __('%s models fetched.', 'ai-spamfilter'),
-                'testing'   => __('Testing model…', 'ai-spamfilter'),
+                'fetched'   => __('%s models fetched.', 'no-more-spam'),
+                'testing'   => __('Testing model…', 'no-more-spam'),
             ],
         ]) . ';', 'before');
     }
@@ -50,19 +50,19 @@ class AdminModels
     {
         $config = self::posted_config();
         if (!Providers::ready($config)) {
-            wp_send_json_error(['message' => __('Provider, key or model is missing.', 'ai-spamfilter')]);
+            wp_send_json_error(['message' => __('Provider, key or model is missing.', 'no-more-spam')]);
         }
         $start = microtime(true);
         $verdict = Ai::test($config);
         if ($verdict['verdict'] === 'error') {
-            wp_send_json_error(['message' => __('Test failed.', 'ai-spamfilter') . ' ' . Log::reason_label($verdict['reason'])]);
+            wp_send_json_error(['message' => __('Test failed.', 'no-more-spam') . ' ' . Log::reason_label($verdict['reason'])]);
         }
         if ($verdict['verdict'] !== 'spam') {
-            wp_send_json_error(['message' => __('The model responds, but does not recognize an obvious spam message. Choose another model.', 'ai-spamfilter')]);
+            wp_send_json_error(['message' => __('The model responds, but does not recognize an obvious spam message. Choose another model.', 'no-more-spam')]);
         }
         wp_send_json_success(['message' => sprintf(
             /* translators: 1: model name, 2: number of seconds */
-            __('%1$s works: spam message recognized in %2$s seconds.', 'ai-spamfilter'),
+            __('%1$s works: spam message recognized in %2$s seconds.', 'no-more-spam'),
             $config['model'],
             number_format_i18n(microtime(true) - $start, 1)
         )]);
@@ -72,7 +72,7 @@ class AdminModels
     private static function posted_config(): array
     {
         if (!current_user_can('manage_options') || !check_ajax_referer(self::NONCE, false, false)) {
-            wp_send_json_error(['message' => __('Access denied. Reload the page.', 'ai-spamfilter')], 403);
+            wp_send_json_error(['message' => __('Access denied. Reload the page.', 'no-more-spam')], 403);
         }
         $in = array_map(fn($v) => is_string($v) ? trim($v) : '', wp_unslash($_POST)); // phpcs:ignore WordPress.Security.NonceVerification.Missing
         return Providers::resolve(

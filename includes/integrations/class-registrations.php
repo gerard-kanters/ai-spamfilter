@@ -41,8 +41,8 @@ class Registrations
         Log::add('account', $verdict, 0, 0, $email);
         if ($verdict['verdict'] === 'spam') {
             $errors->add('ai_spamfilter', $verdict['reason'] === 'Sent without JavaScript'
-                ? __('Registration refused. Turn on JavaScript, reload this page and try again.', 'ai-spamfilter')
-                : __('Registration refused: this looks like spam. If that is wrong, contact the owner of this site.', 'ai-spamfilter'));
+                ? __('Registration refused. Turn on JavaScript, reload this page and try again.', 'no-more-spam')
+                : __('Registration refused: this looks like spam. If that is wrong, contact the owner of this site.', 'no-more-spam'));
         }
         return $errors;
     }

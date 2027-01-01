@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: AI Spamfilter
+ * Plugin Name: No More Spam
  * Description: Checks contact forms (Contact Form 7, WPForms, Fluent Forms and others), comments, registrations and newsletter sign-ups with fixed rules, known spam addresses and AI. Keeps bots off the login page. Spam from forms is set aside instead of refused.
  * Version: 1.8.2
  * Plugin URI: https://github.com/gerard-kanters/ai-spamfilter
@@ -10,7 +10,7 @@
  * Requires PHP: 8.1
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain: ai-spamfilter
+ * Text Domain: no-more-spam
  * Domain Path: /languages
  */
 

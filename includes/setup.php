@@ -25,7 +25,7 @@ function start(): void
 function load_translations(): void
 {
     // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- De plugin levert zijn eigen Nederlandse vertaling mee.
-    load_plugin_textdomain('ai-spamfilter', false, plugin_basename(dirname(__DIR__)) . '/languages');
+    load_plugin_textdomain('no-more-spam', false, plugin_basename(dirname(__DIR__)) . '/languages');
 }
 
 /** Bijwerken draait de activering niet opnieuw. */

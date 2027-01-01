@@ -17,7 +17,7 @@ class Admin
     {
         add_action('admin_menu', [self::class, 'add_menu']);
         add_action('admin_enqueue_scripts', [self::class, 'enqueue']);
-        add_filter('plugin_action_links_' . plugin_basename(dirname(__DIR__) . '/ai-spamfilter.php'), [self::class, 'add_action_link']);
+        add_filter('plugin_action_links_' . plugin_basename(dirname(__DIR__) . '/no-more-spam.php'), [self::class, 'add_action_link']);
         add_action('admin_post_ai_spamfilter_release', [AdminLog::class, 'release']);
         add_action('admin_post_ai_spamfilter_delete', [AdminLog::class, 'delete']);
         add_action('admin_post_ai_spamfilter_mark', [AdminLog::class, 'mark']);
@@ -28,7 +28,7 @@ class Admin
 
     public static function add_menu(): void
     {
-        $name = __('AI Spamfilter', 'ai-spamfilter');
+        $name = __('No More Spam', 'no-more-spam');
         add_menu_page($name, $name, 'manage_options', self::PAGE, [self::class, 'render'], 'dashicons-shield', 101);
     }
 
@@ -42,12 +42,12 @@ class Admin
     {
         $current = self::current_tab();
         $tabs = [
-            self::SETTINGS_TAB => __('Settings', 'ai-spamfilter'),
-            self::LOG_TAB      => __('Verdicts', 'ai-spamfilter'),
+            self::SETTINGS_TAB => __('Settings', 'no-more-spam'),
+            self::LOG_TAB      => __('Verdicts', 'no-more-spam'),
         ];
         ?>
         <div class="wrap">
-            <h1><?php esc_html_e('AI Spamfilter', 'ai-spamfilter'); ?></h1>
+            <h1><?php esc_html_e('No More Spam', 'no-more-spam'); ?></h1>
             <nav class="nav-tab-wrapper">
                 <?php foreach ($tabs as $tab => $label) : ?>
                     <a class="nav-tab<?php echo $tab === $current ? ' nav-tab-active' : ''; ?>" href="<?php echo esc_url(self::url($tab)); ?>"<?php echo $tab === $current ? ' aria-current="page"' : ''; ?>><?php echo esc_html($label); ?></a>
@@ -68,7 +68,7 @@ class Admin
 
     public static function add_action_link(array $links): array
     {
-        array_unshift($links, '<a href="' . esc_url(self::url(self::SETTINGS_TAB)) . '">' . esc_html__('Settings', 'ai-spamfilter') . '</a>');
+        array_unshift($links, '<a href="' . esc_url(self::url(self::SETTINGS_TAB)) . '">' . esc_html__('Settings', 'no-more-spam') . '</a>');
         return $links;
     }
 
@@ -88,7 +88,7 @@ class Admin
     public static function guard(string $action): void
     {
         if (!current_user_can('manage_options')) {
-            wp_die(esc_html__('Access denied.', 'ai-spamfilter'), 403);
+            wp_die(esc_html__('Access denied.', 'no-more-spam'), 403);
         }
         check_admin_referer($action);
     }
@@ -101,24 +101,24 @@ class Admin
         $count = absint($_GET['aantal'] ?? 0);
         // phpcs:enable
         $messages = [
-            'opgeslagen'  => ['success', __('Settings saved.', 'ai-spamfilter')],
-            'adres'       => ['error', __('Not saved: enter a valid https address for the API.', 'ai-spamfilter')],
-            'vrijgegeven' => ['success', __('Released. Emails that were held back have been sent; a comment is waiting for your approval, and a refused visitor can register again.', 'ai-spamfilter')],
-            'mislukt'     => ['error', __('Release failed. The entry may have been deleted or changed.', 'ai-spamfilter')],
-            'gemist'      => ['success', __('Marked as spam. The AI uses this message as an example from now on. An email about it may already have been sent.', 'ai-spamfilter')],
-            'hersteld'    => ['success', __('No longer marked as spam.', 'ai-spamfilter')],
+            'opgeslagen'  => ['success', __('Settings saved.', 'no-more-spam')],
+            'adres'       => ['error', __('Not saved: enter a valid https address for the API.', 'no-more-spam')],
+            'vrijgegeven' => ['success', __('Released. Emails that were held back have been sent; a comment is waiting for your approval, and a refused visitor can register again.', 'no-more-spam')],
+            'mislukt'     => ['error', __('Release failed. The entry may have been deleted or changed.', 'no-more-spam')],
+            'gemist'      => ['success', __('Marked as spam. The AI uses this message as an example from now on. An email about it may already have been sent.', 'no-more-spam')],
+            'hersteld'    => ['success', __('No longer marked as spam.', 'no-more-spam')],
             /* translators: %s: number of verdicts */
-            'verwijderd'  => ['success', sprintf(_n('%s verdict deleted.', '%s verdicts deleted.', $count, 'ai-spamfilter'), number_format_i18n($count))],
+            'verwijderd'  => ['success', sprintf(_n('%s verdict deleted.', '%s verdicts deleted.', $count, 'no-more-spam'), number_format_i18n($count))],
         ];
         if (isset($messages[$notice])) {
             self::notice(...$messages[$notice]);
         }
         $config = Providers::config();
         if (!is_configured()) {
-            self::notice('info', __('The AI check and the check for known spammers start once you save the settings. From then on, submitted text goes to the provider you choose, and the IP address of the sender to Stop Forum Spam.', 'ai-spamfilter'));
+            self::notice('info', __('The AI check and the check for known spammers start once you save the settings. From then on, submitted text goes to the provider you choose, and the IP address of the sender to Stop Forum Spam.', 'no-more-spam'));
         } elseif (!Providers::ready($config)) {
             /* translators: %s: API provider */
-            self::notice('warning', sprintf(__('There is no key or model for %s. Only the fixed rules work now.', 'ai-spamfilter'), Providers::name($config['provider'])));
+            self::notice('warning', sprintf(__('There is no key or model for %s. Only the fixed rules work now.', 'no-more-spam'), Providers::name($config['provider'])));
         }
     }
 
